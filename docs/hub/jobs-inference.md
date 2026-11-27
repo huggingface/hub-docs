@@ -29,7 +29,7 @@ hf jobs run --flavor a10g-small --timeout 20m -s HF_TOKEN \
     exec python3 /tmp/chat.py --model Qwen/Qwen2.5-0.5B-Instruct --max-model-len 4096 --max-tokens 64 --temperature 0"
 ```
 
-That run billed 94 seconds at the `a10g-small` rate, about $0.03. The answers land in the logs:
+That run billed 75 seconds at the `a10g-small` rate, about $0.02. The answers land in the logs:
 
 ```text
 Prompt: [{'role': 'system', 'content': 'You are a helpful assistant'}, {'role': 'user', 'content': 'Hello'},
@@ -49,14 +49,14 @@ The command above has the same five parts as every command on this page.
 - **What runs.** Either a Docker image with the engine already installed, launched with `hf jobs run IMAGE -- COMMAND`: that is how vLLM and SGLang run below, since both ship an image with their compiled kernels and CUDA tooling. Or a uv script, launched with `hf jobs uv run`: a Python file that declares its dependencies in a comment block near the top (`# /// script`, the [PEP 723](https://peps.python.org/pep-0723/) format), which uv installs into a fresh environment. That is how llama.cpp runs. See [Using Docker images](./jobs-images) for the trade-off, and [Reuse the image's packages and add dependencies with uv](./jobs-images#reuse-the-images-packages-and-add-dependencies-with-uv) for a job that needs both.
 - **Your code.** The image examples fetch the library's own example script with `curl` and run it, the way you would in a `docker run` one-liner. Your own code has three routes: hand the file to `hf jobs uv run`, which uploads a local path or a URL for you, as the [llama.cpp](#llamacpp-for-gguf-quants) section does; mount a directory into an image Job with `-v ./my-job:/job` and run `/job/infer.py` from it; or keep the script in a Hub repo or bucket and mount that. The mount takes a directory, not a single file. See [Volumes](./jobs-configuration#volumes).
 - **A token.** Jobs get no Hugging Face token by default. `-s HF_TOKEN` forwards yours as a secret, so the run can download gated or private weights and write to a bucket. Other secrets travel the same way.
-- **Hardware and time.** `--flavor` picks the GPU, `--timeout` sets the limit, which defaults to 30 minutes. Engine start-up is most of a short run: vLLM spends about 40 seconds profiling, building its KV cache and warming up before the first token, and SGLang spends about a minute capturing CUDA graphs. Both are billed, and both are amortized by a bigger batch. See [Hardware flavor](./jobs-configuration#hardware-flavor) and [Timeout](./jobs-configuration#timeout).
+- **Hardware and time.** `--flavor` picks the GPU, `--timeout` sets the limit, which defaults to 30 minutes. Engine start-up is most of a short run: vLLM spends about half a minute compiling, profiling, building its KV cache and warming up before the first token, and SGLang spends about as long capturing CUDA graphs. Both are billed, and both are amortized by a bigger batch. See [Hardware flavor](./jobs-configuration#hardware-flavor) and [Timeout](./jobs-configuration#timeout).
 - **A `--` between the `hf` flags and the command.** Flags before `--` are for `hf jobs`. After it come the image and the command to run in it, or the script and its arguments. Without the separator, a script argument that shares a name with an `hf` flag, such as `--timeout` or `--token`, is taken by `hf`.
 
 **Where the answers go.** A Job's disk is discarded when it ends, so the logs hold anything you did not write out. That is fine for a handful of prompts and not fine for a dataset. [Run a batch over a dataset](#run-a-batch-over-a-dataset) mounts a [Storage Bucket](./storage-buckets) and writes one JSON line per prompt into it.
 
 ## Fit the model on the GPU
 
-Two numbers pick the flavor. The first is how many bytes each parameter takes: 2 in bf16, so about 2 GB per billion parameters — 16 GB for an 8B, 28 for a 14B, 64 for a 32B, 140 for a 70B. The second is how much of the card the engine may spend: vLLM caps itself at `--gpu-memory-utilization` (0.9 by default) and SGLang at `--mem-fraction-static`, and the weights come out of that budget before the cache gets a byte. A 24 GB card has about 21 GB to hand out, so 16 GB of weights leaves roughly 5 for the cache, the engine's buffers and the CUDA context.
+Two numbers pick the flavor. The first is how many bytes each parameter takes: 2 in bf16, so about 2 GB per billion parameters — 16 GB for an 8B, 28 for a 14B, 64 for a 32B, 140 for a 70B. The second is what the engine may spend of the card. SGLang works out a share to claim up front and stays inside it (`--mem-fraction-static`); vLLM takes the whole card by default and sizes its KV cache from whatever the weights leave behind. Either way the weights are paid for first and the cache gets the change: on a 24 GB card, a couple of GB of which go to the CUDA context and the engine's own buffers, 16 GB of weights leaves about 6 for the cache.
 
 In bf16, that arithmetic gives:
 
@@ -90,7 +90,7 @@ When a model does not fit on one GPU:
       exec python3 /tmp/chat.py --model Qwen/Qwen2.5-7B-Instruct --tensor-parallel-size 2 --max-model-len 4096 --max-tokens 64 --temperature 0"
   ```
 
-  [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) across two A10Gs takes just under two minutes of running, weights download included, about $0.17 at that flavor's rate. `hf jobs stats <job_id>` prints per-GPU memory and utilization while the Job runs.
+  [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct) across two A10Gs takes under 100 seconds of running, weights download included, under $0.10 at that flavor's rate. Multi-GPU flavors are the scarcest hardware on the platform: that run waited ten minutes for a pair to free up, and a Job waiting for hardware is not billed the way a Job pulling an image is. `hf jobs stats <job_id>` prints per-GPU memory and utilization while the Job runs.
 
 ### What each format costs
 
@@ -131,7 +131,7 @@ The example in [A first run](#a-first-run) is vLLM's [`examples/basic/offline_in
 - `--model` is a Hub repo id, a local path, or a mounted repo.
 - `--max-model-len` caps the context each sequence may reach, the largest lever on KV memory.
 - `--max-tokens` and `--temperature` go to the sampling parameters. `--temperature 0` makes generation greedy, so a rerun gives the same text.
-- Everything else `LLM()` accepts is on the command line: `EngineArgs.add_cli_args` builds the parser, so `--gpu-memory-utilization`, `--tensor-parallel-size`, `--quantization`, `--enable-lora` and the rest work as they do in Python.
+- Everything else `LLM()` accepts is on the command line: `EngineArgs.add_cli_args` builds the parser, so `--gpu-memory-utilization`, `--tensor-parallel-size`, `--quantization`, `--enable-lora` and the rest work as they do in Python. Leave `--gpu-memory-utilization` alone unless something else needs the card: vLLM now sizes the KV cache from the memory left after the weights, and lowering it takes memory away from that cache.
 
 Four things to know about running it on Jobs:
 
@@ -155,16 +155,16 @@ This runs SGLang's [`examples/runtime/engine/offline_batch_inference.py`](https:
 
 ```bash
 hf jobs run --flavor a10g-small --timeout 30m -s HF_TOKEN \
-  lmsysorg/sglang:v0.5.21 -- \
+  lmsysorg/sglang:v0.5.23 -- \
   bash -c "curl -fsSL https://raw.githubusercontent.com/sgl-project/sglang/main/examples/runtime/engine/offline_batch_inference.py -o /tmp/offline.py && \
-    exec python /tmp/offline.py --model-path Qwen/Qwen2.5-0.5B-Instruct --mem-fraction-static 0.8"
+    exec python /tmp/offline.py --model-path Qwen/Qwen2.5-0.5B-Instruct"
 ```
 
 Two minutes of running on `a10g-small`, about $0.12 with the time the Job spent pulling the image on the way in.
 
 - `--model-path` is the Hub repo id. The engine's own startup flags come from the same parser, so `--context-length`, `--tp-size`, `--quantization` and `--chat-template` are all available here.
-- `--mem-fraction-static` is the share of GPU memory the engine claims up front for weights and the KV cache. On a 24 GB card with a 0.5B model, `0.8` left room for a 1.4M-token cache. Lower it if the engine is refused memory at startup.
-- About a minute of the start-up goes into capturing CUDA graphs. `--disable-cuda-graph` skips that minute at the cost of slower decoding, which is the right trade for a short run.
+- The engine claims a share of the card up front for weights and the KV cache, and `--mem-fraction-static` sets it. Left alone it picks its own — 0.68 for the run above, which on a 24 GB card with a 0.5B model bought a 1.2M-token cache and still left 5.3 GB untouched. Lower it if the engine is refused memory at startup, raise it if the cache comes out too small.
+- The engine prints an `Engine startup timings` line when it finishes: on this run, weights loaded in 3 seconds and CUDA graph capture took 34 of the 98 seconds it ran. `--disable-cuda-graph` skips that capture at the cost of slower decoding, which is the right trade for a short run.
 - The image is large, so the first Job on a node spends around five minutes pulling it. Pin the tag, as above, rather than following `latest`.
 - Several GPUs: `--tp-size 2` on an `x2` flavor, like the vLLM command above.
 
@@ -177,7 +177,7 @@ hf jobs uv run --flavor t4-small --timeout 20m -s HF_TOKEN -- \
   https://raw.githubusercontent.com/huggingface/hub-docs/main/examples/jobs/llama_cpp_gguf.py
 ```
 
-About a minute and a half of running, around $0.02. The answer is in the logs, after llama.cpp's own startup lines:
+About a minute and a half of running, about a cent. The answer is in the logs, after llama.cpp's own startup lines:
 
 ```text
 Question: What are the names of the planets in the solar system? Answer: 1. Mercury 2. Venus 3. Earth 4. Mars 5. Jupiter 6. Saturn 7. Uranus 8. Neptune
@@ -189,7 +189,7 @@ Here is the script, so you can see what it adds over the upstream example:
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.36-cu125/llama_cpp_python-0.3.36-py3-none-manylinux_2_35_x86_64.whl",
+#     "llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu125/llama_cpp_python-0.3.37-py3-none-manylinux_2_35_x86_64.whl",
 #     "huggingface-hub",
 #     "nvidia-cuda-runtime-cu12",
 #     "nvidia-cublas-cu12",
@@ -223,11 +223,11 @@ output = llm(
 print(output["choices"][0]["text"])
 ```
 
-- The dependency header pins llama-cpp-python to a prebuilt CUDA wheel from the project's GitHub releases (the `v0.3.36-cu125` tag, and the same wheels on its [wheel index](https://abetlen.github.io/llama-cpp-python/whl/cu125/)). PyPI carries only the source archive, which would compile llama.cpp inside the Job.
+- The dependency header pins llama-cpp-python to a prebuilt CUDA wheel from the project's GitHub releases (the `v0.3.37-cu125` tag, and the same wheels on its [wheel index](https://abetlen.github.io/llama-cpp-python/whl/cu125/)). PyPI carries only the source archive, which would compile llama.cpp inside the Job.
 - The prebuilt wheel is linked against CUDA but does not ship the CUDA libraries, and a plain uv job has none on its library path. The few `ctypes` lines load `libcudart` and `libcublas` from the two `nvidia-*` wheels before `llama_cpp` is imported. Without them, the import fails with `libcudart.so.12: cannot open shared object file`.
 - `Llama.from_pretrained(repo_id, filename)` downloads one file from a GGUF repo — [models with the GGUF library tag](https://huggingface.co/models?library=gguf) list the same weights in several quantizations, and `filename` picks one. Pass `-s HF_TOKEN` for a gated repo.
 - `n_gpu_layers=-1` puts every layer on the GPU. `0` keeps them all on the CPU, which is how you run a GGUF on a CPU flavor. A number in between leaves part of the model in system memory, for a quant a little too big for the GPU.
-- To run it without CUDA, drop the wheel URL and the `ctypes` block, put `llama-cpp-python` in `dependencies`, set `n_gpu_layers=0` and pass `-e CMAKE_ARGS=-DGGML_CUDA=OFF`. uv then builds a CPU-only wheel in the Job, which took about three minutes on a `cpu-upgrade`, for well under a cent.
+- To run it without CUDA, drop the wheel URL and the `ctypes` block, put `llama-cpp-python` in `dependencies`, set `n_gpu_layers=0` and pass `-e CMAKE_ARGS=-DGGML_CUDA=OFF`. uv then builds a CPU-only wheel in the Job, which means compiling llama.cpp from source: 18 minutes on a `cpu-upgrade`, so raise `--timeout` to cover it. It still comes to under a cent — the build is the whole bill, not the generation.
 - For an HTTP server on a GGUF instead of a Python call, llama.cpp's own image does it in one command: [Serve GGUF models with llama.cpp](./jobs-serving#serve-gguf-models-with-llamacpp).
 
 ## Run a batch over a dataset
@@ -246,9 +246,7 @@ hf jobs run --flavor a10g-small --timeout 30m -s HF_TOKEN \
 
 The [script](https://github.com/huggingface/hub-docs/blob/main/examples/jobs/vllm_batch_generate.py) reads the dataset with `load_dataset`, turns each row into a chat message, calls `llm.chat()` once for the whole list, and writes `/output/answers.jsonl`. `--model`, `--dataset`, `--split` and `--max-tokens` are its arguments; point `--dataset` and the row-mapping line at your own data. `datasets` is not in the image, so the command installs it before running.
 
-That run took a minute and a half on `a10g-small`, about $0.03, and almost none of it was generation: vLLM reported about 2,400 output tokens per second once the engine was up. Which is the point: within one Job, the prompts after the first are nearly free, so put a whole slice in one Job rather than one Job per prompt — each Job pays for the image pull, the install and the model download again. To go wider, shard the slice across Jobs: pass a different `--split` to each, and a different `--output` name, then read the files back together.
-
-The script ends on a deliberate `os._exit(0)`, for the reason in [Troubleshooting](#troubleshooting): vLLM leaves its engine process and a few threads alive after the last call, and an interpreter waiting on them keeps a finished Job `RUNNING` and billing.
+That run took 139 seconds end to end on `a10g-small`, about $0.04, and almost none of it was generation: vLLM reported about 3,700 output tokens per second once the engine was up, on a batch that took under a second of the 77 seconds it ran. Which is the point: within one Job, the prompts after the first are nearly free, so put a whole slice in one Job rather than one Job per prompt — each Job pays for the image pull, the install and the model download again. To go wider, shard the slice across Jobs: pass a different `--split` to each, and a different `--output` name, then read the files back together.
 
 For data that does not fit the Job's disk, see [Process Large Datasets](./jobs-large-datasets) for streaming and mounting instead of downloading.
 
@@ -263,17 +261,17 @@ Anything you want to keep has to leave the container: a Job's disk is discarded 
 - **Smoke-test with a cap.** Keep `--split train[:20]` and a small `--max-tokens` for the first run, as the examples here do. It proves the dependencies install, the dataset loads, the weights fit and the output lands. Then drop the cap.
 - **Estimate from the first run.** vLLM prints a progress bar with the generation rate, and its log says how long the engine took to initialize. Add those two, plus image pull and weights download, and set `--timeout` comfortably above the total.
 - **Check the disk.** Each flavor has a fixed ephemeral disk, in the Ephemeral Storage column of [Pricing and Billing](./jobs-pricing). The Hugging Face cache, your inputs and your outputs share it, and a 70B model is 140 GB of weights before the first token.
-- **Pin what you rerun.** An image tag such as `vllm/vllm-openai:v0.31.0` or `lmsysorg/sglang:v0.5.21` rather than the default, and a script URL pinned to a commit rather than `main`. The URLs on this page track `main`, so pin the commit before you schedule one.
+- **Pin what you rerun.** An image tag such as `vllm/vllm-openai:v0.34.0` or `lmsysorg/sglang:v0.5.23` rather than the default, and a script URL pinned to a commit rather than `main`. The URLs on this page track `main`, so pin the commit before you schedule one.
 - **Keep `-s HF_TOKEN` on.** Gated weights fail without it, and it removes the anonymous download limits.
 
 ## Troubleshooting
 
-- **`CUDA out of memory` while the engine loads.** Lower `--max-model-len` (vLLM) or `--context-length` / `--mem-fraction-static` (SGLang), then `--gpu-memory-utilization`. If the weights alone do not fit, quantize (sizes in [What each format costs](#what-each-format-costs)) or move up a flavor, or split across GPUs with tensor parallelism. For llama.cpp, lower `n_gpu_layers`.
+- **`CUDA out of memory` while the engine loads.** Lower `--max-model-len` (vLLM) or `--context-length` / `--mem-fraction-static` (SGLang) — the cache is what overflows, not the weights. If another process shares the card, cap the engine with `--gpu-memory-utilization`, which is a limit on the engine rather than a fix for a cache that is too big. If the weights alone do not fit, quantize (sizes in [What each format costs](#what-each-format-costs)) or move up a flavor, or split across GPUs with tensor parallelism. For llama.cpp, lower `n_gpu_layers`.
 - **`exec: python: not found`, exit code 127.** The vLLM image has `python3` only. Jobs also runs your command as given, without the image's entrypoint, so the command line has to be complete: `vllm serve ...`, `python3 ...`, not bare arguments.
 - **`ModuleNotFoundError` for a package the library does not need.** Framework images ship the engine and its own dependencies. Install the rest at the start of the command with `uv pip install --system <package>`, or run your script with uv and point it at the image, as described in [Using Docker images](./jobs-images#reuse-the-images-packages-and-add-dependencies-with-uv).
-- **llama.cpp stops with no traceback, exit code 132.** The prebuilt CUDA wheels are compiled for recent server CPUs; on some flavors llama.cpp dies with an illegal instruction on arrival (`a10g-small` and `l4x1` in our runs, `t4-small` and `a100-large` were fine). Use one of the flavors that works, or build the CPU-only wheel as described in the llama.cpp section.
+- **llama.cpp stops with no traceback, exit code 132.** The prebuilt CUDA wheels are compiled for recent server CPUs; on some flavors llama.cpp dies with an illegal instruction just after it prints its CUDA device line (`a10g-small` and `l4x1` in our runs, on both `0.3.36` and `0.3.37` of the wheel; `t4-small` and `a100-large` were fine). Use one of the flavors that works, or build the CPU-only wheel as described in the llama.cpp section.
 - **`libcudart.so.12: cannot open shared object file` on import.** The wheel needs the CUDA libraries at load time. Load them from the `nvidia-*` wheels before importing `llama_cpp`, as the script above does.
-- **The Job runs on past its last log line.** An engine that leaves worker processes behind keeps the container alive, and a Job sitting in `RUNNING` with nothing happening still bills. `--timeout` is the hard stop and the real cost cap; end a script with a flush and an explicit exit, as the batch script does, and use `hf jobs inspect <job_id>` to see the stage it is stuck in.
+- **The Job runs on past its last log line.** An engine that leaves worker processes behind keeps the container alive, and a Job sitting in `RUNNING` with nothing happening still bills. `--timeout` is the hard stop and the real cost cap, and `hf jobs inspect <job_id>` shows the stage it is stuck in.
 - **The Job sits in `SCHEDULING` with `Pulling container image`.** The vLLM and SGLang images are several gigabytes, and a cold node takes five minutes or more to pull either. This is normal and billed as `Starting`; set `--timeout` to cover it, and look at `hf jobs inspect <job_id>` to see which stage the time went to.
 - **A gated or private model fails to download.** Pass `-s HF_TOKEN`, and make sure the token can read the repo. See [Configuration](./jobs-configuration#environment-variables-and-secrets).
 

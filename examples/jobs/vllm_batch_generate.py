@@ -8,8 +8,6 @@ https://huggingface.co/docs/hub/jobs-inference#run-a-batch-over-a-dataset
 
 import argparse
 import json
-import os
-import sys
 from pathlib import Path
 
 from datasets import load_dataset
@@ -37,9 +35,3 @@ with open(args.output, "w") as f:
         f.write(json.dumps({"prompt": prompt[0]["content"], "answer": output.outputs[0].text}) + "\n")
 
 print(f"wrote {len(outputs)} rows to {args.output}")
-
-# The engine leaves a worker process and a few threads behind after the last
-# generate() call, and the interpreter can wait on them forever. An idle Job
-# keeps billing until its timeout, so leave on a clean exit instead.
-sys.stdout.flush()
-os._exit(0)

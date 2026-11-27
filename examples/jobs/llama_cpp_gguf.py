@@ -1,7 +1,7 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.36-cu125/llama_cpp_python-0.3.36-py3-none-manylinux_2_35_x86_64.whl",
+#     "llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.37-cu125/llama_cpp_python-0.3.37-py3-none-manylinux_2_35_x86_64.whl",
 #     "huggingface-hub",
 #     "nvidia-cuda-runtime-cu12",
 #     "nvidia-cublas-cu12",
