@@ -42,6 +42,10 @@ Authenticate with a user access token or service-account token that has the **Ex
 
 The endpoint is also documented in the <a href="https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/audit-log/export">OpenAPI reference</a>.
 
+### Streaming to a bucket
+
+On the Enterprise Plus plan, audit events and repository access logs can be streamed to a private bucket in your organization, and from there to your SIEM. See [Audit Logs Streaming](./audit-logs-streaming).
+
 ## What Events Are Tracked?
 
 Each action has an **event name** in `scope.action` format (e.g. `repo.create`, `collection.delete`). This is the `type` field in each log entry and in the exported JSON—use it when searching or filtering logs.
@@ -71,10 +75,14 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Event:** `org.rotate_token`
   - Token approval system — Enabling or disabling the policy, authorization requests, approvals, denials, and revocations.
   - **Events:** `org.token_approval.enabled`, `org.token_approval.disabled`, `org.token_approval.authorization_request`, `org.token_approval.authorization_request.authorized`, `org.token_approval.authorization_request.revoked`, `org.token_approval.authorization_request.denied`
-  - SSO — Logins and joins via SSO.
-  - **Events:** `org.sso_login`, `org.sso_join`
+  - Repository-scoped tokens — Enabling or disabling the policy.
+  - **Events:** `org.token_repo_scope.enabled`, `org.token_repo_scope.disabled`
+  - SSO — Logins and joins via SSO, and members authorizing or deauthorizing their access tokens and SSH keys.
+  - **Events:** `org.sso_login`, `org.sso_join`, `org.sso_credential.authorize`, `org.sso_credential.deauthorize`
 - **Join settings** — Domain-based access and automatic join configuration.
   - **Event:** `org.update_join_settings`
+- **Analytics exports** — Downloading the [Publisher Analytics](./publisher-analytics) CSV exports for repositories and blog posts.
+  - **Events:** `org.repo_analytics.export`, `org.blog_analytics.export`
 
 ### Membership and Access Control
 
@@ -94,6 +102,15 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
 - **Service account tokens**: Token creation, deletion, rotation, and updates (name, permissions, network security exemption), plus generation and revocation of the S3 credentials paired with a token.
   - **Events:** `org.service_account.token.create`, `org.service_account.token.delete`, `org.service_account.token.rotate`, `org.service_account.token.update`, `org.service_account.token.s3_credential.create`, `org.service_account.token.s3_credential.delete`
 
+### OAuth Apps
+
+- **OAuth app management** — Creation, updates (name, URLs, scopes, or token expiration), and deletion of [OAuth apps](./oauth#organization-owned-oauth-apps) owned by the organization, including its [Token Exchange app](./oauth#token-exchange-for-organizations-rfc-8693), and transfers of a member's personal app to the organization. Logo changes are not recorded.
+  - **Events:** `oauth.app.create`, `oauth.app.update`, `oauth.app.delete`, `oauth.app.move`
+- **Client secret** — Rotating the client secret (or adding one to a public app), removing it, and expiration of the secret by Hugging Face.
+  - **Events:** `oauth.app.secret.rotate`, `oauth.app.secret.delete`, `oauth.app.secret.expire`
+- **Token issuance** — Tokens issued to members through the organization's [Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693) app.
+  - **Event:** `oauth.token`
+
 ### Content and Resource Management
 
 - **Repository administration** — Creation, deletion, moving, disabling/re-enabling, duplication settings, DOI removal, resource group assignment, and general repo settings (visibility, gating, discussions, etc.). Also LFS file deletion.
@@ -103,8 +120,10 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
 - **Repository security** — Secrets and variables (individual and bulk add/update/remove).
   - **Events (secrets):** `repo.add_secret`, `repo.update_secret`, `repo.remove_secret`, `repo.add_secrets`, `repo.remove_secrets`
   - **Events (variables):** `repo.add_variable`, `repo.update_variable`, `repo.remove_variable`, `repo.add_variables`, `repo.remove_variables`
-- **Spaces configuration** — Storage tier changes, hardware (flavor) updates, and sleep time adjustments.
-  - **Events:** `spaces.add_storage`, `spaces.remove_storage`, `spaces.update_hardware`, `spaces.update_sleep_time`
+- **Spaces configuration** — Storage tier changes, volume changes, hardware (flavor) updates, sleep time adjustments, and enabling or disabling [Dev Mode](./spaces-dev-mode).
+  - **Events:** `spaces.add_storage`, `spaces.remove_storage`, `spaces.set_volumes`, `spaces.remove_volumes`, `spaces.update_hardware`, `spaces.update_sleep_time`, `spaces.update_dev_mode`
+- **Spaces SSH access** — Successful and denied SSH connections to a Space. Each entry records whether access was allowed and the fingerprint of the SSH key used.
+  - **Event:** `spaces.ssh_access`
 
 ### Resource Groups
 
@@ -117,8 +136,10 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
 
 ### Jobs and Scheduled Jobs
 
-- **Jobs** — Job creation (e.g. on a Space) and cancellation.
-  - **Events:** `jobs.create`, `jobs.cancel`
+- **Jobs** — Job creation (e.g. on a Space), cancellation, label updates, and exposed port changes.
+  - **Events:** `jobs.create`, `jobs.cancel`, `jobs.update_labels`, `jobs.update_expose`
+- **Jobs SSH access** — Successful and denied SSH connections to a job. Each entry records whether access was allowed, the authentication method (SSH key or access token), and the key fingerprint when an SSH key is used.
+  - **Event:** `jobs.ssh_access`
 - **Scheduled jobs** — Creating, deleting, resuming, suspending, and triggering runs.
   - **Events:** `scheduled_job.create`, `scheduled_job.delete`, `scheduled_job.resume`, `scheduled_job.suspend`, `scheduled_job.run`
 
@@ -133,4 +154,4 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
 
 ## Event reference
 
-The list above covers every event type shown in the audit log UI and export. Event names follow the `scope.action` pattern; scopes include `org`, `repo`, `collection`, `spaces`, `resource_group`, `jobs`, `scheduled_job`, and `billing`. The export action itself is recorded as `org.audit_log.export` but that event is not included in the default audit log view.
+The list above covers every event type shown in the audit log UI and export. Event names follow the `scope.action` pattern; scopes include `org`, `repo`, `collection`, `spaces`, `resource_group`, `jobs`, `scheduled_job`, `oauth`, and `billing`. The export action itself is recorded as `org.audit_log.export` but that event is not included in the default audit log view.

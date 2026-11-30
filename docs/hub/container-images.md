@@ -39,7 +39,7 @@ curl -X POST https://huggingface.co/api/containers/my-org/my-app \
   -d '{"private": true}'
 ```
 
-Create the repository before pushing: a push to a missing one fails with `NAME_UNKNOWN`. Who can pull and push follows the repository's visibility and each member's role in the organization.
+Create the repository before pushing: a push to a missing one fails with `NAME_UNKNOWN`. Who can pull and push follows the repository's visibility and each member's role in the organization, or in its Resource Group: see [Access Control](./container-images-access).
 
 ## Browsing Images on the Hub
 

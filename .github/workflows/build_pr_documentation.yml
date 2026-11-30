@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   build:
-    uses: huggingface/doc-builder/.github/workflows/build_pr_documentation.yml@b0ebdef9d91bf57322516b4ebb96c219d2263e30  # main
+    uses: huggingface/doc-builder/.github/workflows/build_pr_documentation.yml@e9da136da46901ef0de0e2df2c9354812dd9c1fd  # main
     with:
       commit_sha: ${{ github.event.pull_request.head.sha }}
       pr_number: ${{ github.event.number }}

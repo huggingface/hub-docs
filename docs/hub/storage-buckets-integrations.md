@@ -1,8 +1,11 @@
 # Bucket Integrations
 
-Storage Buckets can be read and written from many Python data libraries using `hf://buckets/` paths, backed by the [`huggingface_hub` filesystem interface](/docs/huggingface_hub/guides/hf_file_system).
+Most tools can already use a bucket, in one of two ways:
 
-For the underlying access mechanisms — mounts, volume mounts, and fsspec — see [Access Patterns](./storage-buckets-access).
+- **Python libraries built on fsspec** (pandas, Dask, PyArrow, and others) read and write `hf://buckets/` paths through the [`huggingface_hub` filesystem interface](/docs/huggingface_hub/guides/hf_file_system).
+- **Tools that talk to S3** (boto3, the AWS CLI, rclone, DVC, and others) work against the [S3-compatible API](./storage-buckets-s3).
+
+This page covers libraries with built-in bucket support, plus examples for common data libraries. For mounts and volume mounts, see [Access Patterns](./storage-buckets-access).
 
 ## pandas
 
@@ -69,6 +72,91 @@ from datasets import load_dataset
 ds = load_dataset("buckets/username/my-bucket", data_files=["data.parquet"])
 ```
 
+## datatrove
+
+[datatrove](https://github.com/huggingface/datatrove) readers and writers accept `hf://buckets/` paths. `HuggingFaceBucketWriter` uploads large outputs with Xet:
+
+```python
+from datatrove.pipeline.readers import ParquetReader
+from datatrove.pipeline.writers import HuggingFaceBucketWriter
+
+reader = ParquetReader(data_folder="hf://buckets/username/my-bucket/raw/")
+writer = HuggingFaceBucketWriter(bucket="username/my-bucket", prefix="filtered")
+```
+
+See the [datatrove README](https://github.com/huggingface/datatrove#hf-storage-buckets) for more.
+
+## LeRobot
+
+[LeRobot](https://huggingface.co/docs/lerobot/main/en/training_dataset_streaming) can stream a training dataset from a bucket. The bucket must hold the full dataset (`meta/`, Parquet and video files) at its root:
+
+```bash
+lerobot-train \
+  --dataset.repo_id=username/my-bucket \
+  --dataset.repo_type=bucket \
+  --dataset.streaming=true \
+  --policy.type=act
+```
+
+## Diffusers
+
+`diffusers-cli run` uploads its outputs to a bucket with `--push-to`. The bucket is created if it does not exist:
+
+```bash
+diffusers-cli run --model black-forest-labs/FLUX.1-dev --dtype bf16 \
+  --pipeline-kwargs '{"prompt": "an astronaut riding a horse"}' \
+  --push-to hf://buckets/username/my-bucket/outputs
+```
+
+See the [Diffusers CLI guide](https://huggingface.co/docs/diffusers/using-diffusers/cli) for more.
+
+## Trackio
+
+When [Trackio](https://huggingface.co/docs/trackio) logs to a Space, it stores run data in a bucket created from the Space ID. Pass `bucket_id` to `trackio.init()` to use a bucket you choose.
+
+## PyTorch Lightning
+
+[PyTorch Lightning](https://lightning.ai/docs/pytorch/stable/reference/common/remote_fs) can save checkpoints to a bucket and resume from them. Set the `ModelCheckpoint` directory to an `hf://buckets/` path:
+
+```python
+import lightning as L
+from lightning.pytorch.callbacks import ModelCheckpoint
+
+checkpoints = ModelCheckpoint(dirpath="hf://buckets/username/my-bucket/checkpoints", save_last=True)
+trainer = L.Trainer(callbacks=[checkpoints])
+trainer.fit(model, train_dataloader)
+
+# Resume from the bucket
+trainer.fit(model, train_dataloader, ckpt_path="hf://buckets/username/my-bucket/checkpoints/last.ckpt")
+```
+
+## PyIceberg
+
+[PyIceberg](https://py.iceberg.apache.org/) can store Iceberg tables in a bucket. Set the catalog's `warehouse` to an `hf://buckets/` path:
+
+```bash
+pip install "pyiceberg[hf,pyarrow,sql-sqlite]"
+```
+
+```python
+import pyarrow as pa
+from pyiceberg.catalog import load_catalog
+
+catalog = load_catalog(
+    "default",
+    type="sql",
+    uri="sqlite:///catalog.db",
+    warehouse="hf://buckets/username/my-bucket/warehouse",
+)
+
+df = pa.table({"id": [1, 2, 3], "text": ["a", "b", "c"]})
+catalog.create_namespace("default")
+table = catalog.create_table("default.my_table", schema=df.schema)
+table.append(df)
+```
+
+The table data and metadata go to the bucket. The SQLite catalog stays local.
+
 ## Inspect AI
 
 [Inspect AI](https://inspect.aisi.org.uk/) can write evaluation logs directly to a bucket — point its log directory at an `hf://buckets/` path (requires `huggingface_hub>=1.6.0`). Create the bucket and authenticate first (Inspect won't create it for you):
@@ -83,6 +171,10 @@ inspect view
 ```
 
 See [Inspect's eval logs guide](https://inspect.aisi.org.uk/eval-logs.html#sec-hugging-face-storage-buckets) for details.
+
+## OpenRouter
+
+[OpenRouter Broadcast](https://openrouter.ai/docs/guides/features/broadcast/hugging-face) can send traces of the requests you route through OpenRouter to a bucket, each saved as a separate JSON file, using [S3 credentials](./storage-buckets-s3#generating-s3-credentials). The traces contain full prompts and tool output, so use a private bucket. See [OpenRouter Broadcast traces](./agent-traces#openrouter-broadcast-traces) for how the Hub displays them.
 
 ## SkyPilot
 
@@ -159,4 +251,4 @@ See [Query with DuckDB](./storage-buckets-access#query-with-duckdb) for private 
 
 ## Coming soon
 
-Native `hf://` URL support is on the way for more libraries — including Polars and WebDataset. In the meantime, all of these already work today through the [S3-compatible API](./storage-buckets-s3).
+Native `hf://` URL support is on the way for more libraries — including WebDataset. In the meantime, all of these already work today through the [S3-compatible API](./storage-buckets-s3).
