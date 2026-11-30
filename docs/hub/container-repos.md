@@ -153,7 +153,7 @@ The registry deletes images that no tag points to anymore, directly or through a
 
 Images are billed as storage of the organization that owns them: private storage for private repositories, public storage for public ones, shared with its models, datasets and buckets. Each repository counts a layer once, however many tags and images use it, at the size it was pushed: compressed with `docker push` and other OCI clients, uncompressed with `hf image`, typically two to three times as much, sometimes more.
 
-Pulls cost nothing extra, from any cloud, GPU provider or your own machines: they count toward the monthly egress allowance included in the plan of whoever pulls, shown in [Download Analytics](./download-analytics). With Docker and other OCI clients, a pull counts each layer at the size it was pushed, as storage does.
+Pulls count toward the egress allowance included in your plan, shown in [Download Analytics](./download-analytics).
 
 Private storage is included in every plan: 100 GB for a free organization, and 1 TB per seat for Team and Enterprise organizations. Beyond it, Team and Enterprise organizations pay $18 per TB per month, with discounts at volume; a free organization needs to upgrade. For example:
 
