@@ -1,6 +1,6 @@
 # Hugging Face MCP Server
 
-The Hugging Face MCP (Model Context Protocol) Server connects your MCP‑compatible AI assistant (for example Codex, Cursor, VS Code extensions, Zed, ChatGPT or Claude Desktop) directly to the Hugging Face Hub. Once connected, your assistant can search and explore Hub resources and use community tools, all from within your editor, chat or CLI.
+The Hugging Face MCP (Model Context Protocol) Server connects your MCP‑compatible AI assistant (for example Codex, Cursor, VS Code extensions, Zed, ChatGPT, Claude, or Claude Code) directly to the Hugging Face Hub. Once connected, your assistant can search and explore Hub resources and use community tools, all from within your editor, chat or CLI.
 
 ## What you can do
 
@@ -14,7 +14,7 @@ The Hugging Face MCP (Model Context Protocol) Server connects your MCP‑compati
 
 1. Open your [MCP settings](https://huggingface.co/settings/mcp) while logged in and go to **Setup with your AI assistant**.
 
-2. Pick your client: select your MCP‑compatible client (for example Cursor, VS Code, Claude Desktop), or choose **Other Client** for clients without a dedicated entry (such as Zed). The page shows client‑specific instructions and a ready‑to‑copy configuration snippet.
+2. Pick your client: select your MCP‑compatible client (for example Cursor, VS Code, Claude, or Claude Code), or choose **Other Client** for clients without a dedicated entry (such as Zed). The page shows client‑specific instructions and a ready‑to‑copy configuration snippet.
 
 3. Paste and restart: copy the snippet into your client’s MCP configuration, save, and restart/reload the client. You should see “Hugging Face” (or similar) listed as a connected MCP server in your client.
 
@@ -29,10 +29,12 @@ Both standard MCP and Programmatic Tool Calling (PTC) modes share the same scope
 
 - **Anonymous access** (no token): lets you search public Hub content and Spaces (in standard MCP: `hf_fs`, `hub_repo_details`, documentation search, and public Space discovery) and invoke explicitly attached public `?gradio=<owner>/<space>` Space tools. The `dynamic_space` tool requires authentication (OAuth sign-in or a read `HF_TOKEN`).
 - **Access token (`HF_TOKEN`)**: exposes tools matching your token's permissions (read tokens grant repository and account read tools as well as `dynamic_space`; write tokens also enable repository writes, Jobs, and Sandboxes).
-- **OAuth / CIMD login**: when connecting an MCP client through the OAuth consent screen, the baseline default grant is `openid profile read-mcp read-repos` (represented by the visible **Read access to repositories** card), and you can optionally enable additional permission sections:
-  - **Read access to repositories** (`read-repos`) — included by default alongside the baseline OAuth grant (`openid profile read-mcp read-repos`).
+- **OAuth / CIMD login**: when connecting an MCP client through the OAuth consent screen, any non-optional scopes requested by the client form the baseline grant—when a client omits `scope`, the default baseline is `openid profile read-mcp read-repos`. You can optionally enable additional permission sections on the consent screen:
+  - **Read access to repositories** (`read-repos`) — visible card included in the default baseline.
   - **Create Repositories and Write Files** (`write-repos` + `contribute-repos`) — optional selectable section.
   - **Run and manage Jobs and Sandboxes** (`jobs`) — optional selectable section.
+
+Existing OAuth authorizations retain their previously granted scopes until you re-consent. To change your optional scope choices later, revoke the app under **Settings -> Connected Applications** (`/settings/applications`) and reconnect from your MCP client, or re-authorize with `prompt=consent`.
 
 Your `/settings/mcp` page displays client setup snippets (**Setup with your AI assistant**). While the `/api/settings/mcp` endpoint retains an `experimental` field for future experimental flags (currently empty), there are no experimental feature toggles on `/settings/mcp`.
 

@@ -7,7 +7,7 @@ Any public Gradio Space with a visible `MCP` badge exposes its functions as call
 From your [Hub MCP settings](https://huggingface.co/settings/mcp), open **Setup with your AI assistant**, select your MCP client (VS Code, Cursor, Claude Code, etc., or **Other Client**), and follow the setup instructions.
 
 > [!TIP]
-> Anonymous connections can search public Hub content and Spaces and invoke explicitly attached public `?gradio=<owner>/<space>` Space tools. Authenticating via OAuth (baseline grant `openid profile read-mcp read-repos`, shown as **Read access to repositories**) or an `HF_TOKEN` with **READ** permissions is required for the `dynamic_space` tool, to use your ZeroGPU quota, or to access private Spaces. If you prefer a token, you can <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank">create a new "Read" access token here</a>.
+> Anonymous connections can search public Hub content and Spaces and invoke explicitly attached public `?gradio=<owner>/<space>` Space tools. Authenticating via OAuth (default baseline grant `openid profile read-mcp read-repos`, shown as **Read access to repositories**) or an `HF_TOKEN` with **READ** permissions is required for the `dynamic_space` tool, to use your ZeroGPU quota, or to access private Spaces. If you prefer a token, you can <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank">create a new "Read" access token here</a>.
 
 ## Connect to MCP-compatible Spaces
 

@@ -93,13 +93,13 @@ This is particularly useful for ephemeral environments or MCP clients. See an [i
 
 #### Selectable consent scopes for MCP clients
 
-When authenticating an MCP client through the OAuth / CIMD consent flow, users receive the baseline default grant (`openid profile read-mcp read-repos`) and can choose which additional permission sections to grant directly on the consent screen rather than accepting a fixed bundle:
+When authenticating an MCP client through the OAuth / CIMD consent flow, any non-optional scopes requested by the client form the baseline grant—when the client omits `scope`, the default baseline is `openid profile read-mcp read-repos`. Rather than accepting a fixed bundle, users can choose which additional permission sections to grant directly on the consent screen:
 
-- **Read access to repositories** (`read-repos`) — visible card included by default alongside the baseline OAuth grant (`openid profile read-mcp read-repos`).
+- **Read access to repositories** (`read-repos`) — visible card included in the default baseline.
 - **Create Repositories and Write Files** (`write-repos` + `contribute-repos`) — optional selectable section.
 - **Run and manage Jobs and Sandboxes** (`jobs`) — optional selectable section.
 
-Note that `inference-api` is no longer requested by default for MCP clients. The Hugging Face MCP Server automatically exposes tools matching the scopes granted during consent.
+Note that `inference-api` is no longer requested by default for MCP clients. The Hugging Face MCP Server automatically exposes tools matching the scopes granted during consent. Existing OAuth authorizations retain their previously granted scopes until re-consent; to change optional scope choices later, revoke the app under **Settings -> Connected Applications** (`/settings/applications`) and reconnect, or re-authorize with `prompt=consent`.
 
 ## Device code OAuth
 
