@@ -26,9 +26,6 @@ The HF MCP Server works with any MCP-compatible client:
 
 #### 1. Open MCP Settings
 
-<!-- TODO: replace mcp-settings.png screenshot once updated /settings/mcp UI lands -->
-![MCP Settings Example](https://huggingface.co/huggingface/documentation-images/resolve/main/agents-docs/mcp-settings.png)
-
 Visit [huggingface.co/settings/mcp](https://huggingface.co/settings/mcp) while logged in.
 
 #### 2. Select Your Client
@@ -61,7 +58,7 @@ Your assistant calls MCP tools exposed by the Hugging Face server and returns re
 Use MCP-compatible Gradio Spaces directly from your assistant:
 
 1. Browse [Spaces with MCP support](https://huggingface.co/spaces?filter=mcp-server)
-2. Let your assistant discover and invoke them dynamically via `dynamic_space`, attach specific Spaces with `?gradio=<owner>/<space>` on `https://huggingface.co/mcp`, or connect directly to a Space's MCP endpoint (`/gradio_api/mcp/...`)
+2. When authenticated (OAuth sign-in or a read `HF_TOKEN`), let your assistant discover and invoke them dynamically via `dynamic_space`; attach specific Spaces with `?gradio=<owner>/<space>` on `https://huggingface.co/mcp` (works anonymously for public Spaces); or connect directly to a Space's Streamable HTTP MCP endpoint (`/gradio_api/mcp/`, or `/gradio_api/mcp/sse` for legacy SSE clients where supported)
 
 Gradio MCP apps expose their functions as tools with arguments and descriptions, so your assistant can call them directly. See [Spaces as MCP servers](./spaces-mcp-servers) for details.
 
@@ -94,7 +91,7 @@ The MCP Server gives your coding agent access to Hub search, Spaces, and communi
 **Cursor / VS Code / Zed:**
 
 1. Visit [huggingface.co/settings/mcp](https://huggingface.co/settings/mcp)
-2. Select your IDE from the list
+2. Select your IDE from the list (or choose **Other Client** for editors without a dedicated entry, such as Zed)
 3. Copy the configuration snippet
 4. Add it to your IDE's MCP settings
 5. Restart the IDE
@@ -157,7 +154,7 @@ hf auth login
 Use MCP-compatible Gradio Spaces directly from your coding agent:
 
 1. Browse [Spaces with MCP support](https://huggingface.co/spaces?filter=mcp-server)
-2. Invoke them dynamically via `dynamic_space`, pass `?gradio=<owner>/<space>` to `https://huggingface.co/mcp`, or connect directly to a Space's MCP endpoint (`/gradio_api/mcp/...`) — see [Spaces as MCP servers](./spaces-mcp-servers)
+2. Invoke them dynamically via `dynamic_space` (requires OAuth sign-in or a read `HF_TOKEN`), pass `?gradio=<owner>/<space>` to `https://huggingface.co/mcp` (works anonymously for public Spaces), or connect directly to a Space's Streamable HTTP MCP endpoint (`/gradio_api/mcp/`, or `/gradio_api/mcp/sse` for legacy SSE clients where supported) — see [Spaces as MCP servers](./spaces-mcp-servers)
 
 ### Example Workflow
 

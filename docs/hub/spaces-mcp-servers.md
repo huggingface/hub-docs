@@ -4,31 +4,35 @@ Any public Gradio Space with a visible `MCP` badge exposes its functions as call
 
 ## Setup your MCP Client
 
-From your [Hub MCP settings](https://huggingface.co/settings/mcp), open **Setup with your AI assistant**, select your MCP client (VS Code, Cursor, Claude Code, etc.), and follow the setup instructions.
-
-<!-- TODO: replace setup screenshot once updated /settings/mcp UI lands -->
-![image/png](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/wWm_GeuWF17OrMyJT4tMx.png)
+From your [Hub MCP settings](https://huggingface.co/settings/mcp), open **Setup with your AI assistant**, select your MCP client (VS Code, Cursor, Claude Code, etc., or **Other Client**), and follow the setup instructions.
 
 > [!TIP]
-> Public read tools work anonymously, but authenticating via OAuth (which defaults to **Read access to repositories**) or an `HF_TOKEN` with **READ** permissions is recommended—and required to use your ZeroGPU quota or access private Spaces. If you prefer a token, you can <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank">create a new "Read" access token here</a>.
+> Anonymous connections can search public Hub content and Spaces and invoke explicitly attached public `?gradio=<owner>/<space>` Space tools. Authenticating via OAuth (baseline grant `openid profile read-mcp read-repos`, shown as **Read access to repositories**) or an `HF_TOKEN` with **READ** permissions is required for the `dynamic_space` tool, to use your ZeroGPU quota, or to access private Spaces. If you prefer a token, you can <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank">create a new "Read" access token here</a>.
 
 ## Connect to MCP-compatible Spaces
 
 Browse [Spaces with MCP support](https://huggingface.co/spaces?filter=mcp-server) or look for the grey **MCP** badge on any Space card. There are three ways to use an MCP-compatible Space from your client:
 
-1. **Dynamic discovery via the Hugging Face MCP Server (`dynamic_space`)**: When connected to `https://huggingface.co/mcp`, your assistant can discover and invoke MCP-compatible Spaces on the fly using the built-in `dynamic_space` tool—no extra configuration required.
-2. **Attach specific Spaces via URL query parameters**: Pass one or more Spaces directly in the Hugging Face MCP Server URL with `?gradio=<owner>/<space>`:
+1. **Dynamic discovery via the Hugging Face MCP Server (`dynamic_space`, standard MCP)**: When authenticated with OAuth or a read `HF_TOKEN` on `https://huggingface.co/mcp`, your assistant can discover and invoke MCP-compatible Spaces on the fly using the standard MCP `dynamic_space` tool—no extra configuration required. (Programmatic Tool Calling uses its own Space tools, such as `hf_space_tools` and `hf_space_invoke`.)
+2. **Attach specific Spaces via URL query parameters (standard MCP)**: Pass one or more comma-separated Spaces directly in the Hugging Face MCP Server URL with `?gradio=<owner>/<space>` (public Spaces attached this way also work anonymously):
    ```text
    https://huggingface.co/mcp?gradio=evalstate/flux1_schnell
    ```
-   If your MCP client has limited image support and you want text-only responses, append `&no_image_content=true`.
-3. **Connect directly to a Space's MCP endpoint**: Every MCP-enabled Gradio Space hosts its own MCP server at `https://<space-subdomain>.hf.space/gradio_api/mcp/sse` (or Streamable HTTP at `/gradio_api/mcp/`), which you can add directly to your MCP client configuration.
+   To attach multiple Spaces or strip embedded image content blocks from tool responses (for clients with limited image support), combine parameters with `&` (never a second `?`):
+   ```text
+   https://huggingface.co/mcp?gradio=owner/a,owner/b&no_image_content=true
+   ```
+   When preserving OAuth login:
+   ```text
+   https://huggingface.co/mcp?login&gradio=owner/space&no_image_content=true
+   ```
+3. **Connect directly to a Space's MCP endpoint**: MCP-enabled Gradio Spaces expose a Streamable HTTP MCP endpoint at `https://<space-subdomain>.hf.space/gradio_api/mcp/` (legacy SSE clients may use `/gradio_api/mcp/sse` where supported by the Space's Gradio version), which you can add directly to your MCP client configuration.
 
 See also [Spaces as Agent Tools](./spaces-agents) for additional ways to use Spaces with AI agents.
 
 ## Use Spaces from your MCP client
 
-Once connected, your MCP client can list and call the tools exposed by the Space (or discover them dynamically via `dynamic_space`). Restart or reload your client if you update its MCP server URL configuration.
+Once connected, your MCP client can list and call the tools exposed by the Space (or discover them dynamically via `dynamic_space` when authenticated). Restart or reload your client if you update its MCP server URL configuration.
 
 > [!TIP]
 > For ZeroGPU Spaces, your quota will be used when the tool is called, if you run out of quota you can <a href="https://huggingface.co/subscribe/pro?from=ZeroGPU" target="_blank">subscribe to PRO</a> to get 40 minutes of daily quota (x8 more quota than free users). For example your PRO account lets you generate up to 600 images per day using FLUX.1-schnell.

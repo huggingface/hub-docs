@@ -93,9 +93,9 @@ This is particularly useful for ephemeral environments or MCP clients. See an [i
 
 #### Selectable consent scopes for MCP clients
 
-When authenticating an MCP client through the OAuth / CIMD consent flow, users can choose which permission sections to grant directly on the consent screen rather than accepting a fixed bundle:
+When authenticating an MCP client through the OAuth / CIMD consent flow, users receive the baseline default grant (`openid profile read-mcp read-repos`) and can choose which additional permission sections to grant directly on the consent screen rather than accepting a fixed bundle:
 
-- **Read access to repositories** (`read-repos`) — included by default.
+- **Read access to repositories** (`read-repos`) — visible card included by default alongside the baseline OAuth grant (`openid profile read-mcp read-repos`).
 - **Create Repositories and Write Files** (`write-repos` + `contribute-repos`) — optional selectable section.
 - **Run and manage Jobs and Sandboxes** (`jobs`) — optional selectable section.
 

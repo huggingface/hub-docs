@@ -14,7 +14,7 @@ The Hugging Face MCP (Model Context Protocol) Server connects your MCP‑compati
 
 1. Open your [MCP settings](https://huggingface.co/settings/mcp) while logged in and go to **Setup with your AI assistant**.
 
-2. Pick your client: select your MCP‑compatible client (for example Cursor, VS Code, Zed, Claude Desktop). The page shows client‑specific instructions and a ready‑to‑copy configuration snippet.
+2. Pick your client: select your MCP‑compatible client (for example Cursor, VS Code, Claude Desktop), or choose **Other Client** for clients without a dedicated entry (such as Zed). The page shows client‑specific instructions and a ready‑to‑copy configuration snippet.
 
 3. Paste and restart: copy the snippet into your client’s MCP configuration, save, and restart/reload the client. You should see “Hugging Face” (or similar) listed as a connected MCP server in your client.
 
@@ -23,21 +23,18 @@ The Hugging Face MCP (Model Context Protocol) Server connects your MCP‑compati
 > [!TIP]
 > The settings page generates the exact configuration your client expects under **Setup with your AI assistant**. Use it rather than writing config by hand.
 
-<!-- TODO: replace hf-mcp-settings-new.png screenshot once updated /settings/mcp UI lands -->
-![MCP Settings Example](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hf-mcp-settings-new.png)
-
 ### Authentication & OAuth consent scopes
 
-MCP tools (for both Programmatic Tool Calling and standard/legacy MCP modes) are served automatically based on your **authentication scope** rather than tool checkboxes in `/settings/mcp`:
+Both standard MCP and Programmatic Tool Calling (PTC) modes share the same scope-based authorization—tools are served automatically based on your **authentication scope** rather than tool checkboxes in `/settings/mcp`. The two modes expose different tool inventories: `hf_fs`, `hub_repo_details`, `dynamic_space`, and `?gradio=<owner>/<space>` URL attachments are standard MCP features, whereas PTC uses its own tool inventory (for example `hf_space_tools` and `hf_space_invoke`) and ignores `?gradio=...` query parameters.
 
-- **Anonymous access** (no token): exposes public read tools (`hf_fs`, `hub_repo_details`, documentation search, and public Space discovery).
-- **Access token (`HF_TOKEN`)**: exposes tools matching your token's permissions (read tokens grant repository and account read tools; write tokens also enable repository writes, Jobs, and Sandboxes).
-- **OAuth / CIMD login**: when connecting an MCP client through the OAuth consent screen, you can choose which permission sections to grant:
-  - **Read access to repositories** (`read-repos`) — included by default.
+- **Anonymous access** (no token): lets you search public Hub content and Spaces (in standard MCP: `hf_fs`, `hub_repo_details`, documentation search, and public Space discovery) and invoke explicitly attached public `?gradio=<owner>/<space>` Space tools. The `dynamic_space` tool requires authentication (OAuth sign-in or a read `HF_TOKEN`).
+- **Access token (`HF_TOKEN`)**: exposes tools matching your token's permissions (read tokens grant repository and account read tools as well as `dynamic_space`; write tokens also enable repository writes, Jobs, and Sandboxes).
+- **OAuth / CIMD login**: when connecting an MCP client through the OAuth consent screen, the baseline default grant is `openid profile read-mcp read-repos` (represented by the visible **Read access to repositories** card), and you can optionally enable additional permission sections:
+  - **Read access to repositories** (`read-repos`) — included by default alongside the baseline OAuth grant (`openid profile read-mcp read-repos`).
   - **Create Repositories and Write Files** (`write-repos` + `contribute-repos`) — optional selectable section.
   - **Run and manage Jobs and Sandboxes** (`jobs`) — optional selectable section.
 
-Your `/settings/mcp` page is used for client setup snippets (**Setup with your AI assistant**) and optional **Experimental** feature toggles (the only settings exposed via `/api/settings/mcp`).
+Your `/settings/mcp` page displays client setup snippets (**Setup with your AI assistant**). While the `/api/settings/mcp` endpoint retains an `experimental` field for future experimental flags (currently empty), there are no experimental feature toggles on `/settings/mcp`.
 
 ## Using the server
 
@@ -56,29 +53,26 @@ Your assistant will navigate the Hub using the tools automatically exposed by th
 
 ## Built-in Tools
 
-Built-in tools are enabled automatically according to the scopes granted during OAuth consent or the permissions of your `HF_TOKEN`—you no longer need to toggle them in `/settings/mcp`.
+Built-in tools are enabled automatically according to the scopes granted during OAuth consent or the permissions of your `HF_TOKEN`—you no longer need to toggle them in `/settings/mcp`. Both standard MCP and Programmatic Tool Calling (PTC) use the same scope-based authorization, though each mode exposes its own tool inventory.
 
-Most Hub tasks can be efficiently completed with `hf_fs` (which lets your assistant navigate the Hub, including semantic searches of documentation and Spaces) and `hub_repo_details` (**Hub Repository Details**, enabled by default).
+In standard MCP mode, most Hub tasks can be efficiently completed with `hf_fs` (which lets your assistant navigate the Hub, including semantic searches of documentation and Spaces) and `hub_repo_details` (**Hub Repository Details**, enabled by default). PTC mode exposes its own tool set (for example `hf_space_tools` and `hf_space_invoke`).
 
 | Capability | Required Scope / Token | Description |
 |------------|------------------------|-------------|
-| **Hub Navigation & Details** (`hf_fs`, `hub_repo_details`) | Anonymous or `read-repos` (default) | Navigate the Hub, inspect repository details, and run semantic searches across docs and Spaces. |
+| **Hub Navigation & Details** (standard MCP: `hf_fs`, `hub_repo_details`) | Anonymous or `read-repos` (default) | Navigate the Hub, inspect repository details, and run semantic searches across docs and Spaces. |
 | **Create Repositories and Write Files** | `write-repos` + `contribute-repos` (or write `HF_TOKEN`) | Create repositories and write files to repositories. |
 | **Jobs and Sandboxes** | `jobs` (or write `HF_TOKEN`) | Run, monitor, and schedule Jobs on Hugging Face infrastructure, and create and manage **Sandboxes** (now graduated out of Experimental). |
 
 > [!NOTE]
 > **Hub Repository Search** (`hub_repo_search`) is deprecated and superseded by `hf_fs` and `hub_repo_details`.
 
-> [!TIP]
-> Optional **Experimental** features are added from time to time and can be toggled in your [MCP settings](https://huggingface.co/settings/mcp) (`/api/settings/mcp`). Try them and share feedback on whether they improve your experience [here](https://huggingface.co/spaces/huggingface/HuggingDiscussions/discussions/69).
-
 ## Community tools (Spaces)
 
 You can use MCP‑compatible Gradio Spaces built by the community directly from your assistant without manually adding them in `/settings/mcp`:
 
-- **Discover and invoke dynamically (`dynamic_space`)**: Your assistant can search [MCP-compatible Spaces](https://huggingface.co/spaces?filter=mcp-server) and call them on the fly at runtime via the built-in `dynamic_space` tool.
-- **Connect specific Spaces via URL parameter**: Append `?gradio=<owner>/<space>` to the MCP server URL (for example, `https://huggingface.co/mcp?gradio=evalstate/flux1_schnell`) to expose a Space's tools directly in your client. You can pass multiple Spaces or combine with `?no_image_content=true` if your MCP client has limited image support and you prefer text-only responses.
-- **Connect directly to a Space's MCP endpoint**: Every MCP-enabled Gradio Space also exposes its own MCP endpoint (`https://<space-subdomain>.hf.space/gradio_api/mcp/...`) that you can configure directly in any MCP client.
+- **Discover and invoke dynamically (`dynamic_space`, standard MCP)**: When authenticated (OAuth sign-in or a read `HF_TOKEN`), your assistant can search [MCP-compatible Spaces](https://huggingface.co/spaces?filter=mcp-server) and call them on the fly at runtime via the standard MCP `dynamic_space` tool. (Anonymous connections can still search public Spaces, but `dynamic_space` requires authentication; PTC mode uses its own Space tools such as `hf_space_tools` and `hf_space_invoke`.)
+- **Connect specific Spaces via URL parameter (standard MCP)**: Append `?gradio=<owner>/<space>` to the MCP server URL (for example, `https://huggingface.co/mcp?gradio=evalstate/flux1_schnell`) to expose a Space's tools directly in your client—public Spaces attached this way also work anonymously. Pass multiple comma-separated Spaces and combine query parameters with `&` (never a second `?`), for example `https://huggingface.co/mcp?gradio=owner/a,owner/b&no_image_content=true` or `https://huggingface.co/mcp?login&gradio=owner/space&no_image_content=true`. Adding `no_image_content=true` strips embedded image content blocks from tool responses for clients with limited image support.
+- **Connect directly to a Space's MCP endpoint**: MCP-enabled Gradio Spaces expose a Streamable HTTP MCP endpoint at `https://<space-subdomain>.hf.space/gradio_api/mcp/` (legacy SSE clients may use `/gradio_api/mcp/sse` where supported by the Space's Gradio version), which you can configure directly in any MCP client.
 
 Gradio MCP apps expose their functions as tools (with arguments and descriptions) so your assistant can call them directly.
 
