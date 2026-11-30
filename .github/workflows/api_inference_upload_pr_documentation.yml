@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    uses: huggingface/doc-builder/.github/workflows/upload_pr_documentation.yml@9db6ba7fd39f071a24a504b8b4cb01248f6d3c88  # main
+    uses: huggingface/doc-builder/.github/workflows/upload_pr_documentation.yml@e9da136da46901ef0de0e2df2c9354812dd9c1fd  # main
     with:
       package_name: inference-providers
     secrets:
