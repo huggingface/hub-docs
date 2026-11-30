@@ -299,4 +299,4 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 
 Each provider serving the model shows a status (`staging` or `live`), the related task (here, `conversational`) and the providerId. In practice, this information is relevant for the JS and Python clients. 
 
-For chat models routed through [OpenRouter](./providers), the mapping lists each provider serving the model under its Hugging Face provider name (for example `together` or `fireworks-ai`), with status `live`, task `conversational` and the model id used by OpenRouter as `providerId`. `openrouter` itself is not listed as a provider.
+For chat models routed through [OpenRouter](./providers), the mapping lists each provider serving the model under its Hugging Face provider name (for example `together` or `baseten`), with status `live`, task `conversational` and the model id used by OpenRouter as `providerId`. `openrouter` itself is not listed as a provider.
