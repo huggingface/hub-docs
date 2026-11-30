@@ -4,7 +4,13 @@
 
 If you are interested in Keras 3.x support, check out [this guide](./keras).
 
-Once installed, you just need to use the `from_pretrained_keras` method to load a model from the Hub. Read more about `from_pretrained_keras` [here](https://huggingface.co/docs/huggingface_hub/main/en/package_reference/mixins#huggingface_hub.from_pretrained_keras).
+`huggingface_hub` v1.0 removed the Keras 2.x helpers, so install an older version:
+
+```bash
+pip install "huggingface_hub<1.0"
+```
+
+Then use the `from_pretrained_keras` method to load a model from the Hub. Read more about `from_pretrained_keras` [here](https://huggingface.co/docs/huggingface_hub/v0.36.2/en/package_reference/mixins#huggingface_hub.from_pretrained_keras).
 
 ```py
 from huggingface_hub import from_pretrained_keras
@@ -17,7 +23,7 @@ print(f'The image is a {classes[(np.argmax(prediction))]}!')
 # The image is a sunflower!
 ```
 
-You can also host your `tf-keras` model on the Hub. However, keep in mind that `tf-keras` is a legacy framework. To reach a maximum number of users, we recommend to create your model using Keras 3.x and share it natively as described above. For more details about uploading `tf-keras` models, check out [`push_to_hub_keras` documentation](https://huggingface.co/docs/huggingface_hub/main/en/package_reference/mixins#huggingface_hub.push_to_hub_keras).
+You can also host your `tf-keras` model on the Hub. However, keep in mind that `tf-keras` is a legacy framework. To reach a maximum number of users, we recommend to create your model using Keras 3.x and share it natively as described above. For more details about uploading `tf-keras` models, check out [`push_to_hub_keras` documentation](https://huggingface.co/docs/huggingface_hub/v0.36.2/en/package_reference/mixins#huggingface_hub.push_to_hub_keras).
 
 ```py
 from huggingface_hub import push_to_hub_keras
