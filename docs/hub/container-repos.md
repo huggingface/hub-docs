@@ -14,7 +14,7 @@ Push and pull images with [`hf image`](#pushing-and-pulling-with-hf-image), the 
 
 - **Next to the rest of your work**: images live in your organization, with the same members, roles, visibility and [User Access Tokens](./security-tokens) as your other repos. There is no separate registry account to manage.
 - **On your Hub storage**: images count toward your organization's [storage](#pricing), public or private, with no separate registry bill.
-- **Served by the Hub's CDN**: layers are stored on Xet and downloaded through the Hugging Face CDN wherever you run them, with egress included in your plan.
+- **Served by the Hub's CDN**: layers are stored on Xet and served through the Hugging Face CDN wherever you run them, with egress included in your plan.
 - **A standard registry**: Docker, Podman, containerd and Kubernetes, crane, skopeo, ORAS, Helm and cosign work as they are, with multi-arch images and referrers (signatures, SBOMs and other artifacts attached to an image).
 - **Faster with `hf image`**: the Hub's own client uploads only the parts of a layer that changed since the previous version, and pulls layers straight from Xet with nothing to decompress.
 - **Cleaned up for you**: images that no tag points to are deleted automatically, so your storage follows what you tag.
@@ -50,20 +50,20 @@ Every repository has a page on the Hub listing its tags, at `https://huggingface
 
 ## Pushing and Pulling with `hf image`
 
-[`hf image`](https://github.com/huggingface/hf-image), an extension of the `hf` CLI, is the fastest way to push and pull. It stores layers uncompressed on [Xet](./xet/index): a push only uploads the parts of each layer that changed since the previous version, and a pull downloads layers over many connections and unpacks them as they arrive, with nothing to decompress.
+[`hf image`](https://github.com/huggingface/hf-image), an extension of the `hf` CLI, is the recommended client. It stores layers uncompressed on [Xet](./xet/index): a push only uploads the parts of each layer that changed since the previous version, and a pull downloads layers over many connections and unpacks them as they arrive, with nothing to decompress.
 
 ```bash
 hf extensions install hf-image
 hf auth login                                   # or set HF_TOKEN
 hf image build -t cr.hf.co/my-org/my-app:v2 .   # build from your Dockerfile and push
-hf image push cr.hf.co/my-org/my-app:v2         # or push an image already in Docker
+hf image push cr.hf.co/my-org/my-app:v2         # or push a local image with that name
 hf image pull cr.hf.co/my-org/my-app:v2
 hf image run --rm cr.hf.co/my-org/my-app:v2     # pull if needed, then docker run
 ```
 
 It uses your Hugging Face [User Access Token](./security-tokens) (`read` to pull, `write` to push) and needs Docker with the [containerd image store](https://docs.docker.com/engine/storage/containerd/), on Linux or macOS. Any client can pull the images it pushes, and it pulls images pushed by any client.
 
-Because `hf image` stores layers uncompressed, the images it pushes get different digests than with `docker push`, and [count for more storage](#pricing). To keep the `docker push` digests, for signatures or deployments pinned by digest, use `hf image push --preserve-digests`. It is slower: changed layers are then pushed and pulled in full, as with `docker push`.
+Because `hf image` stores layers uncompressed, the images it pushes get different digests than with `docker push`, and [count for more storage](#pricing). To keep the `docker push` digests, for signatures or deployments pinned by digest, use `hf image push --preserve-digests`. It is slower: a changed layer is then uploaded in full, and pulls decompress it, as with `docker push`.
 
 ## Using Docker and Other OCI Clients
 
@@ -130,15 +130,13 @@ hf image untag cr.hf.co/my-org/my-app:v1                # prints the image's dig
 hf image delete cr.hf.co/my-org/my-app@sha256:<digest>
 ```
 
-If something still references the image, such as another tag, the deletion is refused and lists what to remove first. Deleting a multi-arch image also deletes its platform images.
+Removing its tags is enough: [garbage collection](#garbage-collection) deletes the image a few hours later. Deleting it by digest removes it right away. If something still references the image, such as another tag, the deletion is refused and lists what to remove first. Deleting a multi-arch image leaves its platform images to garbage collection.
 
 Other clients that delete tags work too, such as crane:
 
 ```bash
 crane delete cr.hf.co/my-org/my-app:v1
 ```
-
-Deleting an image's tags is enough: [garbage collection](#garbage-collection) then deletes the image.
 
 ## Garbage Collection
 
@@ -153,13 +151,13 @@ The registry deletes images that no tag points to anymore, directly or through a
 
 ## Pricing
 
-Images are billed as storage of the organization that owns them: private storage for private repositories, public storage for public ones, shared with its models, datasets and buckets. Each repository counts a layer once, however many tags and images use it, at the size it was pushed: compressed with `docker push` and other OCI clients, uncompressed with `hf image`, typically two to three times as much.
+Images are billed as storage of the organization that owns them: private storage for private repositories, public storage for public ones, shared with its models, datasets and buckets. Each repository counts a layer once, however many tags and images use it, at the size it was pushed: compressed with `docker push` and other OCI clients, uncompressed with `hf image`, typically two to three times as much, sometimes more.
 
 Pulls cost nothing extra, from any cloud, GPU provider or your own machines: they count toward the monthly egress allowance included in the plan of whoever pulls, shown in [Download Analytics](./download-analytics).
 
-Private storage is included in every plan: 100 GB for a free organization, and 1 TB per seat for Team and Enterprise organizations. Beyond it, private storage costs $18 per TB per month, with discounts at volume. For example:
+Private storage is included in every plan: 100 GB for a free organization, and 1 TB per seat for Team and Enterprise organizations. Beyond it, Team and Enterprise organizations pay $18 per TB per month, with discounts at volume; a free organization needs to upgrade. For example:
 
 - 20 tagged versions of an image pushed as 5 GB, all sharing the same 4 GB base layers, take 4 + 20 × 1 = 24 GB: they fit in a free organization's private storage.
-- A Team organization with 10 members includes 10 TB of private storage. 12 releases of a vLLM image, about 9 GB each compressed and 20 GB uncompressed, use 110 GB of it pushed with `docker push`, 240 GB with `hf image`.
+- A Team organization with 10 members includes 10 TB of private storage. 12 releases of a vLLM image, about 9 GB each compressed and 21 GB uncompressed, use 110 GB of it pushed with `docker push`, 250 GB with `hf image`.
 
 For usage above the [free tier](./storage-limits#storage-plans), see [hf.co/storage](https://huggingface.co/storage). For general billing information, see the [Billing](./billing) documentation.
