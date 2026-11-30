@@ -26,6 +26,7 @@ The HF MCP Server works with any MCP-compatible client:
 
 #### 1. Open MCP Settings
 
+<!-- TODO: replace mcp-settings.png screenshot once updated /settings/mcp UI lands -->
 ![MCP Settings Example](https://huggingface.co/huggingface/documentation-images/resolve/main/agents-docs/mcp-settings.png)
 
 Visit [huggingface.co/settings/mcp](https://huggingface.co/settings/mcp) while logged in.
@@ -43,7 +44,7 @@ Copy the configuration snippet into your client's MCP settings, save, and restar
 
 ### What You Can Do
 
-Once connected, ask your assistant to use Hugging Face tools among the ones you selected in your configuration:
+Once connected, ask your assistant to use Hugging Face tools (available tools are determined automatically by your authentication scope):
 
 | Task | Example Prompt |
 | ---- | -------------- |
@@ -57,13 +58,12 @@ Your assistant calls MCP tools exposed by the Hugging Face server and returns re
 
 ### Add Community Tools
 
-Extend your setup with MCP-compatible Gradio Spaces:
+Use MCP-compatible Gradio Spaces directly from your assistant:
 
 1. Browse [Spaces with MCP support](https://huggingface.co/spaces?filter=mcp-server)
-2. Add them in your [MCP settings](https://huggingface.co/settings/mcp)
-3. Restart your client to pick up new tools
+2. Let your assistant discover and invoke them dynamically via `dynamic_space`, attach specific Spaces with `?gradio=<owner>/<space>` on `https://huggingface.co/mcp`, or connect directly to a Space's MCP endpoint (`/gradio_api/mcp/...`)
 
-Gradio MCP apps expose their functions as tools with arguments and descriptions, so your assistant can call them directly.
+Gradio MCP apps expose their functions as tools with arguments and descriptions, so your assistant can call them directly. See [Spaces as MCP servers](./spaces-mcp-servers) for details.
 
 ### Learn More
 
@@ -154,11 +154,10 @@ hf auth login
 
 #### Adding Community Tools
 
-Extend your setup with MCP-compatible Gradio Spaces:
+Use MCP-compatible Gradio Spaces directly from your coding agent:
 
 1. Browse [Spaces with MCP support](https://huggingface.co/spaces?filter=mcp-server)
-2. Add them in your [MCP settings](https://huggingface.co/settings/mcp)
-3. Restart your IDE
+2. Invoke them dynamically via `dynamic_space`, pass `?gradio=<owner>/<space>` to `https://huggingface.co/mcp`, or connect directly to a Space's MCP endpoint (`/gradio_api/mcp/...`) — see [Spaces as MCP servers](./spaces-mcp-servers)
 
 ### Example Workflow
 

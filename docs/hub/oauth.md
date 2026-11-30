@@ -91,6 +91,16 @@ Native apps and MCP clients that receive the authorization code on a local port 
 
 This is particularly useful for ephemeral environments or MCP clients. See an [implementation example](https://github.com/huggingface/chat-ui/pull/1978) in Hugging Chat.
 
+#### Selectable consent scopes for MCP clients
+
+When authenticating an MCP client through the OAuth / CIMD consent flow, users can choose which permission sections to grant directly on the consent screen rather than accepting a fixed bundle:
+
+- **Read access to repositories** (`read-repos`) — included by default.
+- **Create Repositories and Write Files** (`write-repos` + `contribute-repos`) — optional selectable section.
+- **Run and manage Jobs and Sandboxes** (`jobs`) — optional selectable section.
+
+Note that `inference-api` is no longer requested by default for MCP clients. The Hugging Face MCP Server automatically exposes tools matching the scopes granted during consent.
+
 ## Device code OAuth
 
 Device code flow lets users authorize an app on one device (e.g. a CLI) by entering a short code on another device (e.g. a phone or browser). No redirect URI or browser on the device running the app is required.
@@ -153,7 +163,8 @@ The currently supported scopes are:
 - `inference-api`: Make inference requests to [Inference Providers](https://huggingface.co/docs/inference-providers/index) on behalf of the user.
 - `read-endpoints`: View the user's [Inference Endpoints](https://huggingface.co/docs/inference-endpoints/index) and make inference requests to them on behalf of the user.
 - `write-endpoints`: Manage the user's Inference Endpoints, including creating and deleting them. Includes `read-endpoints` access.
-- `jobs`: Run [jobs](https://huggingface.co/docs/huggingface_hub/main/en/guides/jobs)
+- `jobs`: Run and manage [Jobs](https://huggingface.co/docs/huggingface_hub/main/en/guides/jobs) and Sandboxes.
+- `read-mcp`: Read experimental MCP settings for the user.
 - `webhooks`: Manage [webhooks](https://huggingface.co/docs/huggingface_hub/main/en/guides/webhooks)
 - `write-discussions`: Open discussions and Pull Requests on behalf of the user as well as interact with discussions (including reactions, posting/editing comments, closing discussions, ...). To open Pull Requests on private repos, you need to request the `read-repos` scope as well.
 

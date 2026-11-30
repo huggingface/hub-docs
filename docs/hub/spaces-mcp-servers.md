@@ -1,31 +1,34 @@
 # Spaces as MCP servers
 
-You can **expose any public Space that has a visible `MCP` badge into a callable tool** that will be available in any MCP-compatible client, you can add as many Spaces as you want and without writing a single line of code.
+Any public Gradio Space with a visible `MCP` badge exposes its functions as callable MCP tools that you can use from any MCP-compatible client—without writing a single line of code.
 
 ## Setup your MCP Client
 
-From your [Hub MCP settings](https://huggingface.co/settings/mcp), select your MCP client (VSCode, Cursor, Claude Code, etc.) then follow the setup instructions. 
+From your [Hub MCP settings](https://huggingface.co/settings/mcp), open **Setup with your AI assistant**, select your MCP client (VS Code, Cursor, Claude Code, etc.), and follow the setup instructions.
 
+<!-- TODO: replace setup screenshot once updated /settings/mcp UI lands -->
 ![image/png](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/wWm_GeuWF17OrMyJT4tMx.png)
 
+> [!TIP]
+> Public read tools work anonymously, but authenticating via OAuth (which defaults to **Read access to repositories**) or an `HF_TOKEN` with **READ** permissions is recommended—and required to use your ZeroGPU quota or access private Spaces. If you prefer a token, you can <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank">create a new "Read" access token here</a>.
 
-> [!WARNING]
-> You need a valid Hugging Face token with <strong>READ</strong> permissions to use MCP tools. If you don't have one, <a href="https://huggingface.co/settings/tokens/new?tokenType=read" target="_blank">create a new "Read" access token here</a>.
+## Connect to MCP-compatible Spaces
 
-## Add an existing Space to your MCP tools
+Browse [Spaces with MCP support](https://huggingface.co/spaces?filter=mcp-server) or look for the grey **MCP** badge on any Space card. There are three ways to use an MCP-compatible Space from your client:
 
-![image/png](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/ex9KRpvamn84ZaOlSp_Bj.png)
+1. **Dynamic discovery via the Hugging Face MCP Server (`dynamic_space`)**: When connected to `https://huggingface.co/mcp`, your assistant can discover and invoke MCP-compatible Spaces on the fly using the built-in `dynamic_space` tool—no extra configuration required.
+2. **Attach specific Spaces via URL query parameters**: Pass one or more Spaces directly in the Hugging Face MCP Server URL with `?gradio=<owner>/<space>`:
+   ```text
+   https://huggingface.co/mcp?gradio=evalstate/flux1_schnell
+   ```
+   If your MCP client has limited image support and you want text-only responses, append `&no_image_content=true`.
+3. **Connect directly to a Space's MCP endpoint**: Every MCP-enabled Gradio Space hosts its own MCP server at `https://<space-subdomain>.hf.space/gradio_api/mcp/sse` (or Streamable HTTP at `/gradio_api/mcp/`), which you can add directly to your MCP client configuration.
 
+See also [Spaces as Agent Tools](./spaces-agents) for additional ways to use Spaces with AI agents.
 
-1. Browse compatible [Spaces](https://huggingface.co/spaces?filter=mcp-server) to find Spaces that are usable via MCP. You can also look for the grey **MCP** badge on any Spaces card.
-2. Click the badge and choose **Add to MCP tools** then confirm when asked.
-3. The Space should be listed in your MCP Server settings in the Spaces Tools section.
+## Use Spaces from your MCP client
 
-![image/png](https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/uI4PsneUZoWn_TExhNJyt.png)
-
-## Use Spaces from your MCP client 
-
-If your MCP client is configured correctly, the Spaces you added will be available instantly without changing anything (if it doesn't restart your client and it should appear). Most MCP clients will list what tools are currently loaded so you can make sure the Space is available.
+Once connected, your MCP client can list and call the tools exposed by the Space (or discover them dynamically via `dynamic_space`). Restart or reload your client if you update its MCP server URL configuration.
 
 > [!TIP]
 > For ZeroGPU Spaces, your quota will be used when the tool is called, if you run out of quota you can <a href="https://huggingface.co/subscribe/pro?from=ZeroGPU" target="_blank">subscribe to PRO</a> to get 40 minutes of daily quota (x8 more quota than free users). For example your PRO account lets you generate up to 600 images per day using FLUX.1-schnell.
@@ -63,7 +66,7 @@ demo = gr.Interface(fn=letter_counter,
 demo.launch(mcp_server=True)   # exposes an MCP schema automatically
 ```
 
-Push the app to a **Gradio Space** and it will automatically receive the **MCP** badge. Anyone can then add it as a tool with a single click.
+Push the app to a **Gradio Space** and it will automatically receive the **MCP** badge. Anyone can then connect to it from an MCP client or invoke it via the Hugging Face MCP Server.
 
 > [!TIP]
 > It's also quite easy to convert an existing Gradio Space to MCP server. Duplicate it from the context menu then just add the <code>mcp_server=True</code> parameter to your <code>launch()</code> method, and ensure your functions have clear type hints and docstrings - you can use AI tools to automate this quite easily (<a href="https://huggingface.co/spaces/Lightricks/ltx-video-distilled/discussions/22/files" target="_blank">example</a> of AI generated docstrings).
