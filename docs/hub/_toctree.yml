@@ -459,12 +459,12 @@
   - local: storage-buckets-security
     title: Bucket Security
 
-- local: container-images
-  title: Container Images
+- local: container-repos
+  title: Container Repos
   new: true
   isExpanded: true
   sections:
-  - local: container-images-access
+  - local: container-repos-access
     title: Access Control
 
 - local: jobs

@@ -1,4 +1,4 @@
-# Container Images Access Control
+# Container Repos Access Control
 
 Who can pull and push an image follows the repository's visibility and each member's role in the organization: anyone can pull a public image, only members can pull a private one, and pushing needs the `write` role. Tokens follow the same rule: a [User Access Token](./security-tokens) with `read` pulls, one with `write` pushes.
 
