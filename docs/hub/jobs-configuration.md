@@ -480,6 +480,12 @@ Supported time units:
 > [!WARNING]
 > If you don't specify a timeout, a default timeout will be applied to your job. For long-running tasks like model training that may take hours, make sure to set an appropriate timeout to avoid unexpected job terminations.
 
+### Scheduling timeout
+
+Before it starts, a Job waits for its hardware to be scheduled. To limit that wait, set `schedulingTimeoutSeconds` when creating the Job with the [HTTP API](./jobs-reference#http-api). It is the number of seconds the Job may wait for hardware before it fails, between 5 and 86400 (24 hours), and defaults to 86400. It is also accepted in the Job spec of scheduled Jobs. The value appears as `pendingTimeout` when you fetch the Job.
+
+The scheduling timeout is separate from `--timeout`, which limits how long the Job runs once it has started.
+
 ## Retries
 
 By default, a Job runs once. Use `--attempts <n>` (CLI) or `attempts=<n>` (Python API) to retry a Job that fails. The number includes the first run, so `--attempts 3` allows up to two retries:
