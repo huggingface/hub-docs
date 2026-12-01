@@ -65,6 +65,19 @@ It uses your Hugging Face [User Access Token](./security-tokens) (`read` to pull
 
 Because `hf image` stores layers uncompressed, the images it pushes get different digests than with `docker push`, and [count for more storage](#pricing). To keep the `docker push` digests, for signatures or deployments pinned by digest, use `hf image push --preserve-digests`. It is slower: a changed layer is then uploaded in full, and pulls decompress it, as with `docker push`.
 
+## Copying Images from Other Registries
+
+`hf image copy` brings an image from another registry, such as Docker Hub, ghcr.io, quay.io or registry.k8s.io, to a container repository, without pulling it into Docker first:
+
+```bash
+hf image copy vllm/vllm-openai:v0.11.0 cr.hf.co/my-org/vllm-openai    # from Docker Hub, keeps the tag
+hf image copy registry.k8s.io/pause:3.10 cr.hf.co/my-org/pause:3.10
+```
+
+Name the source as for `docker pull`: without a registry host, it is on Docker Hub. It must be public, or on `cr.hf.co`: private images on other registries are not supported. The destination repository must [exist](#creating-a-repository); a destination without a tag takes the source's tag. Every platform of a multi-arch image is copied.
+
+Layers are stored uncompressed, as with `hf image push`: the copy gets different digests than its source and [counts for more storage](#pricing). To keep the source's digests, use `--preserve-digests`. Copying needs Docker, but not its containerd image store.
+
 ## Using Docker and Other OCI Clients
 
 The registry works with any OCI client. Log in with your Hugging Face username and a [User Access Token](./security-tokens) as the password: `read` to pull, `write` to push. Public images can be pulled without logging in.
