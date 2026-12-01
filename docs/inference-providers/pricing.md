@@ -2,15 +2,17 @@
 
 Access 200+ models from leading AI inference providers with centralized, transparent, pay-as-you-go pricing. No infrastructure management required—just pay for what you use, with no markup from Hugging Face.
 
-## Free Credits to Get Started
+## Monthly Credits
 
-Every Hugging Face user receives monthly credits to experiment with Inference Providers:
+Hugging Face accounts receive monthly credits that can be used with Inference Providers:
 
 | Account Type                     | Monthly Credits          | Extra usage (pay-as-you-go)     |
 | -------------------------------- | ------------------------ | ------------------------------- |
-| Free Users                       | $0.10, subject to change | yes (credits purchase required) |
+| Free Users                       | None                     | yes (credits purchase required) |
 | PRO Users                        | $2.00                    | yes                             |
 | Team or Enterprise Organizations | $2.00 per seat           | yes                             |
+
+Free users can use Inference Providers by purchasing credits, or by upgrading to PRO.
 
 > [!TIP]
 > Your monthly credits automatically apply when you route requests through Hugging Face. For Team or Enterprise organizations, credits are shared among all members.
@@ -67,7 +69,7 @@ The documentation above assumes you are making routed requests to external provi
 
 Here is a table that sums up what we've seen so far:
 
-|                                    | HF routing | Billed by    | Free-tier included | Pay-as-you-go                                   | Integration                               |
+|                                    | HF routing | Billed by    | Monthly credits included | Pay-as-you-go                                   | Integration                               |
 | ---------------------------------- | ---------- | ------------ | ------------------ | ----------------------------------------------- | ----------------------------------------- |
 | **Routed Requests**                 | Yes        | Hugging Face | Yes                | Yes (credits purchase required)                 | SDKs, Playground, widgets, Data AI Studio |
 | **Custom Provider Key** | Yes        | Provider     | No                 | Yes                                             | SDKs, Playground, widgets, Data AI Studio |
@@ -77,7 +79,7 @@ Here is a table that sums up what we've seen so far:
 
 ## HF-Inference cost
 
-As you may have noticed, you can select to work with `"hf-inference"` provider. This service used to be called "Inference API (serverless)" prior to Inference Providers. From a user point of view, working with HF Inference is the same as with any other provider. Past the free-tier credits, you get charged for every inference request based on the compute time x price of the underlying hardware.
+As you may have noticed, you can select to work with `"hf-inference"` provider. This service used to be called "Inference API (serverless)" prior to Inference Providers. From a user point of view, working with HF Inference is the same as with any other provider. Beyond your monthly credits, you get charged for every inference request based on the compute time x price of the underlying hardware.
 
 For instance, a request to [black-forest-labs/FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) that takes 10 seconds to complete on a GPU machine that costs $0.00012 per second to run, will be billed $0.0012.
 
@@ -89,7 +91,7 @@ For Team & Enterprise organizations, it is possible to centralize billing for al
 
 Enterprise organizations with [Resource Groups](/docs/hub/security-resource-groups) set up can also attribute inference costs to a specific resource group by passing the resource group's ID instead of the org name: `"X-HF-Bill-To: <resource-group-id>"`. The user's token must be a member of the resource group.
 
-Team & Enterprise organizations receive a pool of free usage credits based on the number of seats in the subscription. Inference Providers usage can be tracked on the organization's billing page. Team & Enterprise organization administrators can also set a spending limit and disable a set of Inference Providers from the organization's settings.
+Team & Enterprise organizations receive a pool of monthly usage credits based on the number of seats in the subscription. Inference Providers usage can be tracked on the organization's billing page. Team & Enterprise organization administrators can also set a spending limit and disable a set of Inference Providers from the organization's settings.
 
 <div class="flex justify-center">
     <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers/enterprise-org-settings-light.png"/>
