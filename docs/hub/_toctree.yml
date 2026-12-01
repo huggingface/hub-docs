@@ -9,6 +9,9 @@
     title: Single Sign-On (SSO)
   - local: audit-logs
     title: Audit Logs
+    sections:
+    - local: audit-logs-streaming
+      title: Audit Logs Streaming
   - local: storage-regions
     title: Storage Regions
   - local: enterprise-datasets
@@ -35,6 +38,8 @@
     title: Rate Limits
   - local: enterprise-blog-articles
     title: Blog Articles
+  - local: enterprise-nightwatch
+    title: Nightwatch
 
 - local: pro
   title: PRO Plan

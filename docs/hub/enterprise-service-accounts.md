@@ -29,10 +29,11 @@ Service accounts cannot be added to [Resource Groups](./security-resource-groups
 
 A service account's access to your organization is defined entirely by the fine-grained access tokens you issue to it. For each token, you choose a name and a set of fine-grained permissions, so you can grant only the access a given workflow needs.
 
-Permissions can be granted at two levels:
+Permissions can be granted at three levels:
 
-- **Organization-wide** — apply a permission (for example, read or write access to repository contents) across all repositories in the organization.
-- **Per-repository** — scope read or write access to specific repositories only. Search for and select the repositories the token should apply to, then choose the permissions to grant. You can select repositories owned by the organization, and gated repositories outside the organization that the service account has been granted access to.
+- **Organization-wide**: apply a permission (for example, read or write access to repository contents) across all repositories in the organization.
+- **Per-resource group**: grant read or write access to every repository in the selected [Resource Groups](./security-resource-groups), including repositories added to them later. For those repositories, these permissions replace the organization-wide ones. This option only appears when your organization has Resource Groups.
+- **Per-repository**: scope read or write access to specific repositories only. Search for and select the repositories the token should apply to, then choose the permissions to grant. You can select repositories owned by the organization, and gated repositories outside the organization that the service account has been granted access to. For the selected repositories, these permissions replace the organization-wide and resource group ones.
 
 This lets you issue narrowly scoped tokens — for example, a token that can only read a single model repository — rather than granting access to the entire organization.
 
@@ -55,9 +56,11 @@ From the service account's page, administrators can:
 - **Rotate** a token to replace it with a new value. The previous token stops working immediately, which is useful if a credential may have been exposed.
 - **Delete** a token to permanently revoke its access.
 
-Service account tokens don't need approval under the ["Require administrator approval"](./enterprise-tokens-management#token-policy) token policy. They can access your organization's resources as soon as they're created.
+Service account tokens are exempt from the ["Require administrator approval"](./enterprise-tokens-management#token-policy) and ["Require repository-scoped tokens"](./enterprise-tokens-management#require-repository-scoped-tokens) token policies. They can access your organization's resources as soon as they're created.
 
 Like personal access tokens, service account tokens [expire after a year without use](./security-tokens#expiration-of-unused-tokens). Organization admins get an email 30 days before, and the token shows an **Expires** badge on the service account's page. To keep the token, use it before that date. Expired tokens show an **Invalidated** badge and stop working. Rotate them to get a new value, which you'll then need to update wherever the token is used.
+
+If a service account token is publicly exposed and reported to Hugging Face, for example by a secret scanning partner or through the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint, the token is expired and its S3 credentials are revoked. Organization admins get an email, with the location of the leak when it is known, and the expiration is recorded in the organization's [Audit Logs](./audit-logs). Rotate the token to get a new value.
 
 > [!WARNING]
 > An access token is only displayed once, at the time it is created or rotated. Store it securely — it cannot be retrieved later. If you lose it, rotate the token to generate a new value.
