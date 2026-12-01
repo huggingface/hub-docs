@@ -92,6 +92,8 @@
     title: GitHub Actions
   - local: notebooks
     title: Notebooks
+  - local: lean
+    title: Lean 4 Files
   - local: repositories-next-steps
     title: Next Steps
   - local: repositories-licenses
