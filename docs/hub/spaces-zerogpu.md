@@ -39,6 +39,10 @@ ZeroGPU Spaces are designed to be compatible with most PyTorch-based GPU Spaces.
 - ZeroGPU Spaces may have limited compatibility compared to standard GPU Spaces.
 - Unexpected issues may arise in some scenarios.
 
+> [!NOTE]
+> Gradio SDK actually allows any ASGI framework
+> Read the [`ASGI Middleware`](#asgi-middleware) section and serve your app on `0.0.0.0:7860`
+
 ### Supported Versions
 
 - **Gradio**: 4+
@@ -220,8 +224,9 @@ def generate(prompt: str):
 uvicorn.run(app, host='0.0.0.0', port=7860)
 ```
 
-> [!TIP]
-> In most scenarios, `gr.Server` is more convenient than a general-purpose ASGI framework (media processing, concurrency management, etc.)
+> [!NOTE]
+> Space iFrame renders `/` contents as an HTML page to your visitors.
+> Serve your frontend there, or redirect to `/docs` (FastAPI)
 
 ## Compilation
 
