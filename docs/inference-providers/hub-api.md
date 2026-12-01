@@ -235,15 +235,27 @@ Each provider entry may include the following fields:
 | `provider` | string | Provider identifier |
 | `status` | string | `live` or `error` |
 | `context_length` | number | Maximum context length supported by this provider for the model, when available |
-| `pricing` | object | `input` and `output` prices in USD per million tokens, when available |
-| `is_free` | boolean | Whether the model is currently free of charge on this provider (temporary promo), when applicable |
+| `pricing` | object | `input` and `output` prices in USD per million tokens, when available. May also include `input_cache_read` (price per million cached input tokens, only present when the provider caches prompts) and `input_cache_write` (price per million input tokens written to the cache, when the provider charges for it) |
+| `is_free` | boolean | Whether the model is currently free of charge on this provider (temporary promo), when applicable. Prices are then `0`, and cache prices are still listed (as `0`) when the provider caches prompts |
 | `supports_tools` | boolean | Whether the provider supports tool calling, when available |
 | `supports_structured_output` | boolean | Whether the provider supports structured output, when available |
+| `max_completion_tokens` | number | Maximum number of output tokens on this provider, when available. Output is also limited by the context left after the input |
+| `supported_parameters` | array | Request parameters this provider supports, such as `"tools"` or `"logprobs"`, when available |
 | `first_token_latency_ms` | number | Time to first token in milliseconds from the latest validation probe, when available |
 | `throughput` | number | Output throughput in tokens per second from the latest validation probe, when available |
 | `is_model_author` | boolean | Whether the model was published by this provider |
 
 These metrics are the same provider performance signals shown in the [provider comparison table](https://huggingface.co/inference/models). They are optional because some providers or models may not have the latest probe data available.
+
+For reasoning models, each model entry may also include a `reasoning` object describing the reasoning options the model accepts:
+
+| Field | Type | Description |
+|---|---|---|
+| `mandatory` | boolean | When `true`, reasoning can't be disabled and the effort `"none"` is rejected |
+| `default_enabled` | boolean | Whether reasoning is enabled when the request doesn't specify it |
+| `supported_efforts` | array or null | Allowed reasoning efforts, highest first. `null` means every effort is accepted |
+| `default_effort` | string or null | Effort used when reasoning is enabled without specifying one |
+| `supports_max_tokens` | boolean | Whether the model accepts a `reasoning.max_tokens` budget |
 
 ## Get model providers
 
