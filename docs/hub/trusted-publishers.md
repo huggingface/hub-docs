@@ -186,11 +186,11 @@ Inference usage is **billed to your account**, exactly as if you had made the re
 
 Organization admins can configure trusted publishers on a [service account](./enterprise-service-accounts). Any workload whose platform issues OIDC tokens (GitHub Actions, GitLab CI, Kubernetes, cloud providers, …) can then exchange its ID token for a short-lived token acting as the service account — no long-lived service account token to store or rotate.
 
-An exchanged token acts as the service account, within its scopes. Like any organization member, these tokens can read the organization's gated repos without an access request. Since service accounts are organization admins, this also includes repos gated for organization members. Only add trusted publishers for workloads you trust with that access, and pin the claims tightly. For least privilege, use a [repo trusted publisher](#three-flavors-repo-publishers-cicd-identities-and-service-account-publishers) instead.
+An exchanged token acts as the service account, within its scopes. Like any organization member, these tokens can read the organization's gated repos without an access request. Since service accounts are organization admins, this also includes [repos gated for organization members](./models-gated#gate-access-for-organization-members). Only add trusted publishers for workloads you trust with that access, and pin the claims tightly. For least privilege, use a [repo trusted publisher](#three-flavors-repo-publishers-cicd-identities-and-service-account-publishers) instead.
 
-1. In your organization settings, open **Service Accounts**, select the service account, and scroll to the **Trusted publishers** section.
+1. In your organization settings, open **Service Accounts**, select the service account, and open the **Trusted publishers** tab.
 2. Click **Add trusted publisher**, pick the provider (or enter a custom issuer URL), and set the claims that must match. Optionally enable [extra capabilities](#optional-capabilities-for-account-tokens).
-3. In your workload, exchange the ID token using the service account's **username** as the resource. The section shows the exact `resource=…` value to use.
+3. In your workload, exchange the ID token using the service account's **username** as the resource. The tab shows the exact `resource=…` value to use.
 
 ```bash
 HF_OIDC_ID_TOKEN="$ID_TOKEN" HF_OIDC_RESOURCE="<service-account-username>" hf download acme/gated-model
