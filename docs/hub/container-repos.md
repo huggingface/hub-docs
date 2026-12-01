@@ -76,7 +76,7 @@ hf image copy registry.k8s.io/pause:3.10 cr.hf.co/my-org/pause:3.10
 
 Name the source as for `docker pull`: without a registry host, it is on Docker Hub. It must be public, or on `cr.hf.co`: private images on other registries are not supported. The destination repository must [exist](#creating-a-repository); a destination without a tag takes the source's tag. Every platform of a multi-arch image is copied.
 
-Layers are stored uncompressed, as with `hf image push`: the copy gets different digests than its source and [counts for more storage](#pricing). To keep the source's digests, use `--preserve-digests`. Copying needs Docker, but not its containerd image store.
+Layers are stored uncompressed, as with `hf image push`: the copy gets different digests than its source and [counts for more storage](#pricing). To keep the source's digests, use `--preserve-digests`.
 
 ## Using Docker and Other OCI Clients
 
