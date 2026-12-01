@@ -77,13 +77,11 @@ For a public example, open [`TeichAI/DeepSeek-v4-Pro-Agent`](https://huggingface
 
 To set it up, create a bucket, [generate S3 credentials](./storage-buckets-s3#generating-s3-credentials) from a token with write access to it, and add **Hugging Face Storage Buckets** as a destination under **Settings > Observability** in OpenRouter. OpenRouter's [Hugging Face Storage Buckets guide](https://openrouter.ai/docs/guides/features/broadcast/hugging-face) has the full steps.
 
-Create the bucket as private:
+Traces include full prompts, system prompts and tool output, as well as your OpenRouter account ID and API key name, so create the bucket as private:
 
 ```bash
 hf buckets create <username>/openrouter-traces --private
 ```
-
-The files hold full prompts, system prompts, and tool output such as file paths and shell output, along with your OpenRouter account and user IDs and the name of the API key. OpenRouter's guide doesn't cover bucket visibility, and anyone can read a public bucket.
 
 Each trace is saved as a separate JSON file named `{traceId}-{timestamp}.json`. With the default path template, `openrouter-traces/{date}`, they land in a folder per day:
 
