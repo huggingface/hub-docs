@@ -39,6 +39,10 @@ Published articles should fall into one of two categories:
 - **Explore an AI science or engineering concept.** For example, [Uncensor any LLM with abliteration](https://huggingface.co/blog/mlabonne/abliteration) and [KV Caching Explained: Optimizing Transformer Inference Efficiency](https://huggingface.co/blog/not-lain/kv-caching).
 - **Announce the release of an open source artifact**, such as a model, dataset, or tool. For example, [Welcome NVIDIA Cosmos 3](https://huggingface.co/blog/nvidia/cosmos-3-for-physical-ai) and [OlmoEarth v1.1](https://huggingface.co/blog/allenai/olmoearth-v1-1).
 
+We are looking for high-quality, long, technical, original blog posts on machine learning. Low-quality, non-technical, non-original, and LLM-generated blog posts will be hidden from the blog main page. Avoid advertising paid solutions in your posts.
+
+All blogs are subjected to [content guidelines](https://huggingface.co/content-guidelines) of Hugging Face Hub. We reserve the right to take down any article that doesn't fully comply with the guidelines, as well as remove access to the feature entirely for its authors.
+
 ## Editing an Article
 
 - Articles published under a user namespace can be edited by the original author and any coauthors listed on the article.
