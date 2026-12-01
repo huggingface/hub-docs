@@ -99,8 +99,8 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
 
 - **Service account lifecycle**: Creation and deletion of service accounts.
   - **Events:** `org.service_account.create`, `org.service_account.delete`
-- **Service account tokens**: Token creation, deletion, rotation, and updates (name, permissions, network security exemption), plus generation and revocation of the S3 credentials paired with a token.
-  - **Events:** `org.service_account.token.create`, `org.service_account.token.delete`, `org.service_account.token.rotate`, `org.service_account.token.update`, `org.service_account.token.s3_credential.create`, `org.service_account.token.s3_credential.delete`
+- **Service account tokens**: Token creation, deletion, rotation, and updates (name, permissions, network security exemption), expiration of a token by Hugging Face (for example after it was publicly exposed or went unused for a year), plus generation and revocation of the S3 credentials paired with a token.
+  - **Events:** `org.service_account.token.create`, `org.service_account.token.delete`, `org.service_account.token.invalidate`, `org.service_account.token.rotate`, `org.service_account.token.update`, `org.service_account.token.s3_credential.create`, `org.service_account.token.s3_credential.delete`
 
 ### OAuth Apps
 
@@ -110,6 +110,8 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Events:** `oauth.app.secret.rotate`, `oauth.app.secret.delete`, `oauth.app.secret.expire`
 - **Token issuance** — Tokens issued to members through the organization's [Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693) app.
   - **Event:** `oauth.token`
+- **Token revocation**: Revocation of an OAuth token with access to the organization, after it was submitted to the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint.
+  - **Event:** `oauth.token.revoke`
 
 ### Content and Resource Management
 

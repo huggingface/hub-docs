@@ -60,6 +60,8 @@ Service account tokens are exempt from the ["Require administrator approval"](./
 
 Like personal access tokens, service account tokens [expire after a year without use](./security-tokens#expiration-of-unused-tokens). Organization admins get an email 30 days before, and the token shows an **Expires** badge on the service account's page. To keep the token, use it before that date. Expired tokens show an **Invalidated** badge and stop working. Rotate them to get a new value, which you'll then need to update wherever the token is used.
 
+If a service account token is publicly exposed and reported to Hugging Face, for example by a secret scanning partner or through the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint, the token is expired and its S3 credentials are revoked. Organization admins get an email, with the location of the leak when it is known, and the expiration is recorded in the organization's [Audit Logs](./audit-logs). Rotate the token to get a new value.
+
 > [!WARNING]
 > An access token is only displayed once, at the time it is created or rotated. Store it securely — it cannot be retrieved later. If you lose it, rotate the token to generate a new value.
 
