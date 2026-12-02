@@ -41,7 +41,7 @@ Published articles should fall into one of two categories:
 
 We are looking for high-quality, long, technical, original blog posts on machine learning. Low-quality, non-technical, non-original, and LLM-generated blog posts will be hidden from the blog main page. Avoid advertising paid solutions in your posts.
 
-All blogs are subjected to [content guidelines](https://huggingface.co/content-guidelines) of Hugging Face Hub. We reserve the right to take down any article that doesn't fully comply with the guidelines, as well as remove access to the feature entirely for its authors.
+All blogs are subject to our [content policy](https://huggingface.co/content-policy). We reserve the right to take down any article that doesn't fully comply with the policy, as well as remove access to the feature entirely for its authors.
 
 ## Editing an Article
 
