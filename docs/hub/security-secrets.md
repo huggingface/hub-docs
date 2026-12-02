@@ -27,6 +27,8 @@ TruffleHog can verify secrets that work across multiple services, it is not rest
 
 You can opt-out from those email notifications from [your settings](https://huggingface.co/settings/notifications).
 
+If the secret is a Hugging Face access token and the repository is public, the token is invalidated automatically and stops working. Its owner receives an email, or the organization admins for a [service account](./enterprise-service-accounts) token. Refresh it from your [Access Tokens settings](https://huggingface.co/settings/tokens) to get a new value.
+
 If the leaked secret is a Hugging Face access token, you can invalidate it right away — including a token that is not yours — see [Revoking a leaked token](./security-tokens#revoking-a-leaked-token).
 
 To remove the secret from your repository and its history, see [Removing Sensitive Data](./security-removing-sensitive-data).
