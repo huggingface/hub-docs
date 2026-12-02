@@ -207,8 +207,12 @@
         title: Annotated Model Card
       - local: model-card-guidebook
         title: Model Card Guidebook
+      - local: model-cards-user-studies
+        title: Model Card User Studies
       - local: model-card-landscape-analysis
         title: Model Card Landscape
+      - local: model-card-appendix
+        title: Model Card Appendix
   - local: models-advanced
     title: Advanced Topics
     sections:
@@ -251,6 +255,8 @@
     title: Downloading Datasets
   - local: datasets-streaming
     title: Streaming Datasets
+  - local: datasets-editing
+    title: Editing Datasets
   - local: datasets-libraries
     title: Integrated Libraries
     sections:
@@ -300,6 +306,8 @@
           title: Performing data transformations
         - local: datasets-polars-optimizations
           title: Performance optimizations
+      - local: datasets-pyarrow
+        title: PyArrow
       - local: datasets-spark
         title: Spark
       - local: datasets-webdataset
