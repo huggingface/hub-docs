@@ -2,7 +2,7 @@
 
 ## Train models
 
-The launch commands for Transformers, TRL, Unsloth and Axolotl are on [Train Models on Jobs](./jobs-training). Each one links to the library's own guide.
+The launch commands for Transformers, TRL, Unsloth, Axolotl and Diffusers are on [Train Models on Jobs](./jobs-training). Each one links to the library's own guide.
 
 ## Process data at scale
 
@@ -32,7 +32,7 @@ See [Hugging Face CLI for AI agents](./agents-cli) for setup per agent, and [Age
 
 ## Sandboxes
 
-The [expose ports](./jobs-configuration#expose-ports) feature of Jobs makes them a great fit for building sandboxes, i.e. temporary self-contained environments used by agents and LLM applications.
+The [expose ports](./jobs-configuration#expose-ports) feature of Jobs makes them a great fit for building sandboxes, i.e. temporary self-contained environments used by agents and LLM applications. For a ready-to-use option built on top of Jobs, see the experimental [Sandboxes guide](https://huggingface.co/docs/huggingface_hub/guides/sandbox) in `huggingface_hub` (`hf sandbox` CLI and `Sandbox` Python API).
 
 ## Community Tutorials and Projects
 
