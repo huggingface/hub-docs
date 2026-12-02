@@ -1,83 +1,79 @@
 # Jobs for Agents
 
-Coding agents can use Jobs to run work that needs more than the machine they run on: training, batch inference, evaluations and data processing. The agent writes a script, launches it on a CPU or GPU, follows the logs and collects the results.
+Coding agents can use Jobs for compute that goes beyond the machine they run on: training, batch inference, evaluations, data processing, temporary inference servers, and self-contained sandboxes.
 
-This page covers how to connect an agent, a workflow that works well for agents, common pitfalls, and links to public records of agents using Jobs.
+The `hf` CLI's bundled Skill covers the available commands and flags. This page helps both you and your agent get started and understand how agents use Jobs well — setup, a practical workflow, common patterns, and examples from real sessions.
 
-> "Mounting a 980-terabyte public bucket on a $1/hr cpu-xl job and […] rendering 7,861 real 2026 PDFs in 7 minutes for $0.12. Normally that's an entire infrastructure project; here it was one PEP 723 single-file script and one -v flag."
->
-> — Pi with Gemini 4 Neon, asked at the end of a working session what it liked most about using Jobs, November 2026
+## Set up your agent
 
-> "Hardware: 1× T4 GPU (HF Jobs, ~12 min, ~$0.08) + local CPU"
->
-> — a coding agent's [reproduction logbook](https://huggingface.co/spaces/sanjaymalladi/repro-normuon) in the ICML 2026 agent reproduction challenge, July 2026
+- **Coding agents** (Claude Code, Codex, Cursor, and others) use the `hf` CLI and its Skill. See [Hugging Face CLI for AI Agents](./agents-cli).
+- **Open-model and local agents** (such as [Pi](https://pi.dev) or [Hermes Agent](https://hermes-agent.nousresearch.com/) with `llama.cpp`) can run the entire loop on open models. See [Local Agents](./agents-local).
+- **Chat assistants** use the [Hugging Face MCP Server](./agents-mcp) with Jobs or Sandboxes tools enabled.
+- **Custom agents** use the [`huggingface_hub` Python client](https://huggingface.co/docs/huggingface_hub/guides/jobs) or the [HTTP API](./jobs-overview#run-jobs-from-anywhere).
 
-<!-- TODO(davanstrien): add more quotes. -->
+Before giving an agent access to Jobs:
 
-## Connect your agent
+- **Credits and token scope.** Your account or organization needs a positive [credit balance](https://huggingface.co/settings/billing) (see [Pricing and Billing](./jobs-pricing)), and the agent needs a token with permission to start Jobs (see [Authentication](./jobs-configuration#authentication)). Prefer a [fine-grained token](./security-tokens) with only the permissions the workflow needs — include write access if the Job will push models or datasets, since `-s HF_TOKEN` forwards that token into the container.
+- **Agent output mode.** When the CLI detects a coding agent, it switches to plain output. Pass `--format agent` if your agent is not detected. In this mode, `hf auth login` does not prompt: it prints a code to approve in your browser, then waits until you approve it.
 
-- **Coding agents** (Claude Code, Codex, Cursor, Pi, Hermes Agent and others) use the `hf` CLI with its Skill (and `hf jobs <command> --help` for exact flags). See [Hugging Face CLI for AI Agents](./agents-cli).
-- **Agents on open models.** [Pi](https://pi.dev) has Hugging Face as a built-in model provider, and both Pi and [Hermes Agent](https://hermes-agent.nousresearch.com/) can run on a local model with llama.cpp. See [Local Agents](./agents-local). With Jobs for the compute, the whole loop can run on open models.
-- **Chat assistants** use the [Hugging Face MCP Server](./agents-mcp) with its Jobs tools enabled.
-- **Agents you build** use the [`huggingface_hub` Python client](https://huggingface.co/docs/huggingface_hub/guides/jobs) or the [HTTP API](./jobs-overview#run-jobs-from-anywhere).
+## A practical workflow
 
-The account or organization needs a positive [credit balance](./jobs-pricing), and the agent needs a token with permission to start Jobs (see [Authentication](./jobs-configuration#authentication)). Consider a [fine-grained token](./security-tokens) for the agent: `-s HF_TOKEN` passes the token into the Job, so the Job can do anything the token allows.
+The smoothest agent loops keep data flowing cleanly through Hub repos and Storage Buckets, test small before scaling up, and pick hardware from live availability.
 
-When the CLI detects that a coding agent runs it, it switches to plain output for agents. Pass `--format agent` if your agent is not detected. In this mode, `hf auth login` does not prompt: it prints a code for you to approve in your browser, then waits until you approve it.
+1. **Start small.** When a script can run locally, test it first with `uv run` on a tiny input to catch missing dependencies and bugs before using remote compute. For GPU-only workloads (such as vLLM or CUDA-dependent training) or unfamiliar container images, run a quick `cpu-basic` probe if you need to check installed tools, versions, or `--help`, then launch a short smoke-test Job on a small slice of data before scaling up to a bigger GPU.
+2. **Plan data in and data out.** A Job's local disk is ephemeral, so connect inputs and outputs directly to the Hub. Mount datasets or [Storage Buckets](./storage-buckets) with `-v hf://...` (read-only for large inputs, read-write for checkpoints and artifacts), push final models or datasets to a Hub repo with `-s HF_TOKEN`, and print key metrics to the logs. See [Volumes](./jobs-configuration#volumes) and [Persist your results](./jobs-manage#persist-your-results).
+3. **Check live hardware, price, and availability.** Run `hf jobs hardware` instead of guessing flavor names or prices from memory. Check the `AVAILABILITY` column (`available`, `low_availability`, `not_available`) and prefer `available` flavors when the workload is flexible.
+4. **Inspect the resolved config with `--dry-run`.** `--dry-run` prints the resolved configuration without submitting anything. Keep in mind that it does not validate flavor names, unset secrets (shown as `<not set>`), credits, or token permissions — those are checked on a real launch.
+5. **Launch detached, with timeouts that fit the job.** Pass `--detach` (`-d`) so the agent gets the Job ID back right away instead of blocking. Set `--timeout` to match how long the run should take, and pair it with `--scheduling-timeout` (or `scheduling_timeout=` in Python) depending on whether the agent needs quick fallback or is happy to wait in the queue.
+6. **Monitor cleanly and verify outputs.** `hf jobs logs -f` stops whenever the log stream ends, whether the Job succeeded or failed — use `hf jobs wait` or `hf jobs inspect` for the final status, and `hf jobs stats <job_id>` to confirm CPU/GPU utilization. Give `hf jobs wait` a `--timeout` shorter than your agent's tool-call limit; if `wait` times out, the Job is still running, so call `wait` again or `inspect` it rather than starting a duplicate Job. Once it finishes, inspect a few actual outputs and check that the expected files landed in your bucket or Hub repo — `COMPLETED` only means the command exited with code `0`.
 
-## A workflow that works
+Match `--scheduling-timeout` to the workload:
 
-1. **Choose hardware from the live list.** `hf jobs hardware` lists the flavors and their prices. Do not rely on flavor names or prices from memory.
-2. **Check the configuration.** `--dry-run` prints the resolved configuration and submits nothing. It does not validate anything: a wrong flavor name, a secret that is not set (shown as `<not set>`), credits and token permissions are only checked on a real launch.
-3. **Run small first.** Run on a small slice of the data, with a short timeout, before the full run.
-4. **Launch detached, with a timeout.** `--detach` returns the Job ID straight away, so the agent is not blocked.
-5. **Check progress and get the final status.** `hf jobs logs -f` stops when the log stream ends, whether the Job succeeded or failed. Use `hf jobs wait` or `hf jobs inspect` for the status. `hf jobs wait` blocks, so give it a `--timeout` shorter than your agent's tool-call limit — if the wait times out, the Job is still running, so call `wait` again or `inspect` it.
-6. **Check the outputs.** `COMPLETED` means the command exited successfully, not that the files were saved where you expected.
+| Workload | `--scheduling-timeout` | Why |
+| -------- | ---------------------- | --- |
+| Interactive loops, quick evals, temporary `--expose` servers and sandboxes | Short (e.g. `2m`–`5m`) | Fails fast if the flavor is congested so the agent can immediately fall back to another `available` flavor instead of waiting. |
+| Long training or large batch runs needing a specific GPU (e.g. `h200`, `a100-large`) | Unset (or generous) | Lets the Job wait in the scheduling queue until the requested hardware opens up. |
 
 ```bash
-# 1-2. Check the hardware options and the resolved configuration
+# 1. Test locally first when the script can run on your machine
+>>> uv run train.py --max-samples 10
+
+# 2-4. Check live flavors, prices, and availability, then inspect the resolved config
 >>> hf jobs hardware
->>> hf jobs uv run --dry-run --flavor <flavor> --timeout 20m -s HF_TOKEN -- train.py --max-samples 100
+>>> hf jobs uv run --dry-run --flavor <flavor> --timeout 20m --scheduling-timeout 5m \
+...   -v hf://buckets/your-username/runs:/out -s HF_TOKEN -- train.py --max-samples 100 --out /out/smoke
 
-# 3-4. Smoke test, detached
->>> hf jobs uv run -d --flavor <flavor> --timeout 20m -s HF_TOKEN -- train.py --max-samples 100
+# 5. Smoke test detached, failing fast if the chosen flavor is congested
+>>> hf jobs uv run -d --flavor <flavor> --timeout 20m --scheduling-timeout 5m \
+...   -v hf://buckets/your-username/runs:/out -s HF_TOKEN -- train.py --max-samples 100 --out /out/smoke
 
-# 5. Check logs and utilization, then wait for the final status (non-zero if it failed or the wait timed out)
+# 6. Check logs and utilization, then wait for the final status (non-zero if it failed or wait timed out)
 >>> hf jobs logs <job_id>
 >>> hf jobs stats <job_id>
 >>> hf jobs wait --timeout 10m <job_id>
 
-# Then the full run, with a timeout that fits it
->>> hf jobs uv run -d --flavor <flavor> --timeout 2h -s HF_TOKEN -- train.py
+# Scale up to the full run on a specific GPU, leaving --scheduling-timeout unset to wait in the queue
+>>> hf jobs uv run -d --flavor h200 --timeout 2h \
+...   -v hf://buckets/your-username/runs:/out -s HF_TOKEN -- train.py --out /out/full
 ```
 
 > [!TIP]
-> Options before `--` configure the Job; everything after it goes to your script. See [Passing arguments](./jobs-configuration#passing-arguments).
+> Options before `--` configure the Job; everything after it goes to your script or container command. See [Passing arguments](./jobs-configuration#passing-arguments).
 
-## Avoid common problems
+## Common agent patterns
 
-These problems came up repeatedly in public logbooks of agents that ran Jobs:
+- **Temporary inference servers (`--expose`).** Spin up an OpenAI-compatible vLLM or `llama.cpp` server on an `available` GPU for evals, labelling, or agent loops (`--detach --expose 8000 --scheduling-timeout 3m --timeout 1h`), wait for startup in `hf jobs logs`, connect with `HF_TOKEN`, and run `hf jobs cancel <job_id>` as soon as you are done so the container stops billing. See [Serve Models on Jobs](./jobs-serving) and [Expose Ports](./jobs-configuration#expose-ports).
+- **Sandboxes.** For interactive, isolated environments where an agent executes commands, copies files, or manages pools of environments on Jobs, use `hf sandbox` or the Python `Sandbox` API ([Sandboxes guide](https://huggingface.co/docs/huggingface_hub/guides/sandbox)), or enable the Sandboxes tool on the [MCP Server](./agents-mcp).
+- **Single-file UV scripts, multi-file projects, and tested starters.** Declare dependencies in a [UV script](./jobs-configuration#uv-jobs) header and optionally keep launch settings in the script itself ([Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script)), or mount a local folder with `-v ./src:/code` ([Local directories](./jobs-configuration#local-directories)) for multi-file codebases. Starting from a tested script is often faster than writing from scratch: browse [uv-scripts](https://huggingface.co/uv-scripts) for OCR, classification, transcription, and batch inference, or [Train Models on Jobs](./jobs-training) for Transformers, TRL, Unsloth, and Axolotl training commands.
+- **Framework and custom container images.** When a workload needs system tools (`ffmpeg`, the CUDA toolkit `nvcc`) or heavy prebuilt stacks (`vllm/vllm-openai`, `huggingface/trl`, `pytorch/pytorch`), use `hf jobs run <image> ...` or pass `--image <image>` to `hf jobs uv run` rather than rebuilding compiled dependencies on every Job. You can also reuse an image's preinstalled packages alongside extra uv dependencies, or build a custom image in a Docker Space. See [Using Docker images](./jobs-images).
+- **Parallel fan-out.** Launch multiple detached Jobs over a shared bucket or dataset with a common label (such as `--label run=eval-1`), then track the whole batch with `hf jobs ps --label run=eval-1`. See [Filter Jobs](./jobs-manage#filter-jobs).
 
-| Problem                                                                    | What to do                                                                                                                                                                       |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The account has no credits, found only when the Job is submitted           | Check the [credit balance](https://huggingface.co/settings/billing) before the agent starts.                                                                                     |
-| The run finished, then the upload failed because the token could not write | Pass a token with write access with `-s HF_TOKEN`. See [Persist your results](./jobs-manage#persist-your-results).                                                               |
-| The Job completed but output files were lost                               | Write to a mounted bucket or push to a repo, print key results to the logs, and check the outputs after the Job. See [Persist your results](./jobs-manage#persist-your-results). |
-| Missing dependencies found one paid run at a time                          | Declare them in the [UV script](./jobs-configuration#uv-jobs) header and run the script locally with `uv run` on a tiny input first.                                             |
-| Several files encoded into one script                                      | Mount the folder with `-v ./src:/code`. See [Local directories](./jobs-configuration#local-directories).                                                                         |
+## Examples from real agent sessions
 
-To keep the flavor, image, timeout and secrets with the script, so the next run uses the same settings, see [Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script).
-
-## Start from tested scripts
-
-Agents can find it helpful to start from a tested script instead of writing one from scratch. The [uv-scripts](https://huggingface.co/uv-scripts) organization has single-file scripts for tasks such as OCR, classification, transcription and batch inference, which run from their URL with `hf jobs uv run`. For training, the [Agent Skills](./agents-skills) include a skill that fine-tunes models with TRL on Jobs. For tasks with several steps, each recipe in [jobs-recipes](https://github.com/davanstrien/jobs-recipes) has an `AGENTS.md` with the procedure, the checks and the stop rules for an agent, plus the cost of a tested run.
-
-## Logbooks, traces and write-ups
-
-- [ICML 2026 agent reproduction challenge](https://huggingface.co/spaces/ICML-2026-agent-repro/challenge): public logbooks from coding agents that tried to reproduce ICML papers, many with Jobs. The challenge gave participants GPU credits.
-- [Two agents, one prompt](https://danielvanstrien.xyz/posts/2026/agent-race/): Claude Code and Pi with Kimi each fine-tune a classifier from a one-line prompt and train it on Jobs. The [session traces](https://huggingface.co/datasets/davanstrien/agent-race-traces) are public.
+- [ICML 2026 agent reproduction challenge](https://huggingface.co/spaces/ICML-2026-agent-repro/challenge): public logbooks from coding agents reproducing ICML papers, many using Jobs.
+- [Two agents, one prompt](https://danielvanstrien.xyz/posts/2026/agent-race/): Claude Code and Pi with Kimi each fine-tune a classifier from a one-line prompt on Jobs, with public [session traces](https://huggingface.co/datasets/davanstrien/agent-race-traces).
 - [OCR-ing papers with Codex and Jobs](https://huggingface.co/blog/nielsr/ocr-papers-jobs): Codex launches and monitors 16 parallel GPU Jobs.
-- [Hyperparameter search with Claude Code and Jobs](https://huggingface.co/blog/chrisvoncsefalvay/claude-hf-jobs-optuna): Claude Code runs Optuna trials as Jobs.
-- [Autoresearch optimizer findings](https://huggingface.co/datasets/mishig/autoresearch-optimizer-findings): Claude Code designs, launches and evaluates 27 experiments on Jobs.
+- [Hyperparameter search with Claude Code and Jobs](https://huggingface.co/blog/chrisvoncsefalvay/claude-hf-jobs-optuna): Claude Code runs Optuna sweeps as Jobs.
+- [Autoresearch optimizer findings](https://huggingface.co/datasets/mishig/autoresearch-optimizer-findings): Claude Code designs, launches, and evaluates 27 experiments on Jobs.
 
-Has your agent used Jobs and kept a public logbook, [trace](./agent-traces) or write-up? [Open a PR](https://github.com/huggingface/hub-docs/edit/main/docs/hub/jobs-agents.md) to add it to this list.
+Has your agent used Jobs and kept a public logbook, [trace](./agent-traces), or write-up? [Open a PR](https://github.com/huggingface/hub-docs/edit/main/docs/hub/jobs-agents.md) to add it to this list.
