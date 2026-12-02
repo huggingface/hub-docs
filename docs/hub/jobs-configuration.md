@@ -235,7 +235,7 @@ job = run_job(
 
 ## Hardware flavor
 
-Run jobs on GPUs or TPUs with the `flavor` argument. For example, to run a PyTorch job on an A10G GPU:
+Run jobs on CPUs or GPUs with the `flavor` argument. For example, to run a PyTorch job on an A10G GPU:
 
 ```bash
 >>> hf jobs uv run --with torch --flavor a10g-small python -c "import torch; print(f'This code ran with the following GPU: {torch.cuda.get_device_name()}')"
@@ -456,7 +456,7 @@ Use `--timeout` and pass the number in seconds (here 2 hours = 7200 seconds):
 
 2. **As a string with time units**:
 
-Or use `--timeout` and use diffetent time units:
+Or use `--timeout` and use different time units:
 
 ```bash
 >>> hf jobs uv run --timeout 2h --with torch --flavor a10g-large train.py
@@ -494,7 +494,7 @@ A retry runs the command again from the start, under the same Job ID. To let a r
 
 ## Namespace
 
-Run Jobs under your organization account using the `--namespace` argument. Make sure you are logged in with a token that has the permission to start and manage Jobs under your orgzanization account.
+Run Jobs under your organization account using the `--namespace` argument. Make sure you are logged in with a token that has the permission to start and manage Jobs under your organization account.
 
 ```bash
 >>> hf jobs uv run --namespace my-org-name python -c "print('Running in an org account')"
