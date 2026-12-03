@@ -26,6 +26,15 @@ We do have mitigations in place to prevent abuse of free public storage, and in 
 
 † In some cases, additional storage grants are available for high-impact open-source work where a paid plan genuinely cannot cover the need. Contact us with evidence of community impact (likes, downloads, citations).
 
+### What counts towards storage usage
+
+For Git-backed repositories (models, datasets and Spaces), storage usage is the sum of:
+
+- **Large files**: files stored with Xet or Git LFS, including previous versions still referenced in the repository history.
+- **Git**: the Git repository itself, i.e. regular (non-large) files, commits and the rest of the Git history.
+
+Both count towards your repository and account storage usage and limits. You can see the breakdown for a given repository in the "Storage Usage" section of its **Settings** page, which shows the total used storage split between large files and Git.
+
 ### Public Storage add-on
 
 Users on a paid plan (PRO, Team, or Enterprise) can subscribe to a **Public Storage add-on** for additional public storage on top of their plan's base limit.
