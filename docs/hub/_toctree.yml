@@ -334,6 +334,8 @@
             title: "SQL Console"
   - local: agent-traces
     title: Agent Traces
+  - local: formal-proofs
+    title: Formal Proofs (Lean 4)
   - local: datasets-download-stats
     title: Datasets Download Stats
 
