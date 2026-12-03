@@ -30,7 +30,7 @@ We do have mitigations in place to prevent abuse of free public storage, and in 
 
 For Git-backed repositories (models, datasets, Spaces and kernels), storage usage is the sum of:
 
-- Large files: files stored with Xet or Git LFS, including previous versions that the history still references.
+- Large files: files stored with Xet, including previous versions that the history still references.
 - Git: the repository itself, meaning regular (non-large) files, commits and the rest of the history.
 
 Both count towards the storage usage and limits of the repository and of your account. To see how a repository's storage splits between the two, open its **Settings** page and look at the "Storage Usage" section.
