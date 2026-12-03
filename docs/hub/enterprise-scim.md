@@ -49,7 +49,7 @@ To link a SCIM group, go to your organization's **SSO → SCIM** tab. Provisione
 
 Before linking, make sure the following conditions are met:
 
-- If the Resource Group isn't linked to a SCIM group yet, it must have **no existing members**. Linking a non-empty Resource Group is not allowed.
+- If the Resource Group isn't linked to a SCIM group yet, it must have **no existing members**.
 - The Resource Group must **not have auto-join enabled**. Auto-join (which automatically adds every new org member to the RG) is mutually exclusive with SCIM management. Disable auto-join on the RG before linking.
 
 A SCIM group can be linked to multiple Resource Groups, each with its own role. Likewise, once a Resource Group is linked to a SCIM group, more SCIM groups can be linked to it (for example, a readers group and a writers group), each with its own role.
