@@ -1,6 +1,6 @@
 # Container Repos Access Control
 
-Who can pull and push an image follows the repository's visibility and each member's role in the organization: anyone can pull from a public repository, only members from a private one, and pushing needs the `write` role. Tokens follow the same rule: a [User Access Token](./security-tokens) with `read` pulls, one with `write` pushes.
+Who can pull and push an image follows the repository's visibility and each member's role in the organization: anyone can pull from a public repository, only members from a private one, and pushing needs the `write` role. Tokens follow the same rule: a [User Access Token](./security-tokens) with `read` pulls, one with `write` pushes. CI jobs can also push without a stored token through a [trusted publisher](./containers#pushing-from-github-actions) configured on the repository.
 
 ## Access Control with Resource Groups
 

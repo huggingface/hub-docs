@@ -136,20 +136,43 @@ Public images need no pull secret, but with one, pulls count against your accoun
 
 ## Pushing from GitHub Actions
 
-Add your username and a `write` token as repository secrets, here `HF_USERNAME` and `HF_TOKEN`, then log in and push:
+To push without storing a token, add a [trusted publisher](./trusted-publishers) for your GitHub repository in the container repository's **Settings → Trusted Publishers**. The job then exchanges its OIDC ID token for a token that can only push to and pull from that repository, and expires after 60 minutes. Set `HF_OIDC_RESOURCE` to the repository, and push with [`hf containers`](#pushing-and-pulling-with-hf-containers):
 
 ```yaml
-- uses: docker/login-action@v4
-  with:
-    registry: cr.hf.co
-    username: ${{ secrets.HF_USERNAME }}
-    password: ${{ secrets.HF_TOKEN }}
-- uses: docker/setup-buildx-action@v4
-- uses: docker/build-push-action@v7
-  with:
-    push: true
-    tags: cr.hf.co/my-org/my-app:${{ github.sha }}
+permissions:
+  id-token: write  # lets the job request an OIDC token
+  contents: read
+
+steps:
+  - uses: actions/checkout@v4
+  - uses: docker/setup-docker-action@v5
+    with:
+      daemon-config: '{"features": {"containerd-snapshotter": true}}'  # hf containers needs the containerd image store
+  - name: Install hf containers
+    run: |
+      curl -LsSf https://hf.co/cli/install.sh | bash
+      echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      "$HOME/.local/bin/hf" extensions install hf-containers
+  - name: Build and push
+    env:
+      HF_OIDC_RESOURCE: containers/my-org/my-app
+    run: hf containers build -t cr.hf.co/my-org/my-app:${{ github.sha }} .
 ```
+
+To push with Docker instead, replace the last step with a login using the exchanged token, then build and push as usual:
+
+```yaml
+  - name: Log in to cr.hf.co
+    env:
+      HF_OIDC_RESOURCE: containers/my-org/my-app
+    run: hf auth token | docker login cr.hf.co -u oauth2 --password-stdin
+  - uses: docker/build-push-action@v7
+    with:
+      push: true
+      tags: cr.hf.co/my-org/my-app:${{ github.sha }}
+```
+
+Without a trusted publisher, store a `write` token as a repository secret and set `HF_TOKEN: ${{ secrets.HF_TOKEN }}` instead of `HF_OIDC_RESOURCE`. With a [read-only publisher](./trusted-publishers#read-only-repo-publishers), the token can only pull.
 
 ## Deleting Images
 
