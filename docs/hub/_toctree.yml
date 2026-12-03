@@ -92,8 +92,6 @@
     title: GitHub Actions
   - local: notebooks
     title: Notebooks
-  - local: lean
-    title: Lean 4 Files
   - local: repositories-next-steps
     title: Next Steps
   - local: repositories-licenses
@@ -336,6 +334,8 @@
             title: "SQL Console"
   - local: agent-traces
     title: Agent Traces
+  - local: datasets-lean
+    title: Lean 4 Files
   - local: datasets-download-stats
     title: Datasets Download Stats
 
