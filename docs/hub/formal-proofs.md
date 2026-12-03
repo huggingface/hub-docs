@@ -1,4 +1,4 @@
-# Lean 4 Files
+# Formal Proofs (Lean 4)
 
 The Hub natively renders [Lean 4](https://lean-lang.org/) (`.lean`) files in all repos, with a Statements view, an Outline sidebar, and Lean 4 syntax highlighting.
 
