@@ -28,12 +28,12 @@ We do have mitigations in place to prevent abuse of free public storage, and in 
 
 ### What counts towards storage usage
 
-For Git-backed repositories (models, datasets and Spaces), storage usage is the sum of:
+For Git-backed repositories (models, datasets, Spaces and kernels), storage usage is the sum of:
 
-- **Large files**: files stored with Xet or Git LFS, including previous versions still referenced in the repository history.
-- **Git**: the Git repository itself, i.e. regular (non-large) files, commits and the rest of the Git history.
+- Large files: files stored with Xet or Git LFS, including previous versions that the history still references.
+- Git: the repository itself, meaning regular (non-large) files, commits and the rest of the history.
 
-Both count towards your repository and account storage usage and limits. You can see the breakdown for a given repository in the "Storage Usage" section of its **Settings** page, which shows the total used storage split between large files and Git.
+Both count towards the storage usage and limits of the repository and of your account. To see how a repository's storage splits between the two, open its **Settings** page and look at the "Storage Usage" section.
 
 ### Public Storage add-on
 
