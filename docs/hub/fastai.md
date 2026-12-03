@@ -60,5 +60,5 @@ push_to_hub_fastai(learner=learn, repo_id="espejelomar/identify-my-cat")
 
 * fastai [course](https://course.fast.ai/).
 * fastai [website](https://www.fast.ai/).
-* Integration with Hub [docs](https://docs.fast.ai/huggingface.html).
+* Integration with Hub [docs](https://docs.fast.ai/integrations/huggingface.html).
 * Integration with Hub [announcement](https://huggingface.co/blog/fastai).
