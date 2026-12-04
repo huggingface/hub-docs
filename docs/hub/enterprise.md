@@ -90,6 +90,7 @@ Team & Enterprise organization plans add advanced capabilities to organizations,
 | RBAC                                                                                   |  ✅  | ✅ Advanced | ✅ Advanced |   ✅ Advanced   |
 | [Audit logs](./audit-logs)                                                             |  ❌  |     ✅      |     ✅      |       ✅        |
 | [Audit logs streaming](./audit-logs-streaming)                                         |  ❌  |     ❌      |     ❌      |       ✅        |
+| [Repository access logs](./audit-logs-streaming)                                       |  ❌  |     ❌      |     ❌      |       ✅        |
 | [Resource groups](./enterprise-advanced-security)                                      |  ❌  |     ✅      |     ✅      |       ✅        |
 | [Feature access per resource group](./security-resource-groups#granular-feature-access)|  ❌  |     ❌      |     ✅      |       ✅        |
 | [Tokens admin / management](./enterprise-tokens-management)                            |  ❌  |     ✅      |     ✅      |       ✅        |
