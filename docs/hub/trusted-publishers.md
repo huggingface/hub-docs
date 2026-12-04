@@ -61,7 +61,8 @@ jobs:
       - name: Upload checkpoint
         env:
           # The HF repo to publish to. For non-model repos, prefix accordingly:
-          #   datasets/acme/awesome-dataset, spaces/acme/awesome-space, kernels/acme/awesome-kernel
+          #   datasets/acme/awesome-dataset, spaces/acme/awesome-space, kernels/acme/awesome-kernel,
+          #   containers/acme/awesome-app
           HF_OIDC_RESOURCE: acme/awesome-model
         run: hf upload acme/awesome-model ./checkpoint . --commit-message "Publish from ${GITHUB_SHA::7}"
 ```
@@ -96,7 +97,7 @@ Complete working examples:
 
 | Flavor | Configured on | What you get | Use it to… |
 | --- | --- | --- | --- |
-| **Repo trusted publisher** | A repo's **Settings → Trusted Publishers** | A token with **write access to that one repo** (or [read-only access](#read-only-repo-publishers)) | Publish a model, dataset, Space, kernel, or bucket from CI, or pull a private one |
+| **Repo trusted publisher** | A repo's **Settings → Trusted Publishers** | A token with **write access to that one repo** (or [read-only access](#read-only-repo-publishers)) | Publish a model, dataset, Space, kernel, bucket, or [container image](./containers#pushing-from-github-actions) from CI, or pull a private one |
 | **Account CI/CD identity** | Your account's [**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access) | A read-only token with the `gated-repos` scope, plus [optional capabilities](#optional-capabilities-for-account-tokens) | Read **gated repos you have access to**, use your rate limits, and optionally call Inference Providers or request access to gated repos from CI |
 | **[Service account](./enterprise-service-accounts) trusted publisher** | An organization's **Settings → Service Accounts → *service account* → Trusted publishers** | A token acting as the service account, with the `gated-repos` scope plus [optional capabilities](#optional-capabilities-for-account-tokens) | Act as a service account from an [organization workload](#service-account-trusted-publishers), without storing a long-lived token |
 
@@ -138,7 +139,7 @@ The resulting token can read gated repos you have access to and uses your accoun
 
 ### Read-only repo publishers
 
-By default, a repo trusted publisher mints tokens that can push to the repo. If a workload only needs to *pull* a repo (for example, to download a private model or dataset from a CI job or an external platform that issues its own OIDC tokens), tick **Read-only** when adding the publisher. Exchanged tokens can then read the repo's content but cannot write to it, and the entry shows a **Read-only** badge in the list. This works for models, datasets, Spaces, kernels, and buckets.
+By default, a repo trusted publisher mints tokens that can push to the repo. If a workload only needs to *pull* a repo (for example, to download a private model or dataset from a CI job or an external platform that issues its own OIDC tokens), tick **Read-only** when adding the publisher. Exchanged tokens can then read the repo's content but cannot write to it, and the entry shows a **Read-only** badge in the list. This works for models, datasets, Spaces, kernels, buckets, and container images.
 
 The exchange itself is unchanged. Point `HF_OIDC_RESOURCE` (or `resource`) at the repo.
 
@@ -253,7 +254,7 @@ No client authentication is needed — the OIDC ID token authenticates the reque
 | `grant_type` | yes | `urn:ietf:params:oauth:grant-type:token-exchange` |
 | `subject_token_type` | yes | `urn:ietf:params:oauth:token-type:id_token` |
 | `subject_token` | yes | The raw OIDC ID token (JWT) from your CI provider. Its `aud` claim **must** be `https://huggingface.co`. |
-| `resource` | yes | A Hub repo (`namespace/name`, `datasets/namespace/name`, `spaces/namespace/name`, `kernels/namespace/name`, `buckets/namespace/name`) or a Hub **username** (no slash) for a user-scoped token. Use a service account's username for a token acting as that [service account](#service-account-trusted-publishers). |
+| `resource` | yes | A Hub repo (`namespace/name`, `datasets/namespace/name`, `spaces/namespace/name`, `kernels/namespace/name`, `buckets/namespace/name`, `containers/namespace/name`) or a Hub **username** (no slash) for a user-scoped token. Use a service account's username for a token acting as that [service account](#service-account-trusted-publishers). |
 
 **Success response:**
 
