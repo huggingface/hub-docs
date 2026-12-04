@@ -480,6 +480,16 @@ Supported time units:
 > [!WARNING]
 > If you don't specify a timeout, a default timeout will be applied to your job. For long-running tasks like model training that may take hours, make sure to set an appropriate timeout to avoid unexpected job terminations.
 
+### Scheduling timeout
+
+Before it starts, a Job waits for its hardware to be scheduled. To cap how long it can wait before failing, pass `--scheduling-timeout` (CLI), `scheduling_timeout=` (Python API), or `schedulingTimeoutSeconds` in the [HTTP API](./jobs-reference#http-api) (between `5s` and `1d` / 5–86400 seconds; defaults to 24 hours). It is also accepted for scheduled Jobs:
+
+```bash
+>>> hf jobs uv run --flavor h200 --scheduling-timeout 10m train.py
+```
+
+The scheduling timeout is separate from `--timeout`, which limits how long the Job runs once it has started.
+
 ## Retries
 
 By default, a Job runs once. Use `--attempts <n>` (CLI) or `attempts=<n>` (Python API) to retry a Job that fails. The number includes the first run, so `--attempts 3` allows up to two retries:
