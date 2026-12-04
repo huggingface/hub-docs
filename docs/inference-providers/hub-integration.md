@@ -26,6 +26,8 @@ Several Hugging Face features utilize Inference Providers and count towards your
 
 Interactive widgets available on model pages (e.g. [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017)). This is the entry point to quickly test a model on the Hub: chat with it, compare the providers serving it in the **Providers** tab, and see the best price, speed and uptime in the **Metrics** tab.
 
+The **Bill to** menu picks the account that pays. If your own account can't pay and you never picked one, it bills one of your organizations that can.
+
 <div class="flex justify-center">
     <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/widget-playground@2x.gif" alt="Chatting with a model in the model page widget, then opening its Providers and Metrics tabs"/>
     <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/blog/inference-providers-openrouter/widget-playground-dark@2x.gif" alt="Chatting with a model in the model page widget, then opening its Providers and Metrics tabs"/>
@@ -51,8 +53,8 @@ Converts text to SQL queries on dataset pages (e.g. [open-r1/codeforces-cots](ht
 
 ## User Settings
 
-In your [Inference Providers settings](https://huggingface.co/settings/inference-providers), you can turn off any provider you don't want to use. The router never sends your requests to a provider you turned off, and pinning it with a suffix returns an error.
+In your [Inference Providers settings](https://huggingface.co/settings/inference-providers), you can turn off any provider you don't want to use. The router never sends your requests to a provider you turned off, and pinning it with a suffix returns an error. To also skip the providers OpenRouter routes to that aren't listed, turn off **Other OpenRouter providers**.
 
 ## Organization Settings
 
-Similar settings can be found in your Organization settings. They apply to every request [billed to the organization](./pricing#billing-for-team-and-enterprise-organizations), instead of the member's own settings. Additionally, you can see a graph of your team member's usage over time, helpful to centralize usage billing at the team level.
+The same settings, including **Other OpenRouter providers**, can be found in your Organization settings. They apply to every request [billed to the organization](./pricing#billing-for-team-and-enterprise-organizations), instead of the member's own settings. Additionally, you can see a graph of your team member's usage over time, helpful to centralize usage billing at the team level.
