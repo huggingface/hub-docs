@@ -95,7 +95,7 @@ Each export is recorded in your organization's [audit logs](./audit-logs) as an 
 ## Advanced Publisher Analytics: unique downloaders and more granular logs
 
 > [!WARNING]
-> This feature is an add-on for the <a href="https://huggingface.co/contact/sales?from=enterprise" target="_blank">Enterprise Plus</a> plan.
+> This feature is an add-on to the <a href="https://huggingface.co/contact/sales?from=enterprise" target="_blank">Enterprise Plus</a> plan.
 
 As an advanced feature, Hugging Face can export anonymized, request-level access logs for all of the models and datasets published by your organization. Each line represents a single download-related request, giving you full granularity over your models and datasets' download data.
 

@@ -112,4 +112,4 @@ Feel free to get in touch with us via the support team.
 
 ## Rate limits and download bandwidth
 
-Rate limits cap how many requests you can make. Your user or organization plan also includes a separate [egress allowance](./download-analytics#egress-overview), which caps how much data you download through the Hugging Face CDN.
+Rate limits cap how many requests you can make. Your user or organization plan also includes a separate [egress allowance](./download-analytics#egress-overview), which caps how much data you download through the HF CDN.

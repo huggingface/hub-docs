@@ -42,6 +42,10 @@ Authenticate with a user access token or service-account token that has the **Ex
 
 The endpoint is also documented in the <a href="https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/audit-log/export">OpenAPI reference</a>.
 
+### Streaming to a bucket
+
+On the Enterprise Plus plan, audit events and repository access logs can be streamed to a private bucket in your organization, and from there to your SIEM. See [Audit Logs Streaming](./audit-logs-streaming).
+
 ## What Events Are Tracked?
 
 Each action has an **event name** in `scope.action` format (e.g. `repo.create`, `collection.delete`). This is the `type` field in each log entry and in the exported JSON—use it when searching or filtering logs.
@@ -95,8 +99,10 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
 
 - **Service account lifecycle**: Creation and deletion of service accounts.
   - **Events:** `org.service_account.create`, `org.service_account.delete`
-- **Service account tokens**: Token creation, deletion, rotation, and updates (name, permissions, network security exemption), plus generation and revocation of the S3 credentials paired with a token.
-  - **Events:** `org.service_account.token.create`, `org.service_account.token.delete`, `org.service_account.token.rotate`, `org.service_account.token.update`, `org.service_account.token.s3_credential.create`, `org.service_account.token.s3_credential.delete`
+- **Service account tokens**: Token creation, deletion, rotation, and updates (name, permissions, network security exemption), expiration of a token by Hugging Face (for example after it was publicly exposed or went unused for a year), plus generation and revocation of the S3 credentials paired with a token.
+  - **Events:** `org.service_account.token.create`, `org.service_account.token.delete`, `org.service_account.token.invalidate`, `org.service_account.token.rotate`, `org.service_account.token.update`, `org.service_account.token.s3_credential.create`, `org.service_account.token.s3_credential.delete`
+- **Service account trusted publishers**: Addition and removal of [trusted publishers](./trusted-publishers#service-account-trusted-publishers) on a service account.
+  - **Events:** `org.service_account.trusted_publisher.create`, `org.service_account.trusted_publisher.delete`
 
 ### OAuth Apps
 
@@ -106,6 +112,8 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Events:** `oauth.app.secret.rotate`, `oauth.app.secret.delete`, `oauth.app.secret.expire`
 - **Token issuance** — Tokens issued to members through the organization's [Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693) app.
   - **Event:** `oauth.token`
+- **Token revocation**: Revocation of an OAuth token with access to the organization, after it was submitted to the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint.
+  - **Event:** `oauth.token.revoke`
 
 ### Content and Resource Management
 
