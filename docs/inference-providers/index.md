@@ -541,7 +541,7 @@ curl https://router.huggingface.co/v1/chat/completions \
 **Key Features:**
 
 - **Server-Side Provider Selection**: The server picks the provider with the [default routing](./routing#default-routing)
-- **Model Listing**: GET `/v1/models` returns available models across all providers, including per-provider pricing, context length, latency, and throughput when available
+- **Model Listing**: GET `/v1/models` returns available models across all providers, including per-provider pricing (with prompt caching prices), context length, max output tokens, supported parameters, latency, and throughput, as well as reasoning options, when available
 - **OpenAI SDK Compatibility**: Works with existing OpenAI client libraries
 - **Chat, Speech and Embeddings**: Other tasks need the inference clients
 
