@@ -142,15 +142,17 @@ Add your username and a `write` token as repository secrets, here `HF_USERNAME` 
 
 ## Deleting Images
 
-On the Hub, remove a tag using **Delete this tag** in its menu, on the image or tag's page. With [`hf containers`](#pushing-and-pulling-with-hf-containers), delete a tag, or an image by digest:
+On the Hub, remove a tag using **Delete this tag** in its menu, on the image or tag's page. With [`hf containers`](#pushing-and-pulling-with-hf-containers), remove a tag, or an image by digest (`rm` for short):
 
 ```bash
-hf containers delete cr.hf.co/my-org/my-app:v1                # the tag; prints the image's digest
-hf containers delete cr.hf.co/my-org/my-app:v1 --image        # the tag, and its image unless something else references it
-hf containers delete cr.hf.co/my-org/my-app@sha256:<digest>   # the image
+hf containers remove cr.hf.co/my-org/my-app:v1                # the tag; prints the image's digest
+hf containers remove cr.hf.co/my-org/my-app:v1 --image        # the tag, and its image unless something else references it
+hf containers remove cr.hf.co/my-org/my-app@sha256:<digest>   # the image
 ```
 
-Removing its tags is enough: [garbage collection](#garbage-collection) deletes the image a few hours later. Deleting it by digest removes it right away. If something still references the image, such as another tag, the deletion is refused and lists what to remove first. Deleting a multi-arch image leaves its platform images to garbage collection.
+Removing its tags is enough: [garbage collection](#garbage-collection) deletes the image a few hours later. Removing it by digest deletes it right away. If something still references the image, such as another tag, that is refused and lists what to remove first. Deleting a multi-arch image leaves its platform images to garbage collection.
+
+To delete the repository itself, with all its images, use `hf containers delete my-org/my-app`: it asks first, unless you pass `--yes`.
 
 Other clients that delete tags work too, such as crane:
 
