@@ -482,7 +482,11 @@ Supported time units:
 
 ### Scheduling timeout
 
-Before it starts, a Job waits for its hardware to be scheduled. To cap how long it can wait before failing, set `schedulingTimeoutSeconds` when creating the Job with the [HTTP API](./jobs-reference#http-api) (between 5 and 86400 seconds; defaults to 86400 / 24 hours). It is also accepted in the Job spec of scheduled Jobs. The value appears as `pendingTimeout` when you fetch the Job.
+Before it starts, a Job waits for its hardware to be scheduled. To cap how long it can wait before failing, pass `--scheduling-timeout` (CLI), `scheduling_timeout=` (Python API), or `schedulingTimeoutSeconds` in the [HTTP API](./jobs-reference#http-api) (between `5s` and `1d` / 5–86400 seconds; defaults to 24 hours). It is also accepted for scheduled Jobs:
+
+```bash
+>>> hf jobs uv run --flavor h200 --scheduling-timeout 10m train.py
+```
 
 The scheduling timeout is separate from `--timeout`, which limits how long the Job runs once it has started.
 
