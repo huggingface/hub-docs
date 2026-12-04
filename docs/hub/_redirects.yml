@@ -36,3 +36,5 @@ enterprise-hub-gating-group-collections: enterprise-gating-group-collections
 enterprise-hub-network-security: enterprise-network-security
 enterprise-hub-blog-articles: enterprise-blog-articles
 jobs-popular-images: jobs-images
+container-images: container-repos
+container-images-access: container-repos-access
