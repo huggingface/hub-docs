@@ -20,6 +20,8 @@
     title: Chat Completion
   - local: guides/responses-api
     title: Responses API (beta)
+  - local: guides/reasoning-controls
+    title: Reasoning Controls
   - local: guides/messages-api
     title: Messages API
   - local: guides/function-calling
