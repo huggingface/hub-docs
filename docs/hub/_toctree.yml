@@ -462,7 +462,7 @@
     title: Bucket Security
 
 - local: containers
-  title: Container Repos
+  title: Containers
   new: true
   isExpanded: true
   sections:

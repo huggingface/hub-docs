@@ -5,7 +5,7 @@ Container Repos are a repo type on the Hugging Face Hub for Docker and other [OC
 Push and pull images with [`hf container`](#pushing-and-pulling-with-hf-container), the recommended client, or with Docker and any other OCI client, and browse their tags on the Hub.
 
 > [!NOTE]
-> Container Repos are in private beta: [contact us](https://huggingface.co/contact/sales) to enable them for your organization.
+> To enable Container Repos, toggle the setting in your [personal settings](https://huggingface.co/settings/account) or your organization's Account settings.
 
 > [!TIP]
 > Images count toward your organization's Hub storage. See [Pricing](#pricing) for examples, and [hf.co/storage](https://huggingface.co/storage) for pricing details.
@@ -46,7 +46,12 @@ Create the repository before pushing: a push to a missing one fails with `NAME_U
 
 Every repository has a page on the Hub listing its tags, at `https://huggingface.co/containers/<owner>/<name>`.
 
-<!-- TODO: link to a showcase container repo, with light and dark screenshots of its page -->
+As an example, see the [official vLLM container page](https://huggingface.co/containers/vllm/vllm).
+
+<div class="flex justify-center">
+<img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/containers/vllm-container-repo-light.png" alt="The vLLM container repository showing image tags, supported architectures, and a Docker pull command."/>
+<img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/containers/vllm-container-repo-dark.png" alt="The vLLM container repository showing image tags, supported architectures, and a Docker pull command."/>
+</div>
 
 ## Pushing and Pulling with `hf container`
 
@@ -63,7 +68,7 @@ hf container run --rm cr.hf.co/my-org/my-app:v2     # pull if needed, then docke
 
 It uses your Hugging Face [User Access Token](./security-tokens) (`read` to pull, `write` to push) and needs Docker with the [containerd image store](https://docs.docker.com/engine/storage/containerd/), on Linux or macOS. Any client can pull the images it pushes, and it pulls images pushed by any client.
 
-Because `hf container` stores layers uncompressed, the images it pushes get different digests than with `docker push`, and [count for more storage](#pricing). To keep the `docker push` digests, for signatures or deployments pinned by digest, use `hf container push --preserve-digests`. It is slower: a changed layer is then uploaded in full, and pulls decompress it, as with `docker push`.
+Because `hf container` stores layers uncompressed, the images it pushes get different digests than with `docker push` and [use more storage](#pricing). To keep the `docker push` digests, for signatures or deployments pinned by digest, use `hf container push --preserve-digests`. It is slower: a changed layer is then uploaded in full, and pulls decompress it, as with `docker push`.
 
 ## Copying Images from Other Registries
 
@@ -76,7 +81,7 @@ hf container copy registry.k8s.io/pause:3.10 cr.hf.co/my-org/pause:3.10
 
 Name the source as for `docker pull`: without a registry host, it is on Docker Hub. For a private source, log in to its registry first with `docker login`. The destination repository must [exist](#creating-a-repository); a destination without a tag takes the source's tag. Every platform of a multi-arch image is copied.
 
-Layers are stored uncompressed, as with `hf container push`: the copy gets different digests than its source and [counts for more storage](#pricing). To keep the source's digests, use `--preserve-digests`.
+To optimize for Xet deduplication, layers are stored uncompressed, like with `hf container push`: the copy gets different digests than its source and [uses more storage](#pricing). To keep the source's digests, use `--preserve-digests`.
 
 ## Using Docker and Other OCI Clients
 
@@ -164,7 +169,12 @@ The registry deletes images that no tag points to anymore, directly or through a
 
 ## Pricing
 
-Images are billed as storage of the organization that owns them: private storage for private repositories, public storage for public ones, shared with its models, datasets and buckets. Each repository counts a layer once, however many tags and images use it, at the size it was pushed: compressed with `docker push` and other OCI clients, uncompressed with `hf container`, typically two to three times as much, sometimes more.
+Images are billed as storage of the organization that owns them: private storage for private repositories, public storage for public ones, shared with its models, datasets and buckets. Each repository counts a layer once, however many tags and images use it, at the size it was pushed: compressed with `docker push` and other OCI clients, uncompressed with `hf container`.
+
+To see the **trade-off between compression and Xet deduplication**, say you rebuild a 2 GB layer after updating 100 MB of dependencies.
+
+- With `docker push`, the compressed layer takes up less storage, but Docker uploads the whole rebuilt layer because its digest has changed.
+- With `hf container push`, Xet can recognize unchanged chunks in the uncompressed layer. If it can reuse the other 1.9 GB, you upload roughly 100 MB. The rebuilt layer counts as 2 GB toward your organization's storage.
 
 Pulls count toward the egress allowance included in your plan, shown in [Download Analytics](./download-analytics).
 
