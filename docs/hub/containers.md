@@ -40,7 +40,7 @@ hf extensions install hf-containers
 hf containers create my-org/my-app --private
 ```
 
-Add `--exist-ok` to succeed when the repository already exists, and `--resource-group-id` to put it in a [Resource Group](./containers-access#access-control-with-resource-groups).
+Add `--description` for the short description shown on its page, `--exist-ok` to succeed when the repository already exists, and `--resource-group-id` to put it in a [Resource Group](./containers-access#access-control-with-resource-groups).
 
 ### From the API
 
