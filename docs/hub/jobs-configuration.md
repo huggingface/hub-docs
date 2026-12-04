@@ -91,7 +91,7 @@ Here, `--help` reaches Python rather than showing Jobs help:
 
 Find the list of all arguments in the [CLI documentation](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-jobs-run).
 
-See [Using Docker images](./jobs-images) for examples using existing images and images built by Docker Spaces.
+See [Using Docker images](./jobs-images) for examples using [Container Repos](./containers), public registry images, and Docker Spaces.
 
 ## Environment variables and Secrets
 
