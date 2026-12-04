@@ -59,11 +59,12 @@ As an example, see the [official vLLM container page](https://huggingface.co/con
 
 ```bash
 hf extensions install hf-containers
-hf auth login                                               # or set HF_TOKEN
-hf containers build -t cr.hf.co/my-org/my-app:v2 .          # build from your Dockerfile and push
-hf containers push cr.hf.co/my-org/my-app:v2 --from my-app  # or push a local image
+hf auth login                                         # or set HF_TOKEN
+hf containers build -t cr.hf.co/my-org/my-app:v2 .    # build from your Dockerfile and push
+hf containers tag my-app cr.hf.co/my-org/my-app:v2    # or name a local image
+hf containers push cr.hf.co/my-org/my-app:v2          # and push it
 hf containers pull cr.hf.co/my-org/my-app:v2
-hf containers run --rm cr.hf.co/my-org/my-app:v2            # pull if needed, then docker run
+hf containers run --rm cr.hf.co/my-org/my-app:v2      # pull if needed, then docker run
 ```
 
 It uses your Hugging Face [User Access Token](./security-tokens) (`read` to pull, `write` to push) and needs Docker with the [containerd image store](https://docs.docker.com/engine/storage/containerd/), on Linux or macOS. Any client can pull the images it pushes, and it pulls images pushed by any client.
@@ -141,11 +142,12 @@ Add your username and a `write` token as repository secrets, here `HF_USERNAME` 
 
 ## Deleting Images
 
-On the Hub, remove a tag using **Delete this tag** in its menu, on the image or tag's page. With [`hf containers`](#pushing-and-pulling-with-hf-containers), remove an image's tags, then delete it by digest:
+On the Hub, remove a tag using **Delete this tag** in its menu, on the image or tag's page. With [`hf containers`](#pushing-and-pulling-with-hf-containers), delete a tag, or an image by digest:
 
 ```bash
-hf containers untag cr.hf.co/my-org/my-app:v1                # prints the image's digest
-hf containers delete cr.hf.co/my-org/my-app@sha256:<digest>
+hf containers delete cr.hf.co/my-org/my-app:v1                # the tag; prints the image's digest
+hf containers delete cr.hf.co/my-org/my-app:v1 --image        # the tag, and its image unless something else references it
+hf containers delete cr.hf.co/my-org/my-app@sha256:<digest>   # the image
 ```
 
 Removing its tags is enough: [garbage collection](#garbage-collection) deletes the image a few hours later. Deleting it by digest removes it right away. If something still references the image, such as another tag, the deletion is refused and lists what to remove first. Deleting a multi-arch image leaves its platform images to garbage collection.
