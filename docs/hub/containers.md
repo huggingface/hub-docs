@@ -31,6 +31,17 @@ Push and pull images with [`hf container`](#pushing-and-pulling-with-hf-containe
 
 4. Choose whether the repository should be public or private.
 
+### From the CLI
+
+With [`hf containers`](#pushing-and-pulling-with-hf-containers):
+
+```bash
+hf extensions install hf-containers
+hf containers create my-org/my-app --private
+```
+
+Add `--description` for the short description shown on its page, `--exist-ok` to succeed when the repository already exists, and `--resource-group-id` to put it in a [Resource Group](./containers-access#access-control-with-resource-groups).
+
 ### From the API
 
 ```bash
