@@ -9,6 +9,9 @@
     title: Single Sign-On (SSO)
   - local: audit-logs
     title: Audit Logs
+    sections:
+    - local: audit-logs-streaming
+      title: Audit Logs Streaming
   - local: storage-regions
     title: Storage Regions
   - local: enterprise-datasets
@@ -331,6 +334,8 @@
             title: "SQL Console"
   - local: agent-traces
     title: Agent Traces
+  - local: formal-proofs
+    title: Formal Proofs (Lean 4)
   - local: datasets-download-stats
     title: Datasets Download Stats
 
@@ -456,12 +461,12 @@
   - local: storage-buckets-security
     title: Bucket Security
 
-- local: container-images
-  title: Container Images
+- local: containers
+  title: Containers
   new: true
   isExpanded: true
   sections:
-  - local: container-images-access
+  - local: containers-access
     title: Access Control
 
 - local: jobs

@@ -119,6 +119,16 @@ Every submitted token that matches an existing one is invalidated immediately an
 
 The endpoint also accepts OAuth tokens issued through [Sign-In with HF](./oauth): both access tokens (`hf_oauth_...`) and refresh tokens. Each submitted OAuth token is revoked and stops working, and the user it was issued to is notified by email; they may need to sign in to the app again. Revoking a refresh token also revokes the access tokens issued with it.
 
+You can also revoke leaked [S3 credentials](./storage-buckets-s3). Pass each one in the same `credentials` array as an object with its access key ID and secret access key:
+
+```bash
+curl -X POST "https://huggingface.co/api/credentials/revoke" \
+  -H "Content-Type: application/json" \
+  -d "{\"credentials\": [{\"accessKeyId\": \"${LEAKED_ACCESS_KEY_ID}\", \"secretAccessKey\": \"${LEAKED_SECRET_ACCESS_KEY}\"}]}"
+```
+
+A valid S3 credential is deleted and the access token it was generated from is invalidated. When you revoke a raw token, the S3 credentials generated from it are deleted too.
+
 The endpoint always responds with `202 Accepted`, whether or not any of the tokens you submitted existed, so its response cannot be used to probe whether a token is valid. Submitting the same token again is harmless: repeat calls do nothing and the owner is only notified once.
 
 > [!TIP]

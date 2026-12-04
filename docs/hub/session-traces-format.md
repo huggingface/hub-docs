@@ -18,9 +18,9 @@ The **Session Trace Simple Format (STS-Format)** is a [JSONL](https://jsonlines.
 | `name`    | no       | human-readable title                              |
 | …         | no       | any extra metadata is allowed and ignored         |
 
-`harness` is the key field: it is **the id of the harness**, and it tells the Hub which renderer, icon, and label to use for the session. Currently recognized ids: `llama.app`. It is very easy to add a new harness identifier here.
+Set `harness` in the session header to an ID you choose for your harness. For example, Llama uses `"harness": "llama.app"`.
 
-> Building a harness of your own? Ping us and we'll add an icon and label for it so your sessions render with your branding.
+> Do you want a custom icon for your harness? Ping us and we'll add it so your sessions render with your branding.
 
 ## 2. Messages (every following line)
 

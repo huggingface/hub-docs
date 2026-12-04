@@ -33,7 +33,7 @@ Use `hf jobs uv run` to run a Python script remotely. Specify its dependencies u
 
 ### Docker images
 
-Use `hf jobs run` with a Docker image and the command to run. The image provides the tools and libraries your workload needs, whether you're using Python or another language. Choose an [existing image](./jobs-images), use one built from a [Docker Space](./spaces-sdks-docker), or build your own.
+Use `hf jobs run` with a Docker image and the command to run. The image provides the tools and libraries your workload needs, whether you're using Python or another language. Pull from a public [Hugging Face Container Repo](./containers) (`cr.hf.co`), use another [registry image](./jobs-images), or build one with a [Docker Space](./spaces-sdks-docker).
 
 ```diff
 - docker run <image> <command>
@@ -46,6 +46,6 @@ Many Jobs can run in parallel, for tasks such as parameter tuning, inference and
 
 Trigger Jobs automatically with a schedule or using webhooks.
 
-With a schedule, you can run Jobs every X minutes, hours, days, weeks or months. Scheduling Jobs uses the `cron` syntax like `"*/5 * * * *"` for "every 5 minutes", or aliases like `"@hourly"`, `"@daily"`, `"weekly"` or `"@monthly"`.
+With a schedule, you can run Jobs every X minutes, hours, days, weeks or months. Scheduling Jobs uses the `cron` syntax like `"*/5 * * * *"` for "every 5 minutes", or aliases like `"@hourly"`, `"@daily"`, `"@weekly"` or `"@monthly"`.
 
 With webhooks, Jobs can run whenever there is an update on a Hugging Face repository. For example you can configure webhooks to trigger for every model update under a given account, and retrieve the updated model from the webhook payload in the Job.
