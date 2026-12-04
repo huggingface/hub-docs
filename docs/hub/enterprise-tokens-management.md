@@ -55,7 +55,7 @@ Team & Enterprise organization administrators can enforce the following policies
 > [!WARNING]
 > This feature is part of the <a href="https://huggingface.co/enterprise">Enterprise</a> plan and above.
 
-With "Only access via fine-grained tokens" selected, administrators can also check **Require repository-scoped tokens**. Member tokens then can't hold repository permissions (like reading contents or opening PRs) on the whole organization: members select specific repositories under **Repositories permissions** instead. Org permissions that don't act on repositories, like Inference Providers calls or org settings, keep working.
+With "Only access via fine-grained tokens" selected, administrators can also check **Require repository-scoped tokens**. Member tokens then can't hold repository permissions (like reading contents or opening PRs) on the whole organization: members select specific repositories under **Repositories permissions**, or [Resource Groups](./security-resource-groups) under **Resource groups permissions**, instead. Org permissions that don't act on repositories, like Inference Providers calls or org settings, keep working.
 
 - Tokens with organization-wide repository permissions can't be created, and existing ones receive a `403` error on organization resources: _"Due to the organization token policy, your token can't have repository permissions on the whole organization. Scope it to specific repositories instead."_
 - If "Require administrator approval" is also enabled, these tokens can't be approved until their owner scopes them to specific repositories.
@@ -68,6 +68,8 @@ When token policy is set to "Require administrator approval", organization admin
 - **Pending** tokens are awaiting an administrator decision
 - **Approved** tokens have been authorized and are active
 - **Denied** tokens have been blocked from accessing organization resources
+
+Tokens scoped to the organization's repositories or [Resource Groups](./security-resource-groups) go through the same review, and their detail page lists those repositories and Resource Groups with the permissions requested. If the owner of an approved token adds permissions, repositories, or Resource Groups of the organization, the token goes back to **Pending**.
 
 When a token is approved or denied, the token owner receives an email notification.
 
