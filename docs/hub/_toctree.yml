@@ -461,12 +461,12 @@
   - local: storage-buckets-security
     title: Bucket Security
 
-- local: container-repos
+- local: containers
   title: Container Repos
   new: true
   isExpanded: true
   sections:
-  - local: container-repos-access
+  - local: containers-access
     title: Access Control
 
 - local: jobs

@@ -195,9 +195,9 @@ After you've explored a few Spaces (take a look at our [Space of the Week!](http
 
 [Storage Buckets](./storage-buckets) provide S3-like object storage on Hugging Face, powered by the Xet storage backend. Unlike repositories (which are git-based and track file history), buckets are remote object storage volumes designed for large-scale files with content-addressable deduplication. They are designed for use cases where you need simple, fast, mutable storage such as storing training checkpoints, logs, intermediate artifacts, or any large collection of files that doesn’t need version control.
 
-## Container Images
+## Container Repos
 
-[Container Images](./container-images) let you share an application and its dependencies as a Docker or other OCI image on the Hub. Use `hf image`, Docker, or Podman to push and pull images through the Hugging Face container registry at `cr.hf.co`.
+[Containers](./containers) let you share an application and its dependencies as a Docker or other OCI image on the Hub. Use `hf container`, Docker, or Podman to push and pull images through the Hugging Face container registry at `cr.hf.co`.
 
 ## Organizations
 
