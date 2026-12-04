@@ -197,7 +197,7 @@ After you've explored a few Spaces (take a look at our [Space of the Week!](http
 
 ## Container Repos
 
-[Containers](./containers) let you share an application and its dependencies as a Docker or other OCI image on the Hub. Use `hf container`, Docker, or Podman to push and pull images through the Hugging Face container registry at `cr.hf.co`.
+[Containers](./containers) let you share an application and its dependencies as a Docker or other OCI image on the Hub. Use `hf containers`, Docker, or Podman to push and pull images through the Hugging Face container registry at `cr.hf.co`.
 
 ## Organizations
 
