@@ -33,7 +33,7 @@ Push and pull images with [`hf container`](#pushing-and-pulling-with-hf-containe
 
 ### From the CLI
 
-With [`hf containers`](#pushing-and-pulling-with-hf-container):
+With [`hf containers`](#pushing-and-pulling-with-hf-containers):
 
 ```bash
 hf extensions install hf-containers
