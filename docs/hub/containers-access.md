@@ -14,3 +14,12 @@ curl -X POST https://huggingface.co/api/containers/my-org/my-app/resource-group 
   -H "Content-Type: application/json" \
   -d '{"resourceGroupId": "<resource-group-id>"}'
 ```
+
+With the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-resource-groups), assign a repository to a group, or take it out of its group:
+
+```bash
+hf resource-groups assign <resource-group-id> my-org/my-app --type container
+hf resource-groups unassign my-org/my-app --type container
+```
+
+`hf resource-groups ls --org my-org` lists the groups with their IDs.
