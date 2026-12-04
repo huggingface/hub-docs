@@ -16,7 +16,7 @@ To list models powered by a provider, use the `inference_provider` query paramet
 ...
 ```
 
-For chat models, this also matches models the provider serves through [OpenRouter](./providers), the same way as the provider filter on the [models page](https://huggingface.co/models?inference_provider=all).
+For chat models, this matches the models the provider serves through [OpenRouter](./providers), the same way as the provider filter on the [models page](https://huggingface.co/models?inference_provider=all).
 
 It can be combined with other filters to e.g. select only `text-to-image` models:
 
@@ -311,4 +311,4 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 
 Each provider serving the model shows a status (`staging` or `live`), the related task (here, `conversational`) and the providerId. In practice, this information is relevant for the JS and Python clients. 
 
-For chat models routed through [OpenRouter](./providers), the mapping lists each provider serving the model under its Hugging Face provider name (for example `together` or `baseten`), with status `live`, task `conversational` and the model id used by OpenRouter as `providerId`.
+For chat models (routed through [OpenRouter](./providers)), the mapping lists each provider serving the model under its Hugging Face provider name (for example `together` or `baseten`), with status `live`, task `conversational` and the model id used by OpenRouter as `providerId`.
