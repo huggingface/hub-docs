@@ -74,6 +74,7 @@ This is useful for Resource Groups that should be accessible to your entire orga
 
 - **Via the UI**: Open the Resource Group's **Settings** tab and check the **Automatically include all org members** option in the **Auto-include org members** section, then select the role to assign. The Users tab also links there, showing whether auto-include is on or off.
 - **Via the API**: See [Configure auto-join via API](./programmatic-user-access-control#configure-auto-join-via-api).
+- **Via the CLI**: pass `--auto-join <role>` to `hf resource-groups create`. See [Manage Resource Groups from the CLI](#manage-resource-groups-from-the-cli).
 
 <div class="flex justify-center">
     <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/org-resource-group-auto-include.png" alt="The Auto-include org members settings"/>
@@ -223,7 +224,43 @@ Workloads that are already running in the group are stopped as well, shortly aft
 
 Raising the limit, or the start of a new month, lets members start new workloads again. Spaces and Jobs that were stopped are not restarted automatically.
 
-You can also set spend limits programmatically, see [Set spend limits via API](./programmatic-user-access-control#set-spend-limits-via-api).
+You can also set spend limits programmatically, see [Set spend limits via API](./programmatic-user-access-control#set-spend-limits-via-api), or with `hf resource-groups update --spend-limit` (see [Manage Resource Groups from the CLI](#manage-resource-groups-from-the-cli)).
+
+## Manage Resource Groups from the CLI
+
+You can also manage Resource Groups with the [`hf` CLI](/docs/huggingface_hub/guides/cli#hf-resource-groups) (`huggingface_hub` v2.6.0 or later). Groups are passed by their ID: the last part of the group's URL in your organization settings, also shown by `hf resource-groups ls`.
+
+```bash
+# List the groups you administer (all groups if you are an org admin)
+hf resource-groups ls --org my-org
+
+# Show a group: description, auto-join, spend limits, members and resources
+hf resource-groups info <resource-group-id> --org my-org
+
+# Create a group with members, repositories and auto-join
+hf resource-groups create research --org my-org --description "Research team" \
+  --user alice:admin --user bob:write \
+  --repo my-org/my-model --repo datasets/my-org/my-data \
+  --auto-join read --auto-join-scope read_plus
+
+# Rename it and set spend limits (in cents), or remove one
+hf resource-groups update <resource-group-id> --org my-org --name ml-research \
+  --spend-limit total=50000 --spend-limit jobs=10000
+hf resource-groups update <resource-group-id> --org my-org --no-spend-limit jobs
+
+# Delete it (its resources stay in the organization, without a group)
+hf resource-groups delete <resource-group-id> --org my-org
+```
+
+To move a single resource in or out of a group, use `assign` and `unassign`. The default type is `model`; use `--type` for a `dataset`, `space`, `bucket`, `container`, `collection` (pass the collection slug) or `blog` (pass `<namespace>/<slug>`). A resource that already belongs to another group is moved to this one.
+
+```bash
+hf resource-groups assign <resource-group-id> my-org/my-model
+hf resource-groups assign <resource-group-id> my-org/my-data --type dataset
+hf resource-groups unassign my-org/my-data --type dataset
+```
+
+The same [permissions](#how-does-it-work) apply as in the UI: taking a resource out of a group requires being an admin of that group or of the organization, and adding one requires the `admin`, `write` or `contributor` role in the target group. Fine-grained tokens need the "Write to resource groups" permission on the organization. Run `hf resource-groups --help` for all options.
 
 ## Resource Groups API
 
