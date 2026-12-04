@@ -4,7 +4,7 @@ Inference Providers sends each request to a provider serving the model. You pay 
 
 ## Language models
 
-Chat, vision and agent requests go through [OpenRouter](https://openrouter.ai), which routes each one to a provider serving the model, including the ones below. See [Routing and Providers](./routing) to choose how a provider is picked. To send a request to one provider only, append the suffix shown on its card to the model id, for example `deepseek-ai/DeepSeek-V4.1-Flash:together`.
+Chat, vision, agent, speech and embedding requests go through [OpenRouter](https://openrouter.ai), which routes each one to a provider serving the model, including the ones below. See [Routing and Providers](./routing) to choose how a provider is picked. To send a request to one provider only, append the suffix shown on its card to the model id, for example `deepseek-ai/DeepSeek-V4.1-Flash:together`.
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-6">
 <div id="baseten" class="flex items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3">
