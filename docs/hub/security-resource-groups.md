@@ -228,7 +228,7 @@ You can also set spend limits programmatically, see [Set spend limits via API](.
 
 ## Manage Resource Groups from the CLI
 
-You can also manage Resource Groups with the [`hf` CLI](/docs/huggingface_hub/guides/cli#hf-resource-groups) (`huggingface_hub` v2.6.0 or later). Groups are passed by their ID: the last part of the group's URL in your organization settings, also shown by `hf resource-groups ls`.
+You can also manage Resource Groups with the [`hf` CLI](/docs/huggingface_hub/guides/cli#hf-resource-groups). Groups are passed by their ID: the last part of the group's URL in your organization settings, also shown by `hf resource-groups ls`.
 
 ```bash
 # List the groups you administer (all groups if you are an org admin)
