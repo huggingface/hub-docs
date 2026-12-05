@@ -34,7 +34,7 @@
     title: Text to Image
   - local: tasks/text-to-video
     title: Text to Video
-  - local: tasks/automatic-speech-recognition
+  - local: guides/speech-to-text
     title: Speech to Text
   - title: Other Tasks
     isExpanded: false
