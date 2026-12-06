@@ -86,6 +86,8 @@
       title: Pi
     - local: integrations/hermes-agent
       title: Hermes Agent
+    - local: integrations/mercury-cli
+      title: Mercury CLI
     - local: integrations/vscode
       title: VS Code with GitHub Copilot
   - title: Apps and Libraries
