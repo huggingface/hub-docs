@@ -24,7 +24,7 @@ To see more detailed usage docs, refer to the `huggingface_hub` docs for:
 
 - [Upload](https://huggingface.co/docs/huggingface_hub/guides/upload#faster-uploads)
 - [Download](https://huggingface.co/docs/huggingface_hub/guides/download#faster-downloads)
-- [Managing the `hf_xet` cache](https://huggingface.co/docs/huggingface_hub/guides/manage-cache#chunk-based-caching-xet)
+- [Managing the `hf_xet` cache](https://huggingface.co/docs/huggingface_hub/guides/manage-cache#xet-caching)
 
 ## Git
 <a id="git-xet"></a>
