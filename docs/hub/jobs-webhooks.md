@@ -51,7 +51,7 @@ The webhook payload contains multiple fields, here are a few useful ones:
   - headSha: string (not sent for buckets)
   - name: string
   - type: one of "dataset", "model", "space", "bucket"
-- updatedFiles: for bucket file changes, the list of added and deleted files
+- updatedFiles: for bucket file changes, the list of added, deleted, and metadata-updated files (action: "add", "delete", or "metadata")
 ```
 
 You can find more information on webhooks in the [`huggingface_hub` Webhooks documentation](https://huggingface.co/docs/huggingface_hub/en/guides/webhooks).

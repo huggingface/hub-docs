@@ -142,6 +142,16 @@ Downloading setuptools (1.1MiB)
 ... 
 ```
 
+By default, `hf jobs logs` prints currently available logs and exits. Use `-f` (`--follow`) to stream logs live until the Job completes, or `--tail` (`-n`) to show only the last lines:
+
+```bash
+# Stream logs live
+>>> hf jobs logs -f <job_id>
+
+# Show only the last 20 lines (can be combined with -f)
+>>> hf jobs logs --tail 20 <job_id>
+```
+
 Specify your organization `namespace` to inspect a Job under your organization:
 
 ```bash
@@ -202,7 +212,7 @@ Look at the status message and the logs on the Job page to see what went wrong.
 You may also look at the last lines of logs to see what happened before a Job failed. You can see that in the Job page, or using the CLI:
 
 ```bash
->>> hf jobs logs 69405cf51a39f67af5a41f29 | tail -n 10     
+>>> hf jobs logs --tail 10 69405cf51a39f67af5a41f29
  Downloaded nvidia-cudnn-cu12
  Downloaded torch
 Installed 66 packages in 226ms

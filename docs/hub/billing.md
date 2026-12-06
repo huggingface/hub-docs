@@ -120,7 +120,19 @@ If you have a PRO, Team, or Enterprise subscription, the credits included with y
 
 **Q. What happens if I run out of credits?**
 
-A. We recommend enabling automatic recharge to avoid service disruptions after credits are exhausted.
+A. Once your balance reaches $0, paid compute services such as Jobs, paid Spaces hardware, and Inference Providers stop until credits are added. We recommend enabling automatic recharge to avoid service disruptions after credits are exhausted.
+
+If automatic recharge is not enabled, you'll receive an email warning (sent to organization admins for organizations) when your credits are about to run out at your current usage, a few days before your balance reaches $0. The email shows your remaining balance and how long it is expected to last.
+
+This doesn't apply to organizations billed through a [cloud marketplace](#cloud-providers-partnerships): their usage is metered to the cloud provider rather than drawn from credits, so they don't get low-credit warnings and their services don't stop at a $0 credit balance.
+
+**Q. Do my credits expire?**
+
+A. Yes. Purchased and granted credits have an expiry date, and any unused amount is removed from your balance when they expire. The credits included monthly with your PRO, Team, or Enterprise subscription are credited again each month instead.
+
+The **Credits** card in your billing dashboard (in your user's or organization's settings) shows when your next balance is about to expire. If you have several balances, hover over the info icon next to the expiry date to see each purchased and granted balance along with its expiry date.
+
+You'll also receive an email reminder (sent to organization admins for organizations) before your credits expire. If automatic recharge is enabled, keep in mind that expiring credits lower your balance and can trigger a recharge on your payment method.
 
 **Q. I'm having issues adding my card. What’s up?**
 

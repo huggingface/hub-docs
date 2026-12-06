@@ -26,7 +26,7 @@ A webhook can [trigger a Job](./jobs-webhooks) instead of calling a URL. You cre
 
 So the Job processes only the new files, and it can decide how to handle each one before downloading anything.
 
-Each run reuses the Job's image, command, environment variables, hardware flavor and timeout. It does not get the Job's volumes or its secrets. That is why the steps below run the script from a URL and put the token on the webhook.
+Each run reuses the Job's image, command, environment variables, hardware flavor, timeout and scheduling timeout. It does not get the Job's volumes or its secrets. That is why the steps below run the script from a URL and put the token on the webhook.
 
 The Job writes its results to a **second bucket**. If it wrote to the bucket it watches, its own output would trigger the webhook again.
 
@@ -109,7 +109,7 @@ input_bucket = os.environ.get("WEBHOOK_REPO_ID")
 
 for changed_file in event.get("updatedFiles", []):
     if changed_file["action"] != "add":
-        continue  # skip deleted files
+        continue  # skip deletions and metadata-only changes
     path, size = changed_file["path"], changed_file["size"]
     ...  # convert the file (see the full script)
 ```

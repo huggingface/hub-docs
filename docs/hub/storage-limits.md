@@ -26,6 +26,15 @@ We do have mitigations in place to prevent abuse of free public storage, and in 
 
 † In some cases, additional storage grants are available for high-impact open-source work where a paid plan genuinely cannot cover the need. Contact us with evidence of community impact (likes, downloads, citations).
 
+### What counts towards storage usage
+
+For Git-backed repositories (models, datasets, Spaces and kernels), storage usage is the sum of:
+
+- Large files: files stored with Xet, including previous versions that the history still references.
+- Git: the repository itself, meaning regular (non-large) files, commits and the rest of the history.
+
+Both count towards the storage usage and limits of the repository and of your account. To see how a repository's storage splits between the two, open its **Settings** page and look at the "Storage Usage" section.
+
 ### Public Storage add-on
 
 Users on a paid plan (PRO, Team, or Enterprise) can subscribe to a **Public Storage add-on** for additional public storage on top of their plan's base limit.
@@ -152,7 +161,7 @@ Key points to remember:
 ### Deleting individual LFS files
 
 1. Navigate to your repository's Settings page
-2. Click on "List LFS files" in the "Storage" section
+2. Click on "List Large Files" in the "Storage" section
 3. Use the actions menu to delete specific files
 
 ### Deleting Pull request refs
@@ -176,7 +185,7 @@ The effects from the squash operation on your storage quota are not immediate an
 
 ### Advanced: Track LFS file references
 
-When you find an LFS file in your repository's "List LFS files" but don't know where it came from, you can trace its history using its SHA-256 OID by using the git log command: 
+When you find an LFS file in your repository's "List Large Files" but don't know where it came from, you can trace its history using its SHA-256 OID by using the git log command: 
 
 ```bash
 git log --all -p -S <SHA-256-OID>
