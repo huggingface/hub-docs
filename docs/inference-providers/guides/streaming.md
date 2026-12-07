@@ -7,7 +7,7 @@ Streaming returns a model's output as it is generated, instead of waiting for th
 
 ## Prerequisites
 
-- A Hugging Face account with remaining Inference Providers credits (free tier available).
+- Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
 
 ## Stream chat completions
@@ -88,7 +88,7 @@ The `-N` flag in curl turns off output buffering so chunks print as they arrive.
 
 ## Stream Responses API events
 
-With the [Responses API](https://huggingface.co/docs/inference-providers/guides/responses-api), set `stream=True` to receive semantic events such as `response.created`, `response.output_text.delta`, and `response.completed`. Use the event type to decide what to render.
+With the [Responses API](./responses-api), set `stream=True` to receive semantic events such as `response.created`, `response.output_text.delta`, and `response.completed`. Use the event type to decide what to render.
 
 ```python
 stream = client.responses.create(
@@ -106,22 +106,12 @@ for event in stream:
 
 ## Stream tool calls
 
-When a model calls a tool, the arguments arrive in pieces. Accumulate the `tool_calls` deltas by index, then parse the JSON once the stream ends. See the [Function Calling guide](https://huggingface.co/docs/inference-providers/guides/function-calling) for a full example.
+When a model calls a tool, the arguments arrive in pieces. Accumulate the `tool_calls` deltas by index, then parse the JSON once the stream ends. See [streaming in the Function Calling guide](./function-calling#streaming-responses).
 
 ## Collect the full response
 
 If you need the whole answer as well as live output, collect each delta into a buffer as you print it:
 
-```python
-parts = []
-for chunk in stream:
-    delta = chunk.choices[0].delta.content
-    if delta:
-        parts.append(delta)
-        print(delta, end="", flush=True)
-
-full_text = "".join(parts)
-```
 
 ## Tips and limitations
 
@@ -132,4 +122,4 @@ full_text = "".join(parts)
 
 ## Using the API
 
-For the request and response specification, see the [Chat Completion task page](https://huggingface.co/docs/inference-providers/tasks/chat-completion) and the [Responses API guide](https://huggingface.co/docs/inference-providers/guides/responses-api).
+For the request and response specification, see the [Chat Completion task page](../tasks/chat-completion) and the [Responses API guide](./responses-api).
