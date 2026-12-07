@@ -84,7 +84,7 @@ curl https://router.huggingface.co/v1/audio/speech \
 
 ## Choosing a model
 
-Models differ in speed, voice quality, and features. For example, Chatterbox is a high-quality general-purpose model, while Chatterbox Turbo trades some quality for lower latency. Compare the model cards in the list above to pick one.
+Models differ in speed, voice quality, and features. For example, `hexgrad/Kokoro-82M` (used above) is a fast, lightweight option, while larger models like Chatterbox focus on expressive general-purpose speech (and variants like Chatterbox Turbo trade some quality for lower latency). Compare the model cards in the list above to pick one.
 
 Voices, supported languages, and output formats depend on the model and provider. Check the model card for the options it supports.
 

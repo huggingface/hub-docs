@@ -112,6 +112,23 @@ When a model calls a tool, the arguments arrive in pieces. Accumulate the `tool_
 
 If you need the whole answer as well as live output, collect each delta into a buffer as you print it:
 
+```python
+stream = client.chat.completions.create(
+    model="zai-org/GLM-5.3",
+    messages=[{"role": "user", "content": "Tell me a three-sentence bedtime story about a unicorn."}],
+    stream=True,
+)
+
+chunks = []
+for chunk in stream:
+    delta = chunk.choices[0].delta.content
+    if delta:
+        chunks.append(delta)
+        print(delta, end="", flush=True)
+
+print()
+full_response = "".join(chunks)
+```
 
 ## Tips and limitations
 
