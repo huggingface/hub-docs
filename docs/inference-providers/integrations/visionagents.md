@@ -4,7 +4,7 @@
 
 ## Overview
 
-Vision Agents natively supports Hugging Face Inference Providers, giving you access to thousands of models through a unified API. The integration supports multiple inference providers including Together AI, Groq, Cerebras, Replicate, and Fireworks.
+Vision Agents natively supports Hugging Face Inference Providers, giving you access to thousands of models through a unified API. The integration supports multiple inference providers including Together AI, DeepInfra, Cerebras, Replicate, and Fireworks.
 
 The Hugging Face plugin offers two implementations:
 - **Hugging Face LLM**: Text-only language model with streaming responses and function calling
@@ -35,11 +35,11 @@ uv add vision-agents[huggingface]
 When initializing the LLM, specify the model ID and optionally the provider:
 
 ```python
-from vision_agents.huggingface import HuggingFaceLLM
+from vision_agents.plugins import huggingface
 
-llm = HuggingFaceLLM(
-      model="meta-llama/Meta-Llama-3-8B-Instruct",
-      provider="auto"  # Optional: "fastest", "cheapest", "groq", "together", etc.
+llm = huggingface.LLM(
+    model="meta-llama/Meta-Llama-3-8B-Instruct",
+    provider="auto",  # Optional: "fastest", "cheapest", "deepinfra", "together", etc.
 )
 ```
 
@@ -73,18 +73,20 @@ response = await llm.simple_response("What's the weather in Paris?")
 LLMs are nice, but now let's use Vision Agents to plug a VLM in a video stream to get real-time video understanding!
 
 ```python
-from vision_agents.plugins import huggingface, getstream, deepgram
+from vision_agents.plugins import huggingface, getstream
 from vision_agents.core import Agent, User
+
+vlm = huggingface.VLM(
+    model="Qwen/Qwen2-VL-7B-Instruct",
+    fps=1,
+    frame_buffer_seconds=10,
+)
 
 agent = Agent(
     edge=getstream.Edge(),
     agent_user=User(name="AI Assistant", id="agent"),
     instructions="You are a helpful visual assistant.",
-    llm=huggingface.VLM(
-        model="Qwen/Qwen2-VL-7B-Instruct",
-        fps=1,
-        frame_buffer_seconds=10,
-    ),
+    llm=vlm,
 )
 ```
 
