@@ -33,11 +33,12 @@ It can be combined with other filters to e.g. select only `text-to-image` models
 Pass a comma-separated list of providers to select multiple:
 
 ```sh
-# List image-text-to-text models served by Novita or Nscale
-~ curl -s https://huggingface.co/api/models?inference_provider=nscale,novita&pipeline_tag=image-text-to-text | jq ".[].id"
-"meta-llama/Llama-3.2-11B-Vision-Instruct"
-"meta-llama/Llama-3.2-90B-Vision-Instruct"
-"Qwen/Qwen2-VL-72B-Instruct"
+# List image-text-to-text models served by Together or Novita
+~ curl -s https://huggingface.co/api/models?inference_provider=together,novita&pipeline_tag=image-text-to-text | jq ".[].id"
+"deepseek-ai/DeepSeek-V4.1-Flash-1017"
+"moonshotai/Kimi-K3.1-Pro"
+"Qwen/Qwen3.5-9B"
+...
 ```
 
 Finally, you can select all models served by at least one inference provider:
@@ -228,7 +229,7 @@ For reasoning models, each model entry may also include a `reasoning` object des
 
 ## Get model providers
 
-If you are interested by a specific model and want to check the list of providers serving it, you can request the `inferenceProviderMapping` attribute in the model info endpoint:
+If you are interested in a specific model and want to check the list of providers serving it, you can request the `inferenceProviderMapping` attribute in the model info endpoint:
 
 <inferencesnippet>
 
