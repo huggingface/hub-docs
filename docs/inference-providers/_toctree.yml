@@ -24,6 +24,8 @@
     title: Streaming
   - local: guides/image-inputs
     title: Image Inputs
+  - local: guides/reasoning-controls
+    title: Reasoning Controls
   - local: guides/messages-api
     title: Messages API
   - local: guides/function-calling
