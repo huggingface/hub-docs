@@ -31,7 +31,7 @@ To serve your Space at `https://example.com`, enter `example.com` under **Custom
 
 ##### Option 1. Point the root domain to `hf.space`
 
-Use an ALIAS record or CNAME flattening at the root (also called the zone apex). Your DNS provider looks up `hf.space` and returns its current IP addresses, so the record follows address changes automatically.
+Use an `ALIAS` record (called `ANAME` by some DNS providers) or CNAME flattening at the root (also called the zone apex). Your DNS provider looks up `hf.space` and returns its current IP addresses, so the record follows address changes automatically.
 
 | DNS provider | Record to create for `example.com` |
 | --- | --- |
