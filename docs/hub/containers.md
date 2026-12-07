@@ -93,7 +93,7 @@ hf containers copy registry.k8s.io/pause:3.10 cr.hf.co/my-org/pause:3.10
 
 Name the source as for `docker pull`: without a registry host, it is on Docker Hub. For a private source, log in to its registry first with `docker login`. The destination repository must [exist](#creating-a-repository); a destination without a tag takes the source's tag. Every platform of a multi-arch image is copied.
 
-To optimize for Xet deduplication, layers are stored uncompressed, like with `hf containers push`: the copy gets different digests than its source and [uses more storage](#pricing). To keep the source's digests, use `--preserve-digests`.
+To optimize for Xet deduplication, layers are stored uncompressed, like with `hf containers push`: the copy gets different digests than its source. To keep the source's digests, use `--preserve-digests`.
 
 ## Using Docker and Other OCI Clients
 
@@ -207,12 +207,7 @@ The registry deletes images that no tag points to anymore, directly or through a
 
 ## Pricing
 
-Images are billed as storage of the organization that owns them: private storage for private repositories, public storage for public ones, shared with its models, datasets and buckets. Each repository counts a layer once, however many tags and images use it, at the size it was pushed: compressed with `docker push` and other OCI clients, uncompressed with `hf containers`.
-
-To see the **trade-off between compression and Xet deduplication**, say you rebuild a 2 GB layer after updating 100 MB of dependencies.
-
-- With `docker push`, the compressed layer takes up less storage, but Docker uploads the whole rebuilt layer because its digest has changed.
-- With `hf containers push`, Xet can recognize unchanged chunks in the uncompressed layer. If it can reuse the other 1.9 GB, you upload roughly 100 MB. The rebuilt layer counts as 2 GB toward your organization's storage.
+Images are billed as storage of the organization that owns them: private storage for private repositories, public storage for public ones, shared with its models, datasets and buckets. Each repository counts a layer once, however many tags and images use it.
 
 Pulls count toward the egress allowance included in your plan, shown in [Download Analytics](./download-analytics).
 
