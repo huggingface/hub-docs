@@ -16,7 +16,7 @@ To list models powered by a provider, use the `inference_provider` query paramet
 ...
 ```
 
-For chat models, this matches the models the provider serves through [OpenRouter](./providers), the same way as the provider filter on the [models page](https://huggingface.co/models?inference_provider=all).
+For chat models, this matches the models the provider serves through [OpenRouter](./providers), the same way as the provider filter on the [models page](https://huggingface.co/models?inference_provider=all). Note that the `inference_provider` filter uses the Hub provider identifier (e.g. `fireworks-ai`), whereas router model suffixes are listed on [Providers](./providers) (e.g. `:fireworks`).
 
 It can be combined with other filters to e.g. select only `text-to-image` models:
 
@@ -33,8 +33,8 @@ It can be combined with other filters to e.g. select only `text-to-image` models
 Pass a comma-separated list of providers to select multiple:
 
 ```sh
-# List image-text-to-text models served by Novita or Nscale
-~ curl -s https://huggingface.co/api/models?inference_provider=nscale,novita&pipeline_tag=image-text-to-text | jq ".[].id"
+# List image-text-to-text models served by Together or Novita
+~ curl -s https://huggingface.co/api/models?inference_provider=together,novita&pipeline_tag=image-text-to-text | jq ".[].id"
 "meta-llama/Llama-3.2-11B-Vision-Instruct"
 "meta-llama/Llama-3.2-90B-Vision-Instruct"
 "Qwen/Qwen2-VL-72B-Instruct"
@@ -228,7 +228,7 @@ For reasoning models, each model entry may also include a `reasoning` object des
 
 ## Get model providers
 
-If you are interested by a specific model and want to check the list of providers serving it, you can request the `inferenceProviderMapping` attribute in the model info endpoint:
+If you are interested in a specific model and want to check the list of providers serving it, you can request the `inferenceProviderMapping` attribute in the model info endpoint:
 
 <inferencesnippet>
 

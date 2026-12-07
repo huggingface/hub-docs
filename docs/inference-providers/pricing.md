@@ -61,7 +61,7 @@ The `startDate` and `endDate` query parameters set the time window: it defaults 
 
 As you may have noticed, you can select to work with `"hf-inference"` provider. This service used to be called "Inference API (serverless)" prior to Inference Providers. From a user point of view, working with HF Inference is the same as with any other provider. Past your included credits (if any), you get charged for every inference request based on the compute time x price of the underlying hardware.
 
-For instance, a request to [black-forest-labs/FLUX.1-dev](https://huggingface.co/black-forest-labs/FLUX.1-dev) that takes 10 seconds to complete on a GPU machine that costs $0.00012 per second to run, will be billed $0.0012.
+For instance, a request that takes 10 seconds to complete on a machine costing $0.00012 per second will be billed $0.0012.
 
 As of July 2025, hf-inference focuses mostly on CPU inference (e.g. embedding, text-ranking, text-classification, or smaller LLMs that have historical importance like BERT or GPT-2).
 
@@ -178,7 +178,7 @@ import { InferenceClient } from "@huggingface/inference";
 
 const client = new InferenceClient(process.env.HF_TOKEN, { billTo: "my-org-name" });
 
-const completion = await client.chat.completions.create({
+const completion = await client.chatCompletion({
   model: "deepseek-ai/DeepSeek-V3-0324",
   messages: [
     {
@@ -195,7 +195,7 @@ console.log(completion.choices[0].message.content);
 
 <hfoption id="openai">
 
-To bill your organization with the OpenAI JavaScript client, set the `X-HF-Bill-To` header using the `defaultHeaders` option on the `completions.create` method call.
+To bill your organization with the OpenAI JavaScript client, set the `X-HF-Bill-To` header using the `headers` request option on the `completions.create` method call (or `defaultHeaders` when initializing the `OpenAI` client).
 
 ```javascript
 import OpenAI from "openai";
