@@ -14,7 +14,7 @@ For more details, check out:
 
 ## Table Question Answering
 
-Table Question Answering (Table QA) is the answering a question about an information on a given table.
+Table Question Answering (Table QA) is the task of answering a question about information in a given table.
 
 > [!TIP]
 > For more details about the `table-question-answering` task, check out its [dedicated page](https://huggingface.co/tasks/table-question-answering)! You will find examples and related materials.
@@ -46,7 +46,7 @@ hf models ls --warm --pipeline-tag table-question-answering --sort trending_scor
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 
 | Payload |  |  |
@@ -62,7 +62,7 @@ hf models ls --warm --pipeline-tag table-question-answering --sort trending_scor
 
 #### Response
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **(array)** | _object[]_ | Output is an array of objects. |
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;answer** | _string_ | The answer of the question given the table. If there is an aggregator, the answer will be preceded by `AGGREGATOR >`. |

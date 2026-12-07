@@ -52,7 +52,7 @@ There are currently no snippet examples for the **text-generation** task, as no 
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 
 | Payload |  |  |
@@ -97,7 +97,7 @@ There are currently no snippet examples for the **text-generation** task, as no 
 Output type depends on the `stream` input parameter.
 If `stream` is `false` (default), the response will be a JSON object with the following fields:
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **details** | _object_ |  |
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;best_of_sequences** | _object[]_ |  |
@@ -140,9 +140,9 @@ If `stream` is `false` (default), the response will be a JSON object with the fo
 
 
 If `stream` is `true`, generated tokens are returned as a stream, using Server-Sent Events (SSE).
-For more information about streaming, check out [this guide](https://huggingface.co/docs/text-generation-inference/conceptual/streaming).
+For more information about streaming, check out [this guide](../guides/streaming).
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **details** | _object_ |  |
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finish_reason** | _enum_ | Possible values: length, eos_token, stop_sequence. |
