@@ -16,6 +16,8 @@ To list models powered by a provider, use the `inference_provider` query paramet
 ...
 ```
 
+For chat models, this matches the models the provider serves through [OpenRouter](./providers), the same way as the provider filter on the [models page](https://huggingface.co/models?inference_provider=all).
+
 It can be combined with other filters to e.g. select only `text-to-image` models:
 
 ```sh
@@ -200,12 +202,12 @@ Each provider entry may include the following fields:
 | `provider_name` | string | Provider display name |
 | `status` | string | `live` or `error` |
 | `context_length` | number | Maximum context length supported by this provider for the model, when available |
-| `max_completion_tokens` | number | Maximum number of output tokens, when available |
-| `pricing` | object | `input` and `output` prices in USD per million tokens, plus `input_cache_read` and `input_cache_write` when the provider caches prompts, when available |
-| `is_free` | boolean | Whether the model is currently free of charge on this provider (temporary promo), when applicable |
+| `pricing` | object | `input` and `output` prices in USD per million tokens, when available. May also include `input_cache_read` (price per million cached input tokens, only present when the provider caches prompts) and `input_cache_write` (price per million input tokens written to the cache, when the provider charges for it) |
+| `is_free` | boolean | Whether the model is currently free of charge on this provider (temporary promo), when applicable. Prices are then `0`, and cache prices are still listed (as `0`) when the provider caches prompts |
 | `supports_tools` | boolean | Whether the provider supports tool calling, when available |
 | `supports_structured_output` | boolean | Whether the provider supports structured output, when available |
-| `supported_parameters` | string[] | Request parameters the provider accepts, e.g. `tools` or `reasoning_effort`, when available |
+| `max_completion_tokens` | number | Maximum number of output tokens on this provider, when available. Output is also limited by the context left after the input |
+| `supported_parameters` | array | Request parameters this provider supports, such as `"tools"` or `"logprobs"`, when available |
 | `quantization` | string | Weight precision, e.g. `fp8`, when available |
 | `first_token_latency_ms` | number | Time to first token in milliseconds from the latest validation probe, when available |
 | `throughput` | number | Output throughput in tokens per second from the latest validation probe, when available |
@@ -214,7 +216,15 @@ Each provider entry may include the following fields:
 
 These metrics are the same provider performance signals shown in the [provider comparison table](https://huggingface.co/inference/models). They are optional because some providers or models may not have the latest probe data available.
 
-Models that can reason also have a `reasoning` object: whether reasoning is `mandatory` or on by default (`default_enabled`), the `supported_efforts` and the `default_effort`.
+For reasoning models, each model entry may also include a `reasoning` object describing the reasoning options the model accepts:
+
+| Field | Type | Description |
+|---|---|---|
+| `mandatory` | boolean | When `true`, reasoning can't be disabled and the effort `"none"` is rejected |
+| `default_enabled` | boolean | Whether reasoning is enabled when the request doesn't specify it |
+| `supported_efforts` | array or null | Allowed reasoning efforts, highest first. `null` means every effort is accepted |
+| `default_effort` | string or null | Effort used when reasoning is enabled without specifying one |
+| `supports_max_tokens` | boolean | Whether the model accepts a `reasoning.max_tokens` budget |
 
 ## Get model providers
 
@@ -275,4 +285,6 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 </inferencesnippet>
 
 
-It also lists the providers serving the model through OpenRouter. Each provider shows a status (`live`, `staging` or `error`), the related task (here, `conversational`) and the providerId. In practice, this information is relevant for the JS and Python clients. 
+Each provider serving the model shows a status (`live`, `staging` or `error`), the related task (here, `conversational`) and the providerId. In practice, this information is relevant for the JS and Python clients. 
+
+For chat models (routed through [OpenRouter](./providers)), the mapping lists each provider serving the model under its Hugging Face provider name (for example `together` or `baseten`), with status `live`, task `conversational` and the model id used by OpenRouter as `providerId`.
