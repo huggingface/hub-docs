@@ -1,7 +1,7 @@
 # Audit Logs Streaming
 
 > [!WARNING]
-> This feature is part of the <a href="https://huggingface.co/contact/sales?from=enterprise" target="_blank">Enterprise Plus</a> plan.
+> This feature is an add-on to the <a href="https://huggingface.co/contact/sales?from=enterprise" target="_blank">Enterprise Plus</a> plan.
 
 Audit Logs Streaming continuously writes your organization's activity to a private [Storage Bucket](./storage-buckets) that you own. You can keep it there as long as your compliance policy requires, query it in place, or forward it to your SIEM (Splunk, Datadog, Elastic, Microsoft Sentinel, etc.).
 
