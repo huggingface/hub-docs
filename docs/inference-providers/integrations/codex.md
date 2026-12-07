@@ -79,7 +79,7 @@ wire_api = "responses"
 http_headers = { "X-HF-Bill-To" = "your-org-name" }
 ```
 
-Replace `"your-org-name"` with the name of the organization you want to bill to. You must have Write privileges in the org.
+Replace `"your-org-name"` with the name of the organization you want to bill to. The organization must be a Team or Enterprise organization you belong to. See [Organization Billing](../pricing#billing-for-team-and-enterprise-organizations) for more details.
 
 ## Resources
 
