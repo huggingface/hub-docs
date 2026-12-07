@@ -109,12 +109,11 @@ from inspect_ai import eval_set
 
 target_providers = [
     "together",
-    "novita",
     "cerebras",
-    "fireworks",
     "deepinfra",
     "nebius",
     "baseten",
+    "parasail",
 ]
 
 models = [f"hf-inference-providers/openai/gpt-oss-120b:{provider}" for provider in target_providers]

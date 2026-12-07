@@ -175,7 +175,7 @@ console.log(response.choices[0].message);
 </hfoption>
 </hfoptions>
 
-For structured tasks like data extraction, you can force the model to return a valid JSON object using the `response_format` parameter. We use the Fireworks AI provider.
+For structured tasks like data extraction, you can force the model to return a valid JSON object using the `response_format` parameter. We use the Together AI provider.
 
 <hfoptions id="structured">
 <hfoption id="python">
@@ -194,7 +194,7 @@ client = OpenAI(
 
 # Force the model to output a JSON object
 response = client.chat.completions.create(
-    model="openai/gpt-oss-120b:fireworks",
+    model="openai/gpt-oss-120b:together",
     messages=[
         {
             "role": "system",
@@ -242,7 +242,7 @@ const openai = new OpenAI({
 
 // Force the model to output a JSON object
 const response = await openai.chat.completions.create({
-  model: "openai/gpt-oss-120b:fireworks",
+  model: "openai/gpt-oss-120b:together",
   messages: [
     {
       role: "system",
@@ -312,7 +312,7 @@ client = OpenAI(
 
 # Set stream=True to receive a stream of semantic events
 stream = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks",
+    model="openai/gpt-oss-120b:together",
     input="Tell me a short story about a robot who discovers music.",
     stream=True,
 )
@@ -336,7 +336,7 @@ const openai = new OpenAI({
 
 // Set stream=true to receive a stream of semantic events
 const stream = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks",
+  model: "openai/gpt-oss-120b:together",
   input: "Tell me a short story about a robot who discovers music.",
   stream: true,
 });
@@ -386,7 +386,7 @@ tools = [
 ]
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks", 
+    model="openai/gpt-oss-120b:together", 
     tools=tools,
     input="What is the weather like in Boston today?",
     tool_choice="auto",
@@ -427,7 +427,7 @@ const tools = [
 ];
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks",
+  model: "openai/gpt-oss-120b:together",
   tools,
   input: "What is the weather like in Boston today?",
   tool_choice: "auto",
@@ -456,7 +456,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks",
+    model="openai/gpt-oss-120b:together",
     input="What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
     tools=[
         {
@@ -484,7 +484,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks",
+  model: "openai/gpt-oss-120b:together",
   input:
     "What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
   tools: [
@@ -520,7 +520,7 @@ client = OpenAI(
 )
 
 response = client.responses.create(
-    model="openai/gpt-oss-120b:fireworks",
+    model="openai/gpt-oss-120b:together",
     instructions="You are a helpful assistant.",
     input="Say hello to the world.",
     reasoning={
@@ -544,7 +544,7 @@ const openai = new OpenAI({
 });
 
 const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:fireworks",
+  model: "openai/gpt-oss-120b:together",
   instructions: "You are a helpful assistant.",
   input: "Say hello to the world.",
   reasoning: {
