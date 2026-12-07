@@ -9,7 +9,6 @@ For more details, check out:
   - curl: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/curl.ts
   - python: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/python.ts
   - javascript: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/js.ts
-- the "tasks" content for recommended models: https://huggingface.co/api/tasks
 --->
 
 ## Text to Image
@@ -21,10 +20,6 @@ Generate an image based on a given text prompt.
 
 
 ### Available models
-
-- [black-forest-labs/FLUX.1-Krea-dev](https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev): One of the most powerful image generation models that can generate realistic outputs.
-- [Qwen/Qwen-Image](https://huggingface.co/Qwen/Qwen-Image): A powerful image generation model.
-- [ByteDance/Hyper-SD](https://huggingface.co/ByteDance/Hyper-SD): A powerful text-to-image model.
 
 Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag=text-to-image&inference_provider=all&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
