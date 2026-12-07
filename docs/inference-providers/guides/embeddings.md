@@ -10,6 +10,12 @@ Embedding models convert text into a list of numbers, called a vector. Texts wit
 - Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
 
+## Available models
+
+Browse all currently supported models on the [Embeddings models page](https://huggingface.co/models?pipeline_tag=feature-extraction&inference_provider=all&sort=trending).
+
+Models differ in size, language coverage, and input length. For example, a large multilingual model gives higher quality, while a small English model is faster and cheaper. Compare the model cards to pick one for your use case.
+
 ## Create an embedding
 
 Send one or more texts and receive one vector per text.
@@ -120,12 +126,6 @@ print(ranked[0][0])
 ```
 
 For large collections, store the vectors in a vector database instead of comparing in memory.
-
-## Choosing a model
-
-Find the list of currently supported models [here](https://huggingface.co/models?pipeline_tag=feature-extraction&inference_provider=all&sort=trending).
-
-Models differ in size, language coverage, and input length. For example, a large multilingual model gives higher quality, while a small English model is faster and cheaper. Compare the model cards in the list above to pick one.
 
 ## Tips and limitations
 

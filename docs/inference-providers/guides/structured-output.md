@@ -23,6 +23,10 @@ With structured outputs, you get:
 
 In short, structured outputs make your applications more robust and reliable by ensuring every response matches your schema, with built-in validation and type safety.
 
+## Available models
+
+Structured outputs require a chat model and provider that support JSON Schema (`response_format`). Browse available models and check structured-output support on the [Inference Models page](https://huggingface.co/inference/models).
+
 ## Step 1: Define Your Schema
 
 Before making any API calls, you need to define the structure you want. Let's build a practical example: extracting structured information from research papers. This is a common real-world use case where you need to parse academic papers and extract key details like title, authors, contributions, and methodology.

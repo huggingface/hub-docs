@@ -32,6 +32,10 @@ For Chat Completion models, we provide an interactive UI Playground for easier t
 
 Access the Inference UI Playground and start exploring: [https://huggingface.co/playground](https://huggingface.co/playground)
 
+### Available models
+
+Browse all chat completion models (including pricing, context length, and provider support) on the [Inference Models page](https://huggingface.co/inference/models), or filter on the Hub for [conversational models](https://huggingface.co/models?other=conversational&inference_provider=all&sort=trending).
+
 ### Using the API
 
 The API supports:

@@ -13,7 +13,9 @@ Speech-to-text (STT), also called automatic speech recognition (ASR), turns spok
 
 ## Available models
 
-Find the list of currently supported models [here](https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&sort=trending).
+Browse all currently supported models on the [Automatic Speech Recognition models page](https://huggingface.co/models?pipeline_tag=automatic-speech-recognition&inference_provider=all&sort=trending).
+
+Models trade off accuracy, speed, and language coverage. For example, Nemotron Transcribe 30B is a large model aimed at the highest accuracy on difficult audio, while smaller models are faster and cheaper for clear recordings. Compare the model cards to pick one for your audio.
 
 ## Transcribe an audio file
 
@@ -93,10 +95,6 @@ with open("meeting.mp3", "rb") as audio_file:
 for segment in transcript.segments:
     print(f"{segment.start:.2f}s - {segment.end:.2f}s: {segment.text}")
 ```
-
-## Choosing a model
-
-Models trade off accuracy, speed, and language coverage. For example, Nemotron Transcribe 30B is a large model aimed at the highest accuracy on difficult audio, while smaller models are faster and cheaper for clear recordings. Compare the model cards in the list above to pick one for your audio.
 
 ## Tips and limitations
 

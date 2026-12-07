@@ -9,7 +9,10 @@ Vision-language models can look at images you send along with your text prompt. 
 
 - Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
-- A vision-capable model. Browse the [image-text-to-text models](https://huggingface.co/models?inference=warm&pipeline_tag=image-text-to-text&sort=trending) that are served by Inference Providers.
+
+## Available models
+
+Image inputs require a vision-capable model. Browse all currently supported models on the [Image-Text-to-Text models page](https://huggingface.co/models?pipeline_tag=image-text-to-text&inference_provider=all&sort=trending).
 
 ## How image inputs work
 
@@ -270,7 +273,7 @@ print(response.output_text)
 
 ## Tips and limitations
 
-- **Pick a vision model.** Text-only models reject image parts. Check the model page or the [image-text-to-text models list](https://huggingface.co/models?inference=warm&pipeline_tag=image-text-to-text&sort=trending) before you send images.
+- **Pick a vision model.** Text-only models reject image parts. Check the model page or the [image-text-to-text models list](https://huggingface.co/models?pipeline_tag=image-text-to-text&inference_provider=all&sort=trending) before you send images.
 - **Use readable images.** Small or low-resolution text may be misread. Crop to the relevant region, or enlarge small text before sending.
 - **Expect approximate counts and descriptions.** Object counts, fine spatial positions, and captions can be inaccurate. Rotated or upside-down text may also be misread.
 - **Metadata is not used.** File names and EXIF metadata are not part of the model input. Put any context you need into the text prompt.

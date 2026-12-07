@@ -18,8 +18,9 @@ The Responses API provides a unified interface built for agentic apps. With it, 
 - A Hugging Face account with remaining Inference Providers credits (purchased, or included with PRO, Team, or Enterprise).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with “Make calls to Inference Providers” permission stored in `HF_TOKEN`.
 
-> [!TIP]
-> All Inference Providers chat completion models should be compatible with the Responses API. You can browse available models on the [Inference Models page](https://huggingface.co/inference/models).
+## Available models
+
+All Inference Providers chat completion models are compatible with the Responses API. Browse available models on the [Inference Models page](https://huggingface.co/inference/models).
 
 ## Configure your Responses client
 

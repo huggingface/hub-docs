@@ -361,7 +361,7 @@ const TIP_LINK_TO_TASK_PAGE_TEMPLATE = Handlebars.compile(`> [!TIP]
 `);
 
 const TIP_LIST_MODELS_LINK_TEMPLATE = Handlebars.compile(
-  `Explore all available models and find the one that suits you best [here](https://huggingface.co/models?inference=warm&pipeline_tag={{task}}&sort=trending), or from the terminal with the [\`hf\` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
+  `Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag={{task}}&inference_provider=all&sort=trending), or from the terminal with the [\`hf\` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
 \`\`\`bash
 hf models ls --warm --pipeline-tag {{task}} --sort trending_score
