@@ -47,6 +47,8 @@ In addition to user provisioning, SCIM supports **group provisioning**. Groups p
 
 To link a SCIM group, go to your organization's **SSO → SCIM** tab. Provisioned groups are listed in a table. In the **Resource Groups** column, each group shows either a **Link resource groups** button (if no links exist yet) or the number of currently linked resource groups (e.g. "2 resource groups"). Clicking either opens a modal where you can add one or more Resource Groups, each with its own role assignment. You can also change or remove existing links from the same modal.
 
+To script this setup, an org admin's access token can link and unlink SCIM groups through the API. `PUT /api/organizations/{name}/scim-groups/{groupId}/resource-groups/{resourceGroupId}` with a `role` in the body links a SCIM group (or changes the role of an existing link), and `DELETE` on the same path unlinks it. `groupId` is the `id` returned by the SCIM `/Groups` endpoints. See the [API reference](https://huggingface.co/spaces/huggingface/openapi#tag/resource-groups) for details.
+
 Before linking, make sure the following conditions are met:
 
 - The Resource Group must have **no existing members**. Linking to a non-empty Resource Group is not allowed.
