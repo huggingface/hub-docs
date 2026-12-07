@@ -20,6 +20,8 @@
     title: Chat Completion
   - local: guides/responses-api
     title: Responses API (beta)
+  - local: guides/streaming
+    title: Streaming
   - local: guides/image-inputs
     title: Image Inputs
   - local: guides/messages-api
