@@ -7,7 +7,7 @@ Text-to-speech (TTS) models turn text into spoken audio. With Inference Provider
 
 ## Prerequisites
 
-- A Hugging Face account with remaining Inference Providers credits (free tier available).
+- Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
 
 ## Available models
@@ -32,7 +32,7 @@ client = OpenAI(
 )
 
 response = client.audio.speech.create(
-    model="ResembleAI/chatterbox",
+    model="hexgrad/Kokoro-82M",
     voice="af_heart",  # voice names depend on the model
     input="Hello from Hugging Face Inference Providers!",
 )
@@ -54,7 +54,7 @@ const client = new OpenAI({
 });
 
 const response = await client.audio.speech.create({
-  model: "ResembleAI/chatterbox",
+  model: "hexgrad/Kokoro-82M",
   voice: "af_heart", // voice names depend on the model
   input: "Hello from Hugging Face Inference Providers!",
 });
@@ -71,7 +71,7 @@ curl https://router.huggingface.co/v1/audio/speech \
   -H "Authorization: Bearer $HF_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "ResembleAI/chatterbox",
+    "model": "hexgrad/Kokoro-82M",
     "voice": "af_heart",
     "input": "Hello from Hugging Face Inference Providers!"
   }' \
@@ -92,9 +92,9 @@ Voices, supported languages, and output formats depend on the model and provider
 
 - **Keep input short.** Split long documents into paragraphs or sentences and generate audio for each part. Then join the files.
 - **Pick the output format** from the request if the provider supports it. The default format depends on the provider.
-- **Support varies by provider.** The same model can differ in voices, limits, and latency across DeepInfra, fal-ai, and Replicate.
+- **Support varies by provider.** The same model can differ in voices, limits, and latency across providers.
 - **Check usage rights.** Confirm that the model's license allows your use, especially for generated voices.
 
 ## Using the API
 
-For the full request and response specification, see the [Inference Providers API documentation](https://huggingface.co/docs/inference-providers/index).
+For the endpoint and how to pin a provider, see [Speech and embeddings](../routing#speech-and-embeddings).
