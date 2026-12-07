@@ -16,7 +16,7 @@ To list models powered by a provider, use the `inference_provider` query paramet
 ...
 ```
 
-For chat models, this matches the models the provider serves through [OpenRouter](./providers), the same way as the provider filter on the [models page](https://huggingface.co/models?inference_provider=all). Note that the `inference_provider` filter uses the Hub provider identifier (e.g. `fireworks-ai`), whereas router model suffixes are listed on [Providers](./providers) (e.g. `:fireworks`).
+For chat models, this matches the models the provider serves through [OpenRouter](./providers), the same way as the provider filter on the [models page](https://huggingface.co/models?inference_provider=all).
 
 It can be combined with other filters to e.g. select only `text-to-image` models:
 
