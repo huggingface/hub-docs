@@ -19,6 +19,12 @@ Access tokens allow applications and notebooks to perform specific actions speci
 
 If you are a member of an organization with read/write/admin role, then your User Access Tokens will be able to read/write the resources according to the token permission (read/write) and organization membership (read/write/admin).
 
+For repositories of your organizations, fine-grained permissions can be granted at three levels:
+
+- **Organization-wide**: apply a permission (for example, read or write access to repository contents) across all repositories of the organization.
+- **Per-resource group**: grant read or write access to every repository in the selected [Resource Groups](./security-resource-groups), including repositories added to them later. You can select the Resource Groups you belong to, and every Resource Group of the organizations you administer. For those repositories, these permissions replace the organization-wide ones. This section only appears when one of your organizations has Resource Groups.
+- **Per-repository**: scope read or write access to specific repositories only. For the selected repositories, these permissions replace the organization-wide and resource group ones.
+
 ## How to manage User Access Tokens?
 
 To create an access token, go to your settings, then click on the [Access Tokens tab](https://huggingface.co/settings/tokens). Click on the **New token** button to create a new User Access Token.
@@ -119,6 +125,16 @@ Every submitted token that matches an existing one is invalidated immediately an
 
 The endpoint also accepts OAuth tokens issued through [Sign-In with HF](./oauth): both access tokens (`hf_oauth_...`) and refresh tokens. Each submitted OAuth token is revoked and stops working, and the user it was issued to is notified by email; they may need to sign in to the app again. Revoking a refresh token also revokes the access tokens issued with it.
 
+You can also revoke leaked [S3 credentials](./storage-buckets-s3). Pass each one in the same `credentials` array as an object with its access key ID and secret access key:
+
+```bash
+curl -X POST "https://huggingface.co/api/credentials/revoke" \
+  -H "Content-Type: application/json" \
+  -d "{\"credentials\": [{\"accessKeyId\": \"${LEAKED_ACCESS_KEY_ID}\", \"secretAccessKey\": \"${LEAKED_SECRET_ACCESS_KEY}\"}]}"
+```
+
+A valid S3 credential is deleted and the access token it was generated from is invalidated. When you revoke a raw token, the S3 credentials generated from it are deleted too.
+
 The endpoint always responds with `202 Accepted`, whether or not any of the tokens you submitted existed, so its response cannot be used to probe whether a token is valid. Submitting the same token again is harmless: repeat calls do nothing and the owner is only notified once.
 
 > [!TIP]
@@ -130,7 +146,9 @@ Organizations on Team and Enterprise plans can enforce token policies that affec
 
 ### When your token requires approval (Team & Enterprise organizations)
 
-When you create a fine-grained token scoped to an organization that requires administrator approval, the token enters a **Pending** state automatically. It cannot access that organization's resources until an administrator approves it. You will receive an email notification when your token is approved or denied.
+When you create a fine-grained token scoped to an organization that requires administrator approval, the token enters a **Pending** state automatically. This includes tokens scoped to the organization's repositories or Resource Groups. It cannot access that organization's resources until an administrator approves it. You will receive an email notification when your token is approved or denied.
+
+Editing an approved token sends it back to **Pending** when you add permissions, repositories, or Resource Groups of that organization.
 
 You can check status from your token list page, a pending token shows an orange hourglass icon next to its permissions badge, and a denied or revoked token shows a red exclamation icon. A red error banner also appears on the token's edit page if your token was denied or revoked.
 
@@ -157,4 +175,4 @@ If your organization has set a policy requiring fine-grained tokens, read/write 
 
 ### When your organization requires repository-scoped tokens (Enterprise organizations)
 
-If your organization requires repository-scoped tokens, your fine-grained tokens can't have repository permissions on the whole organization. Select specific repositories under **Repositories permissions** instead. Existing tokens with organization-wide repository permissions are rejected with a `403` error on that organization's resources. See [Require Repository-Scoped Tokens](./enterprise-tokens-management#require-repository-scoped-tokens).
+If your organization requires repository-scoped tokens, your fine-grained tokens can't have repository permissions on the whole organization. Select specific repositories under **Repositories permissions**, or Resource Groups under **Resource groups permissions**, instead. Existing tokens with organization-wide repository permissions are rejected with a `403` error on that organization's resources. See [Require Repository-Scoped Tokens](./enterprise-tokens-management#require-repository-scoped-tokens).

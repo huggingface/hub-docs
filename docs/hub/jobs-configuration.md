@@ -91,7 +91,7 @@ Here, `--help` reaches Python rather than showing Jobs help:
 
 Find the list of all arguments in the [CLI documentation](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-jobs-run).
 
-See [Using Docker images](./jobs-images) for examples using existing images and images built by Docker Spaces.
+See [Using Docker images](./jobs-images) for examples using [Container Repos](./containers), public registry images, and Docker Spaces.
 
 ## Environment variables and Secrets
 
@@ -235,7 +235,7 @@ job = run_job(
 
 ## Hardware flavor
 
-Run jobs on GPUs or TPUs with the `flavor` argument. For example, to run a PyTorch job on an A10G GPU:
+Run jobs on CPUs or GPUs with the `flavor` argument. For example, to run a PyTorch job on an A10G GPU:
 
 ```bash
 >>> hf jobs uv run --with torch --flavor a10g-small python -c "import torch; print(f'This code ran with the following GPU: {torch.cuda.get_device_name()}')"
@@ -256,38 +256,21 @@ Here is another example to run a fine-tuning script like [trl/scripts/sft.py](ht
 > [!TIP]
 > For comprehensive guidance on running model training jobs with TRL on Hugging Face infrastructure, check out the [TRL Jobs Training documentation](https://huggingface.co/docs/trl/main/en/jobs_training). It covers fine-tuning recipes, hardware selection, and best practices for training models efficiently.
 
-See the list of available `--flavor` options using the `hf jobs hardware` command (default is `cpu-basic`):
+See the list of `--flavor` options, pricing, and current availability using `hf jobs hardware` (default is `cpu-basic`; see [Pricing and Billing](./jobs-pricing) for the full hardware table):
 
 ```bash
 >>> hf jobs hardware
-name             pretty name             cpu       ram      storage   accelerator               cost/min  cost/hour
-cpu-basic        CPU Basic               2 vCPU    16 GB    50 GB                               $0.0002   $0.01
-cpu-upgrade      CPU Upgrade             8 vCPU    32 GB    50 GB                               $0.0005   $0.03
-cpu-performance  CPU Performance         32 vCPU   256 GB   1024 GB                             $0.0317   $1.90
-cpu-xl           CPU XL                  16 vCPU   124 GB   1000 GB                             $0.0167   $1.00
-t4-small         Nvidia T4 - small       4 vCPU    15 GB    50 GB     1x T4 (16 GB)             $0.0067   $0.40
-t4-medium        Nvidia T4 - medium      8 vCPU    30 GB    100 GB    1x T4 (16 GB)             $0.0100   $0.60
-a10g-small       Nvidia A10G - small     4 vCPU    15 GB    110 GB    1x A10G (24 GB)           $0.0167   $1.00
-a10g-large       Nvidia A10G - large     12 vCPU   46 GB    200 GB    1x A10G (24 GB)           $0.0250   $1.50
-a10g-largex2     2x Nvidia A10G - large  24 vCPU   92 GB    1000 GB   2x A10G (48 GB)           $0.0500   $3.00
-a10g-largex4     4x Nvidia A10G - large  48 vCPU   184 GB   2000 GB   4x A10G (96 GB)           $0.0833   $5.00
-a100-large       Nvidia A100 - large     12 vCPU   142 GB   1000 GB   1x A100 (80 GB)           $0.0417   $2.50
-a100x4           4x Nvidia A100          48 vCPU   568 GB   4000 GB   4x A100 (320 GB)          $0.1667   $10.00
-a100x8           8x Nvidia A100          96 vCPU   1136 GB  8000 GB   8x A100 (640 GB)          $0.3333   $20.00
-h200             Nvidia H200             23 vCPU   256 GB   3000 GB   1x H200 (141 GB)          $0.0833   $5.00
-h200x2           Nvidia H200             46 vCPU   512 GB   6000 GB   2x H200 (282 GB)          $0.1667   $10.00
-h200x4           Nvidia H200             92 vCPU   1024 GB  12000 GB  4x H200 (564 GB)          $0.3333   $20.00
-h200x8           Nvidia H200             184 vCPU  2048 GB  24000 GB  8x H200 (1128 GB)         $0.6667   $40.00
-rtx-pro-6000     Nvidia RTX PRO 6000     23 vCPU   256 GB   475 GB    1x RTX PRO 6000 (96 GB)   $0.0458   $2.75
-rtx-pro-6000x2   Nvidia RTX PRO 6000     46 vCPU   512 GB   950 GB    2x RTX PRO 6000 (192 GB)  $0.0917   $5.50
-rtx-pro-6000x4   Nvidia RTX PRO 6000     92 vCPU   1024 GB  1900 GB   4x RTX PRO 6000 (384 GB)  $0.1833   $11.00
-rtx-pro-6000x8   Nvidia RTX PRO 6000     184 vCPU  2048 GB  3800 GB   8x RTX PRO 6000 (768 GB)  $0.3667   $22.00
-l4x1             1x Nvidia L4            8 vCPU    30 GB    400 GB    1x L4 (24 GB)             $0.0133   $0.80
-l4x4             4x Nvidia L4            48 vCPU   186 GB   3200 GB   4x L4 (96 GB)             $0.0633   $3.80
-l40sx1           1x Nvidia L40S          8 vCPU    62 GB    380 GB    1x L40S (48 GB)           $0.0300   $1.80
-l40sx4           4x Nvidia L40S          48 vCPU   382 GB   3200 GB   4x L40S (192 GB)          $0.1383   $8.30
-l40sx8           8x Nvidia L40S          192 vCPU  1534 GB  6500 GB   8x L40S (384 GB)          $0.3917   $23.50
+NAME            PRETTY NAME            CPU      RAM     STORAGE  ACCELERATOR              COST/MIN COST/HOUR AVAILABILITY
+--------------- ---------------------- -------- ------- -------- ------------------------ -------- --------- ------------
+cpu-basic       CPU Basic              2 vCPU   16 GB   50 GB                             $0.0002  $0.01     available
+a10g-small      Nvidia A10G - small    4 vCPU   15 GB   110 GB   1x A10G (24 GB)          $0.0167  $1.00     available
+a100-large      Nvidia A100 - large    12 vCPU  142 GB  1000 GB  1x A100 (80 GB)          $0.0417  $2.50     available
+h200            Nvidia H200            23 vCPU  256 GB  3000 GB  1x H200 (141 GB)         $0.0833  $5.00     available
+l4x1            1x Nvidia L4           8 vCPU   30 GB   400 GB   1x L4 (24 GB)            $0.0133  $0.80     low
+...
 ```
+
+`hf jobs hardware` (and `list_jobs_hardware()` in Python) reports each flavor's current availability: `available`, `low` (a Job may wait longer for hardware), or `not_available`. Availability changes with demand, so run the command to check live capacity.
 
 ## Expose Ports
 
@@ -456,7 +439,7 @@ Use `--timeout` and pass the number in seconds (here 2 hours = 7200 seconds):
 
 2. **As a string with time units**:
 
-Or use `--timeout` and use diffetent time units:
+Or use `--timeout` and use different time units:
 
 ```bash
 >>> hf jobs uv run --timeout 2h --with torch --flavor a10g-large train.py
@@ -480,6 +463,16 @@ Supported time units:
 > [!WARNING]
 > If you don't specify a timeout, a default timeout will be applied to your job. For long-running tasks like model training that may take hours, make sure to set an appropriate timeout to avoid unexpected job terminations.
 
+### Scheduling timeout
+
+Before it starts, a Job waits for its hardware to be scheduled. To cap how long it can wait before failing, pass `--scheduling-timeout` (CLI), `scheduling_timeout=` (Python API), or `schedulingTimeoutSeconds` in the [HTTP API](./jobs-reference#http-api) (between `5s` and `1d` / 5–86400 seconds; defaults to 24 hours). It is also accepted for scheduled Jobs:
+
+```bash
+>>> hf jobs uv run --flavor h200 --scheduling-timeout 10m train.py
+```
+
+The scheduling timeout is separate from `--timeout`, which limits how long the Job runs once it has started.
+
 ## Retries
 
 By default, a Job runs once. Use `--attempts <n>` (CLI) or `attempts=<n>` (Python API) to retry a Job that fails. The number includes the first run, so `--attempts 3` allows up to two retries:
@@ -494,7 +487,7 @@ A retry runs the command again from the start, under the same Job ID. To let a r
 
 ## Namespace
 
-Run Jobs under your organization account using the `--namespace` argument. Make sure you are logged in with a token that has the permission to start and manage Jobs under your orgzanization account.
+Run Jobs under your organization account using the `--namespace` argument. Make sure you are logged in with a token that has the permission to start and manage Jobs under your organization account.
 
 ```bash
 >>> hf jobs uv run --namespace my-org-name python -c "print('Running in an org account')"

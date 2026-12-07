@@ -22,6 +22,8 @@
     title: Responses API (beta)
   - local: guides/streaming
     title: Streaming
+  - local: guides/image-inputs
+    title: Image Inputs
   - local: guides/messages-api
     title: Messages API
   - local: guides/function-calling
@@ -38,6 +40,8 @@
     title: Text to Video
   - local: tasks/automatic-speech-recognition
     title: Speech to Text
+  - local: guides/text-to-speech
+    title: Text to Speech
   - title: Other Tasks
     isExpanded: false
     sections:

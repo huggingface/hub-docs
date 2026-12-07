@@ -2,7 +2,7 @@
 
 Schedule and manage jobs that will run on HF infrastructure.
 
-Use `hf jobs uv run ` or `hf jobs run` with a schedule of `@annually`, `@yearly`, `@monthly`, `@weekly`, `@daily`, `@hourly`, or a CRON schedule expression (e.g., `"0 9 * * 1"` for 9 AM every Monday):
+Use `hf jobs scheduled uv run` or `hf jobs scheduled run` with a schedule of `@annually`, `@yearly`, `@monthly`, `@weekly`, `@daily`, `@hourly`, or a CRON schedule expression (e.g., `"0 9 * * 1"` for 9 AM every Monday):
 
 ```bash
 # Schedule a job that runs every hour
@@ -34,17 +34,24 @@ By default, a scheduled job does not start a new run while the previous run is s
 
 Pass `--suspend` to create the scheduled job paused, and start it later with `hf jobs scheduled resume`.
 
-Manage scheduled jobs using `hf jobs scheduled ps`, `hf jobs scheduled inspect`, `hf jobs scheduled suspend`, `hf jobs scheduled resume`, `hf jobs scheduled reschedule`, `hf jobs scheduled trigger`, and `hf jobs scheduled delete`:
+Manage scheduled jobs using `hf jobs scheduled ps`, `hf jobs scheduled inspect`, `hf jobs scheduled labels`, `hf jobs scheduled suspend`, `hf jobs scheduled resume`, `hf jobs scheduled reschedule`, `hf jobs scheduled trigger`, and `hf jobs scheduled delete`:
 
-```python
+```bash
 # List your active scheduled jobs
 >>> hf jobs scheduled ps
 
 # List all your scheduled jobs (including suspended jobs)
 >>> hf jobs scheduled ps -a
 
+# Filter scheduled jobs by status, label, or name
+>>> hf jobs scheduled ps --status suspended
+>>> hf jobs scheduled ps --label env=prod --name hourly-task
+
 # Inspect the status of a job
 >>> hf jobs scheduled inspect <scheduled-job-id>
+
+# Update labels on a scheduled job (replaces existing labels; pass --name alone to rename)
+>>> hf jobs scheduled labels <scheduled-job-id> --label env=prod --label team=ml
 
 # Suspend (pause) a scheduled job
 >>> hf jobs scheduled suspend <scheduled-job-id>
