@@ -14,6 +14,9 @@ For more details, check out:
 
 ## Feature Extraction
 
+> [!WARNING]
+> This page is deprecated. For creating and using embeddings, see the [Embeddings guide](https://huggingface.co/docs/inference-providers/guides/embeddings).
+
 Feature extraction is the task of converting a text into a vector (often called "embedding").
 
 Example applications:
