@@ -6,7 +6,7 @@
 
 ## Getting started with a Custom Domain
 
-Spaces Custom Domain allows you to host your Space on a custom domain of your choosing: `yourdomain.example.com`. The custom domain must be a valid DNS name.
+Spaces Custom Domain allows you to host your Space on a custom domain or subdomain of your choosing: `yourdomain.com` or `sub.yourdomain.io`. The custom domain must be a valid DNS name.
 
 > [!NOTE]
 > Custom domains require your Space to have **public** or **protected** visibility. They are not supported on private Spaces.
@@ -25,11 +25,11 @@ You can submit a custom domain in the settings of your Space, under "Custom Doma
     <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/custom-domain-dns_dark.png"/>
 </div>
 
-### Host your Space at the root-level of your domain
+#### Host your Space at the root-level
 
 To serve your Space at `https://example.com`, enter `example.com` under **Custom Domain** in your Space settings. Then choose one of the following options at your DNS provider.
 
-#### Option 1. Point the root domain to `hf.space`
+##### Option 1. Point the root domain to `hf.space`
 
 Use an ALIAS record or CNAME flattening at the root (also called the zone apex). Your DNS provider looks up `hf.space` and returns its current IP addresses, so the record follows address changes automatically.
 
@@ -41,9 +41,9 @@ Use an ALIAS record or CNAME flattening at the root (also called the zone apex).
 | [Porkbun](https://kb.porkbun.com/article/85-how-to-connect-your-root-domain-when-your-web-host-wont-provide-an-ip-address) | Select **ALIAS - CNAME flattening**, leave **Host** blank, and enter `hf.space` as the answer. |
 | [Google Cloud DNS](https://docs.cloud.google.com/dns/docs/records-overview#alias_records) | Create an `ALIAS` at the root pointing to `hf.space` using the gcloud CLI or API. This preview feature requires a public zone with DNSSEC disabled. |
 
-#### Option 2. Set A records at the root
+##### Option 2. Set A records at the root
 
-If your DNS provider cannot alias the root to an external hostname, set the root's A record to all three IPv4 addresses below. In this example, `@` represents `example.com`.
+If your DNS provider cannot alias the root to an external hostname (AWS Route 53 for instance), set the root's A record to all three IPv4 addresses below. In this example, `@` represents `example.com`.
 
 ```dns
 @  IN  A  44.218.40.212
