@@ -7,7 +7,7 @@ Vision-language models can look at images you send along with your text prompt. 
 
 ## Prerequisites
 
-- A Hugging Face account with remaining Inference Providers credits (free tier available).
+- Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
 - A vision-capable model. Browse the [image-text-to-text models](https://huggingface.co/models?inference=warm&pipeline_tag=image-text-to-text&sort=trending) that are served by Inference Providers.
 
@@ -46,7 +46,7 @@ response = client.chat.completions.create(
                 {"type": "text", "text": "What's in this image?"},
                 {
                     "type": "image_url",
-                    "image_url": {"url": "https://example.com/path/to/image.jpg"},  # replace with a public image URL
+                    "image_url": {"url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/p-blog/candy.JPG"},
                 },
             ],
         }
@@ -78,7 +78,7 @@ const response = await client.chat.completions.create({
         { type: "text", text: "What's in this image?" },
         {
           type: "image_url",
-          image_url: { url: "https://example.com/path/to/image.jpg" }, // replace with a public image URL
+          image_url: { url: "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/p-blog/candy.JPG" },
         },
       ],
     },
@@ -105,7 +105,7 @@ curl https://router.huggingface.co/v1/chat/completions \
         "role": "user",
         "content": [
           {"type": "text", "text": "What'\''s in this image?"},
-          {"type": "image_url", "image_url": {"url": "https://example.com/path/to/image.jpg"}}
+          {"type": "image_url", "image_url": {"url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/p-blog/candy.JPG"}}
         ]
       }
     ]
@@ -240,7 +240,7 @@ Every image adds tokens to the request, so keep the number of images small when 
 
 ## Use the Responses API
 
-The same inputs work with the [Responses API](https://huggingface.co/docs/inference-providers/guides/responses-api). Use an `input_text` part for the prompt and an `input_image` part for each image:
+The same inputs work with the [Responses API](./responses-api). Use an `input_text` part for the prompt and an `input_image` part for each image:
 
 ```python
 import os
@@ -258,7 +258,7 @@ response = client.responses.create(
             "role": "user",
             "content": [
                 {"type": "input_text", "text": "What's in this image?"},
-                {"type": "input_image", "image_url": "https://example.com/path/to/image.jpg"},
+                {"type": "input_image", "image_url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/p-blog/candy.JPG"},
             ],
         }
     ],
@@ -267,16 +267,6 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Supported formats
-
-Send images in one of these formats:
-
-| Format | MIME type | Extension |
-|--------|-----------|-----------|
-| PNG | `image/png` | `.png` |
-| JPEG | `image/jpeg` | `.jpeg`, `.jpg` |
-| WebP | `image/webp` | `.webp` |
-| GIF (non-animated) | `image/gif` | `.gif` |
 
 ## Tips and limitations
 
@@ -290,4 +280,4 @@ Send images in one of these formats:
 
 ## Using the API
 
-For the full request and response specification of conversational vision models, see the [Chat Completion API documentation](https://huggingface.co/docs/inference-providers/tasks/chat-completion#api-specification). For the image-text-to-text task, see the [Image-Text to Text task page](https://huggingface.co/docs/inference-providers/tasks/image-text-to-text).
+For the full request and response specification, see the [Chat Completion task page](../tasks/chat-completion#api-specification) and the [Image-Text to Text task page](../tasks/image-text-to-text).
