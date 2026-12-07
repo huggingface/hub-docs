@@ -36,7 +36,7 @@
     title: Text to Image
   - local: tasks/text-to-video
     title: Text to Video
-  - local: tasks/automatic-speech-recognition
+  - local: guides/speech-to-text
     title: Speech to Text
   - local: guides/text-to-speech
     title: Text to Speech
@@ -45,6 +45,8 @@
     sections:
     - local: tasks/audio-classification
       title: Audio Classification
+    - local: tasks/automatic-speech-recognition
+      title: Automatic Speech Recognition
     - local: tasks/fill-mask
       title: Fill Mask
     - local: tasks/image-classification
