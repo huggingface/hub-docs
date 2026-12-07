@@ -41,6 +41,8 @@
     sections:
     - local: tasks/audio-classification
       title: Audio Classification
+    - local: tasks/automatic-speech-recognition
+      title: Automatic Speech Recognition
     - local: tasks/fill-mask
       title: Fill Mask
     - local: tasks/image-classification
