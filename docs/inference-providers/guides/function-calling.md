@@ -9,7 +9,7 @@ When you provide a language model that has been fine-tuned to use tools with fun
 
 ## Available models
 
-Function calling requires a chat model that supports tool use. Browse available models and check tool-calling support on the [Inference Models page](https://huggingface.co/inference/models).
+Function calling requires a chat model that supports tool use. Browse available models and check tool-calling support on the [Inference Models page](https://huggingface.co/inference/models?desc_sort=toolCalling).
 
 ## Defining Functions
 
