@@ -21,7 +21,7 @@ pip install openai
 ```
 
 > [!TIP]
-> The Hugging Face token will be used to authenticate your requests. If this is the first time you use Inference Providers, [create a token in your settings](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained) or check [this section](https://huggingface.co/docs/inference-providers/index#authentication) to learn more details.
+> The Hugging Face token will be used to authenticate your requests. If this is the first time you use Inference Providers, [create a token in your settings](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained) or check [this section](../index#authentication) to learn more details.
 
 ## Run your first evaluation
 Let's start by running the ["Hello, Inspect"](https://inspect.aisi.org.uk/#sec-hello-inspect) example from Inspect's documentation. This example evaluates models on the Sally-Anne test, which assesses the ability to infer false beliefs in others. The test format is as follows:
@@ -94,7 +94,7 @@ If everything went well we will see the evaluations running in parallel for each
 ```bash
 inspect view
 ```
-![Screenshot of inspect viewer results with gpt-oss-20b](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers-guides/evals-guide-model-bench-viewer.png)
+![Screenshot of inspect viewer results with multiple models](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers-guides/evals-guide-model-bench-viewer.png)
 
 
 ## Example: Comparing several inference providers for a task
@@ -109,12 +109,12 @@ from inspect_ai import eval_set
 
 target_providers = [
     "together",
-    "groq",
     "novita",
     "cerebras",
-    "nscale",
-    "fireworks-ai",
-    "scaleway"
+    "fireworks",
+    "deepinfra",
+    "nebius",
+    "baseten",
 ]
 
 models = [f"hf-inference-providers/openai/gpt-oss-120b:{provider}" for provider in target_providers]
@@ -125,6 +125,9 @@ success, logs = eval_set(
 )
 ```
 
+> [!NOTE]
+> The set of providers serving a given model changes over time. Check [Providers](../providers) or the model's Hub page for the currently available provider suffixes.
+
 If we save the above to a file `theory-of-mind-providers.py`, we can run the evaluation set with Python as follows:
 
 ```bash
@@ -133,7 +136,7 @@ python theory-of-mind-providers.py
 
 ![Screenshot of theory of mind's eval results across providers](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers-guides/evals-guide-providers-benchmarking.png)
 
-Launching the viewer and sorting by score, we can compare the performance across providers, similar to the table below:
+Launching the viewer and sorting by score, we can compare the performance across providers. For example, an earlier sample run produced the following scores:
 
 | Model | Provider | Score |
 |-------|----------|-------|
@@ -191,7 +194,7 @@ from inspect_ai.solver import generate
 def animal_or_else():
     return Task(
         dataset=hf_dataset(
-           path="dvilasuero/animal_or_else",
+           path="aisheets/animals_or_else",
            split="train",
            sample_fields=record_to_sample,
            shuffle=True,
@@ -241,7 +244,7 @@ inspect eval animal_or_else.py --model hf-inference-providers/Qwen/Qwen3-VL-30B-
 | Qwen/Qwen3-VL-8B-Instruct | 0.7 |
 | Qwen/Qwen3-VL-30B-A3B-Thinking | 0.9 |
 
-# Next Steps
+## Next Steps
 * Explore [Inspect's documentation](https://inspect.aisi.org.uk/) to learn more about model evaluation.
 * Check out the [lighteval](https://github.com/huggingface/lighteval) library. It comes with over [1,000 tasks](https://huggingface.co/spaces/OpenEvals/open_benchmark_index), so you don't have to write any code, and it gives you several quality-of-life features for quickly running evaluations.
 * Browse models available through Inference Providers to find the best model for your needs and run your own evaluations.
