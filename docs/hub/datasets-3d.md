@@ -57,7 +57,7 @@ Gaussian splats can be stored as `.ply`, `.splat` or `.sog` files. [SOG](https:/
 
 ### 3MF
 
-[3MF](https://3mf.io) files, such as projects exported from 3D printing slicers like Bambu Studio or PrusaSlicer, are rendered with every object placed on the build plate, in their colors. Textures and beam lattices aren't displayed yet. 3MF files over 40 MB aren't previewed.
+[3MF](https://3mf.io) files, such as projects exported from 3D printing slicers like Bambu Studio or PrusaSlicer, are rendered with every object placed on the build plate, in their colors. 3MF files over 40 MB aren't previewed.
 
 ### OpenUSD
 
