@@ -38,6 +38,8 @@
     title: Text to Video
   - local: tasks/automatic-speech-recognition
     title: Speech to Text
+  - local: guides/text-to-speech
+    title: Text to Speech
   - title: Other Tasks
     isExpanded: false
     sections:
