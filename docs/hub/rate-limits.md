@@ -67,7 +67,7 @@ Here are the current rate limits (in September '25) based on your plan:
 | Team organization                                                         | 3,000    | 20,000    | 400    |
 | Enterprise organization                                                   | 6,000    | 50,000    | 600    |
 | Enterprise Plus organization                                              | 10,000   | 100,000   | 1,000  |
-| Enterprise Plus organization <br> When Organization IP Ranges are defined | 100,000  | 500,000   | 10,000 |
+| Enterprise Plus organization <br> With "Higher Hub Rate Limits" enabled   | 100,000  | 500,000   | 10,000 |
 | Academia Hub organization                                                 | 3,000    | 20,000    | 400    |
 
 \* Anonymous and Free users are subject to change over time depending on platform health 🤞
@@ -109,3 +109,7 @@ In addition to those main classes of rate limits, we enforce limits on certain s
 
 We don't currently document the rate limits for those specific actions, given they tend to change over time more often. If you get quota errors, we encourage you to upgrade your account to PRO, Team, or Enterprise.
 Feel free to get in touch with us via the support team.
+
+## Rate limits and download bandwidth
+
+Rate limits cap how many requests you can make. Your user or organization plan also includes a separate [egress allowance](./download-analytics#egress-overview), which caps how much data you download through the HF CDN.

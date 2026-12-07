@@ -35,6 +35,7 @@ Value must be a valid hardware flavor. Current valid hardware flavors:
 - CPU: `"cpu-basic"`, `"cpu-upgrade"`
 - GPU: `"t4-small"`, `"t4-medium"`, `"l4x1"`, `"l4x4"`,
 	`"l40sx1"`, `"l40sx4"`, `"l40sx8"`,
+	`"rtx-pro-6000"`, `"rtx-pro-6000x2"`, `"rtx-pro-6000x4"`, `"rtx-pro-6000x8"`,
 	`"a10g-small"`, `"a10g-large"`, `"a10g-largex2"`,
 	`"a10g-largex4"`, `"a100-large"`, `"a100x4"`, `"a100x8"`
 
@@ -56,7 +57,7 @@ For static Spaces, command to run first to generate the HTML to render. Example:
 This is used in conjunction with `app_file` which points to the built index file: e.g. `app_file: dist/index.html`. 
 
 Each update, the build command will run in a Job and the build output will be stored in `refs/convert/build`,
-which will be served by the Space. See an example at https://huggingface.co/spaces/coyotte508/static-vite
+which will be served by the Space. See an example at https://huggingface.co/spaces/static-templates/svelte
 
 **`app_port`** : _int_  
 Port on which your application is running. Used only if `sdk` is `docker`. Default port is `7860`.

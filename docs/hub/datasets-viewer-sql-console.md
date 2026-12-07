@@ -21,7 +21,7 @@ Through the SQL Console, you can:
 - Query datasets with natural language
 
 > [!TIP]
-> You can also use the DuckDB locally through the CLI to query the dataset via the `hf://` protocol. See the <a href="https://huggingface.co/docs/hub/en/datasets-duckdb" target="_blank" rel="noopener noreferrer">DuckDB Datasets documentation</a> for more information. The SQL Console provides a convenient `Copy to DuckDB CLI` button that generates the SQL query for creating views and executing your query in the DuckDB CLI.
+> You can also use the DuckDB locally through the CLI to query the dataset via the `hf://` protocol. See the <a href="https://huggingface.co/docs/hub/en/datasets-duckdb" target="_blank" rel="noopener noreferrer">DuckDB Datasets documentation</a> for more information. The SQL Console provides a convenient `Copy to DuckDB CLI` button that generates the SQL query for creating views and executing your query in the DuckDB CLI. Alternatively, run the same queries from a terminal or script with [`hf datasets sql`](/docs/huggingface_hub/package_reference/cli#hf-datasets-sql).
 
 
 ## Examples
@@ -64,7 +64,7 @@ from histogram(train, Rating)
 
 One of the most powerful features of DuckDB is the deep support for regular expressions. You can use the `regexp` function to match patterns in your data.
 
- Using the [regexp_matches](https://duckdb.org/docs/sql/functions/char.html#regexp_matchesstring-pattern) function, we can filter the [GeneralReasoning/GeneralThought-195k](https://huggingface.co/datasets/GeneralReasoning/GeneralThought-195K) dataset for instructions that contain markdown code blocks.
+ Using the [regexp_matches](https://duckdb.org/docs/sql/functions/char.html#regexp_matchesstring-pattern) function, we can filter the [nvidia/HelpSteer2](https://huggingface.co/datasets/nvidia/HelpSteer2) dataset for responses that contain markdown code blocks.
 
  <div class="flex justify-center">
     <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/datastudio-regex.png"/>
@@ -78,7 +78,7 @@ One of the most powerful features of DuckDB is the deep support for regular expr
 ```sql
 SELECT *
 FROM train
-WHERE regexp_matches(model_answer, '```')
+WHERE regexp_matches(response, '```')
 LIMIT 10;
 ```
 

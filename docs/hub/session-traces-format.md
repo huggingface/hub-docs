@@ -1,6 +1,6 @@
 # Session Traces Format
 
-Agent traces from Claude Code, Codex, and Pi are supported out of the box (see [Agent Traces](./agent-traces)). If you build your own harness, you can make its sessions render in the same viewer by writing them in the **Session Trace Simple Format (STS-Format)** described below.
+Agent traces from Claude Code, Codex, Pi, Hermes Agent, and Factory Droid are supported out of the box (see [Agent Traces](./agent-traces)). If you build your own harness, you can make its sessions render in the same viewer by writing them in the **Session Trace Simple Format (STS-Format)** described below.
 
 The **Session Trace Simple Format (STS-Format)** is a [JSONL](https://jsonlines.org) file (one JSON object per line) that the Hugging Face Hub detects and renders in its trace viewer. It captures a single agent/chat session as a header line followed by message lines.
 
@@ -18,9 +18,9 @@ The **Session Trace Simple Format (STS-Format)** is a [JSONL](https://jsonlines.
 | `name`    | no       | human-readable title                              |
 | …         | no       | any extra metadata is allowed and ignored         |
 
-`harness` is the key field: it is **the id of the harness**, and it tells the Hub which renderer, icon, and label to use for the session. Currently recognized ids: `llama.app`. It is very easy to add a new harness identifier here.
+Set `harness` in the session header to an ID you choose for your harness. For example, Llama uses `"harness": "llama.app"`.
 
-> Building a harness of your own? Ping us and we'll add an icon and label for it so your sessions render with your branding.
+> Do you want a custom icon for your harness? Ping us and we'll add it so your sessions render with your branding.
 
 ## 2. Messages (every following line)
 

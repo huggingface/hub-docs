@@ -6,10 +6,12 @@ on:
       - "docs/hub/**"
     branches:
       - main
+  # rebuild by hand, e.g. after bumping the doc-builder pin (workflow-only changes don't trigger a build)
+  workflow_dispatch:
 
 jobs:
    build:
-    uses: huggingface/doc-builder/.github/workflows/build_main_documentation.yml@main
+    uses: huggingface/doc-builder/.github/workflows/build_main_documentation.yml@a12846defd1f1e7963ebac98bda504fc64a6f767  # main
     with:
       commit_sha: ${{ github.sha }}
       package: hub-docs
