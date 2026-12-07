@@ -216,9 +216,6 @@ To see the **trade-off between compression and Xet deduplication**, say you rebu
 
 Pulls count toward the egress allowance included in your plan, shown in [Download Analytics](./download-analytics).
 
-Private storage is included in every plan: 100 GB for a free organization, and 1 TB per seat for Team and Enterprise organizations. Beyond it, Team and Enterprise organizations pay $18 per TB per month, with discounts at volume; a free organization needs to upgrade. For example:
-
-- 20 tagged versions of an image pushed as 5 GB, all sharing the same 4 GB base layers, take 4 + 20 × 1 = 24 GB: they fit in a free organization's private storage.
-- A Team organization with 10 members includes 10 TB of private storage. 12 releases of a vLLM image, about 9 GB each compressed and 21 GB uncompressed, use 110 GB of it pushed with `docker push`, 250 GB with `hf containers`.
+Private storage is included in every plan: 100 GB for a free organization, and 1 TB per seat for Team and Enterprise organizations. Beyond it, Team and Enterprise organizations pay $18 per TB per month, with discounts at volume; a free organization needs to upgrade. For example, 20 tagged versions of an image pushed as 5 GB, all sharing the same 4 GB base layers, take 4 + 20 × 1 = 24 GB: they fit in a free organization's private storage.
 
 For usage above the [free tier](./storage-limits#storage-plans), see [hf.co/storage](https://huggingface.co/storage). For general billing information, see the [Billing](./billing) documentation.
