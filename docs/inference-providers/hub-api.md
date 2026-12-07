@@ -4,15 +4,15 @@ The Hub provides a few APIs to interact with Inference Providers. Here is a list
 
 ## List models
 
-To list models powered by a provider, use the `inference_provider` query parameter:
+To list models powered by a provider, use the `inference_provider` query parameter. It also matches the providers serving a model through OpenRouter:
 
 ```sh
 # List all models served by Fireworks AI
 ~ curl -s https://huggingface.co/api/models?inference_provider=fireworks-ai | jq ".[].id"
-"deepseek-ai/DeepSeek-V3-0324"
-"deepseek-ai/DeepSeek-R1"
-"Qwen/QwQ-32B"
-"deepseek-ai/DeepSeek-V3"
+"deepseek-ai/DeepSeek-V4.1-Flash-1017"
+"deepseek-ai/DeepSeek-V4.1-Flash"
+"moonshotai/Kimi-K3.1-Pro"
+"thinkingmachines/Inkling-2-Small"
 ...
 ```
 
@@ -147,76 +147,42 @@ The router exposes an OpenAI-compatible endpoint to list chat-completion models 
 ```sh
 ~ curl -s https://router.huggingface.co/v1/models | jq '.data'
 {
-  "id": "deepseek-ai/DeepSeek-V4-Pro",
+  "id": "deepseek-ai/DeepSeek-V4.1-Flash",
   "object": "model",
-  "created": 1776837885,
+  "created": 1789006678,
   "owned_by": "deepseek-ai",
   "architecture": {
-    "input_modalities": [
-      "text"
-    ],
-    "output_modalities": [
-      "text"
-    ]
+    "input_modalities": ["text"],
+    "output_modalities": ["text"]
+  },
+  "reasoning": {
+    "mandatory": false,
+    "default_enabled": true,
+    "supported_efforts": ["max", "high", "low", "none"],
+    "default_effort": "high"
   },
   "providers": [
     {
-      "provider": "novita",
-      "status": "live",
-      "context_length": 1048576,
-      "pricing": {
-        "input": 1.69,
-        "output": 3.38
-      },
-      "supports_tools": true,
-      "supports_structured_output": false,
-      "first_token_latency_ms": 1490,
-      "throughput": 24.69124008437934,
-      "is_model_author": false
-    },
-    {
       "provider": "together",
-      "status": "live",
-      "context_length": 512000,
-      "pricing": {
-        "input": 2.1,
-        "output": 4.4
-      },
-      "supports_tools": true,
-      "supports_structured_output": true,
-      "first_token_latency_ms": 611,
-      "throughput": 40.13113557470821,
-      "is_model_author": false
-    },
-    {
-      "provider": "fireworks-ai",
+      "provider_name": "Together",
       "status": "live",
       "context_length": 1048576,
-      "supports_tools": true,
-      "supports_structured_output": true,
-      "first_token_latency_ms": 588.4,
-      "throughput": 45.42948747753918,
-      "is_model_author": false
-    },
-    {
-      "provider": "featherless-ai",
-      "status": "live",
-      "is_model_author": false
-    },
-    {
-      "provider": "deepinfra",
-      "status": "live",
-      "context_length": 65536,
+      "max_completion_tokens": 943718,
       "pricing": {
-        "input": 1.74,
-        "output": 3.48
+        "input": 0.3,
+        "output": 1.2,
+        "input_cache_read": 0.006
       },
+      "is_free": false,
       "supports_tools": true,
       "supports_structured_output": true,
-      "first_token_latency_ms": 525.8,
-      "throughput": 34.615908579189465,
+      "supported_parameters": ["max_tokens", "temperature", "tools", "reasoning_effort", ...],
+      "first_token_latency_ms": 249,
+      "throughput": 276,
+      "uptime_last_day_percent": 100,
       "is_model_author": false
-    }
+    },
+    ...
   ]
 }
 ...
@@ -233,6 +199,7 @@ Each provider entry may include the following fields:
 | Field | Type | Description |
 |---|---|---|
 | `provider` | string | Provider identifier |
+| `provider_name` | string | Provider display name |
 | `status` | string | `live` or `error` |
 | `context_length` | number | Maximum context length supported by this provider for the model, when available |
 | `pricing` | object | `input` and `output` prices in USD per million tokens, when available. May also include `input_cache_read` (price per million cached input tokens, only present when the provider caches prompts) and `input_cache_write` (price per million input tokens written to the cache, when the provider charges for it) |
@@ -241,8 +208,10 @@ Each provider entry may include the following fields:
 | `supports_structured_output` | boolean | Whether the provider supports structured output, when available |
 | `max_completion_tokens` | number | Maximum number of output tokens on this provider, when available. Output is also limited by the context left after the input |
 | `supported_parameters` | array | Request parameters this provider supports, such as `"tools"` or `"logprobs"`, when available |
+| `quantization` | string | Weight precision, e.g. `fp8`, when available |
 | `first_token_latency_ms` | number | Time to first token in milliseconds from the latest validation probe, when available |
 | `throughput` | number | Output throughput in tokens per second from the latest validation probe, when available |
+| `uptime_last_day_percent` | number | Uptime over the last day, in percent, when available |
 | `is_model_author` | boolean | Whether the model was published by this provider |
 
 These metrics are the same provider performance signals shown in the [provider comparison table](https://huggingface.co/inference/models). They are optional because some providers or models may not have the latest probe data available.
@@ -272,17 +241,23 @@ If you are interested by a specific model and want to check the list of provider
     "_id": "67c35b9bb236f0d365bf29d3",
     "id": "google/gemma-3-27b-it",
     "inferenceProviderMapping": {
-        featherless-ai: {
-            status: live,
-            providerId: google/gemma-3-27b-it,
-            task: conversational,
-            isModelAuthor: false
+        "deepinfra": {
+            "status": "live",
+            "providerId": "google/gemma-3-27b-it",
+            "task": "conversational",
+            "isModelAuthor": false
         },
-        scaleway: {
-            status: live,
-            providerId: gemma-3-27b-it,
-            task: conversational,
-            isModelAuthor: false
+        "nebius": {
+            "status": "live",
+            "providerId": "google/gemma-3-27b-it",
+            "task": "conversational",
+            "isModelAuthor": false
+        },
+        "parasail": {
+            "status": "live",
+            "providerId": "google/gemma-3-27b-it",
+            "task": "conversational",
+            "isModelAuthor": false
         }
     }
 }
@@ -298,10 +273,11 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 
 >>> info = model_info("google/gemma-3-27b-it", expand="inferenceProviderMapping")
 >>> info.inference_provider_mapping
-{
-    'featherless-ai': InferenceProviderMapping(status='live', provider_id='google/gemma-3-27b-it', task='conversational'),
-    'scaleway': InferenceProviderMapping(status='live', provider_id='google/gemma-3-27b-it-fast', task='conversational'),
-}
+[
+    InferenceProviderMapping(provider='deepinfra', provider_id='google/gemma-3-27b-it', status='live', task='conversational', ...),
+    InferenceProviderMapping(provider='nebius', provider_id='google/gemma-3-27b-it', status='live', task='conversational', ...),
+    InferenceProviderMapping(provider='parasail', provider_id='google/gemma-3-27b-it', status='live', task='conversational', ...),
+]
 ```
 
 </python>
@@ -309,6 +285,6 @@ In the `huggingface_hub`, use `model_info` with the expand parameter:
 </inferencesnippet>
 
 
-Each provider serving the model shows a status (`staging` or `live`), the related task (here, `conversational`) and the providerId. In practice, this information is relevant for the JS and Python clients. 
+Each provider serving the model shows a status (`live`, `staging` or `error`), the related task (here, `conversational`) and the providerId. In practice, this information is relevant for the JS and Python clients. 
 
 For chat models (routed through [OpenRouter](./providers)), the mapping lists each provider serving the model under its Hugging Face provider name (for example `together` or `baseten`), with status `live`, task `conversational` and the model id used by OpenRouter as `providerId`.
