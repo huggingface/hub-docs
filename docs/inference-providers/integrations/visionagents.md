@@ -38,7 +38,7 @@ When initializing the LLM, specify the model ID and optionally the provider:
 from vision_agents.plugins import huggingface
 
 llm = huggingface.LLM(
-    model="meta-llama/Meta-Llama-3-8B-Instruct",
+    model="meta-llama/Llama-3.1-8B-Instruct",
     provider="auto",  # Optional: "fastest", "cheapest", "deepinfra", "together", etc.
 )
 ```
@@ -55,7 +55,7 @@ You can also register Python functions as tools to be called by the LLM:
 ```python
 from vision_agents.plugins import huggingface
 
-llm = huggingface.LLM(model="meta-llama/Meta-Llama-3-8B-Instruct")
+llm = huggingface.LLM(model="meta-llama/Llama-3.1-8B-Instruct")
 
 @llm.register_function()
 def get_weather(city: str) -> str:
@@ -77,7 +77,7 @@ from vision_agents.plugins import huggingface, getstream
 from vision_agents.core import Agent, User
 
 vlm = huggingface.VLM(
-    model="Qwen/Qwen2-VL-7B-Instruct",
+    model="Qwen/Qwen3-VL-8B-Instruct",
     fps=1,
     frame_buffer_seconds=10,
 )
