@@ -275,7 +275,7 @@ print(response.output_text)
 - **Expect approximate counts and descriptions.** Object counts, fine spatial positions, and captions can be inaccurate. Rotated or upside-down text may also be misread.
 - **Metadata is not used.** File names and EXIF metadata are not part of the model input. Put any context you need into the text prompt.
 - **Keep the text first.** Place your instruction before the images in the `content` array.
-- **Limits depend on the provider and model.** Maximum image size, the number of images per request, and the total request size vary. If a request is rejected, reduce the image dimensions or number of images and retry. See the [pricing and limits](https://huggingface.co/docs/inference-providers/pricing) page for details.
+- **Limits depend on the provider and model.** Maximum image size, the number of images per request, and the total request size vary. If a request is rejected, reduce the image dimensions or number of images and retry.
 - **Do not rely on the model for sensitive decisions.** Vision models are not suitable for medical interpretation or other high-stakes analysis.
 
 ## Using the API

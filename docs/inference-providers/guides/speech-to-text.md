@@ -82,12 +82,13 @@ curl https://router.huggingface.co/v1/audio/transcriptions \
 Some models can return timestamps for each segment. Support depends on the model and provider, so check the model card before relying on this.
 
 ```python
-transcript = client.audio.transcriptions.create(
-    model="nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-    file=open("meeting.mp3", "rb"),
-    response_format="verbose_json",
-    timestamp_granularities=["segment"],
-)
+with open("meeting.mp3", "rb") as audio_file:
+    transcript = client.audio.transcriptions.create(
+        model="nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
+        file=audio_file,
+        response_format="verbose_json",
+        timestamp_granularities=["segment"],
+    )
 
 for segment in transcript.segments:
     print(f"{segment.start:.2f}s - {segment.end:.2f}s: {segment.text}")

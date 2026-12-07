@@ -107,7 +107,7 @@ print(response.output_text)
 - **`minimal`** (or `none`, on models that allow turning reasoning off): fastest and cheapest. Use for simple lookups, formatting, and classification.
 - **`low`**: a good default for everyday questions and short tasks.
 - **`medium`**: balances depth and speed. Use for multi-step questions and light coding.
-- **`high` or `xhigh`**: deepest reasoning. Use for hard math, complex code, and difficult planning. Expect higher latency and more tokens.
+- **`high`, `xhigh`, or `max`**: deepest reasoning. Use for hard math, complex code, and difficult planning. Expect higher latency and more tokens.
 
 Start with `low` or `medium`, then raise the level only when answers are not good enough.
 
@@ -120,7 +120,7 @@ Some providers return the reasoning separately from the final answer. When avail
 - **Watch token use.** Higher effort increases the reasoning tokens you pay for, and can push a request close to the context limit on long prompts.
 - **Expect different behavior by model.** The same effort name may mean different amounts of thinking on different models.
 - **Support varies by provider.** If a value is ignored or rejected, try another provider, or remove the parameter to use the provider default.
-- **Combine with streaming** to show progress while long reasoning runs. See the [Streaming guide](https://huggingface.co/docs/inference-providers/guides/streaming).
+- **Combine with streaming** to show progress while long reasoning runs. See the [Streaming guide](./streaming).
 
 ## Using the API
 

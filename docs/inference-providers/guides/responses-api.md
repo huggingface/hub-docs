@@ -10,7 +10,7 @@ The Responses API (from OpenAI) provides a unified interface for model interacti
 The Responses API provides a unified interface built for agentic apps. With it, you get:
 
 - **Built-in tool orchestration.** Invoke functions, server-side MCP tools, and schema-validated outputs without changing endpoints.
-- **Event-driven streaming.** Receive semantic events such as `response.created`, `output_text.delta`, and `response.completed` to power incremental UIs.
+- **Event-driven streaming.** Receive semantic events such as `response.created`, `response.output_text.delta`, and `response.completed` to power incremental UIs.
 - **Reasoning controls and structured outputs.** Dial up or down reasoning effort and require models to return schema-compliant JSON every time.
 
 ## Prerequisites
@@ -520,7 +520,7 @@ curl https://router.huggingface.co/v1/responses \
 
 ### Structured outputs
 
-Force the model to return JSON matching a schema by supplying a `response_format`. The Python SDK exposes a `.parse` helper that converts the response directly into your target type.
+Force the model to return JSON matching a schema by supplying `text.format` (or `text_format` with the Python SDK's `.parse` helper, which converts the response directly into your target type).
 
 <hfoptions id="responses-structured">
 
@@ -572,9 +572,9 @@ const response = await client.responses.create({
     { role: "system", content: "Extract the event information." },
     { role: "user", content: "Alice and Bob are going to a science fair on Friday." },
   ],
-  response_format: {
-    type: "json_schema",
-    json_schema: {
+  text: {
+    format: {
+      type: "json_schema",
       name: "CalendarEvent",
       schema: {
         type: "object",
@@ -613,9 +613,9 @@ curl https://router.huggingface.co/v1/responses \
       {"role": "system", "content": "Extract the event information."},
       {"role": "user", "content": "Alice and Bob are going to a science fair on Friday."}
     ],
-    "response_format": {
-      "type": "json_schema",
-      "json_schema": {
+    "text": {
+      "format": {
+        "type": "json_schema",
         "name": "CalendarEvent",
         "schema": {
           "type": "object",

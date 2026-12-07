@@ -137,4 +137,4 @@ Models differ in size, language coverage, and input length. For example, a large
 
 ## Using the API
 
-For the full request and response specification, see the [Feature Extraction task page](../tasks/feature-extraction).
+For the OpenAI-compatible embeddings endpoint and how to pin a provider, see [Speech and embeddings](../routing#speech-and-embeddings).
