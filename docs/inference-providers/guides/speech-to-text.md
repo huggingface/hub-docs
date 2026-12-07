@@ -7,7 +7,7 @@ Speech-to-text (STT), also called automatic speech recognition (ASR), turns spok
 
 ## Prerequisites
 
-- A Hugging Face account with remaining Inference Providers credits (free tier available).
+- Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
 - An audio file, such as `.wav`, `.mp3`, or `.flac`.
 
@@ -90,7 +90,7 @@ transcript = client.audio.transcriptions.create(
 )
 
 for segment in transcript.segments:
-    print(f"{segment['start']:.2f}s - {segment['end']:.2f}s: {segment['text']}")
+    print(f"{segment.start:.2f}s - {segment.end:.2f}s: {segment.text}")
 ```
 
 ## Choosing a model
@@ -99,7 +99,7 @@ Models trade off accuracy, speed, and language coverage. For example, Nemotron T
 
 ## Tips and limitations
 
-- **Pick the right language.** If you know the spoken language, set it in the request when the model supports it. This improves accuracy and speed.
+- **Set the language.** If you know the spoken language, pass it as `language="en"` (ISO 639-1) when the model supports it. This improves accuracy and speed.
 - **Split long recordings.** Very long files may hit provider limits. Cut them into chunks of a few minutes and join the transcripts.
 - **Improve input quality.** Clear, mono audio at 16 kHz or higher transcribes better than noisy or heavily compressed audio.
 - **Expect errors on accents, crosstalk, and noise.** Check important transcripts before using them.
@@ -107,4 +107,4 @@ Models trade off accuracy, speed, and language coverage. For example, Nemotron T
 
 ## Using the API
 
-For the task-level request and response details, see the [Automatic Speech Recognition task page](https://huggingface.co/docs/inference-providers/tasks/automatic-speech-recognition).
+For the task-level request and response details, see the [Automatic Speech Recognition task page](../tasks/automatic-speech-recognition).
