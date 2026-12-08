@@ -95,7 +95,7 @@ Using Homebrew:
 git xet uninstall
 brew uninstall git-xet
 ```
-If you used the installation script (for MacOS or Linux), run the following in your terminal:
+If you used the installation script (for macOS or Linux), run the following in your terminal:
 ```bash
 git xet uninstall
 sudo rm $(which git-xet)
