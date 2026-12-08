@@ -114,7 +114,6 @@ Similarly to the [built-in environment variables in Spaces](./spaces-overview#bu
 | `CPU_CORES` | The number of CPU cores allocated to the job. |
 | `MEMORY` | The amount of memory allocated to the job (e.g., `16.0G`). |
 | `HF_NETWORK_GROUP_HOSTNAME` | Hostname resolving to every job in the job's [network group](#network-groups). Only set when the job declares one. |
-| `HF_NETWORK_GROUP_PREFIX` | Prefix to prepend to an alias to get the hostname of the group members claiming it (e.g., `${HF_NETWORK_GROUP_PREFIX}master`). Only set when the job declares a network group. |
 
 Prefer the `HF_JOB_*` names in new code: they are specific to Hugging Face Jobs, while names such as `JOB_ID` are also set by other platforms. `JOB_ID` keeps working.
 
@@ -132,7 +131,7 @@ Jobs also set the following variables so that thread pools match the CPU cores a
 | `OMP_NUM_THREADS`  | Set to `CPU_CORES`. Sets the thread count for OpenMP and dependent libraries such as PyTorch, OpenBLAS (NumPy, SciPy), MKL, or NumExpr. Left unset on GPU and Neuron flavors, where launchers such as `torchrun`, `accelerate launch` and vLLM choose the thread count. |
 | `PYTHON_CPU_COUNT` | Set to `CPU_CORES`. Returned by `os.cpu_count()` and `os.process_cpu_count()` to reflect the cores allocated to the job. Python 3.13+ only: on older versions, read `CPU_CORES` instead.                                                                                |
 
-Every variable in this section except `HF_NETWORK_GROUP_HOSTNAME` and `HF_NETWORK_GROUP_PREFIX` is a default: a value you set in the job's environment variables (`-e`) or secrets (`-s`) replaces it.
+Every variable in this section except `HF_NETWORK_GROUP_HOSTNAME` is a default: a value you set in the job's environment variables (`-e`) or secrets (`-s`) replaces it.
 
 ### User-defined environment variables
 
@@ -390,7 +389,7 @@ Use `-R` (remote forwarding) to let the Job access a service running on your mac
 
 ## Network groups
 
-Jobs can join a network group using `--network-group <name>` (CLI) or `network_group="<name>"` (Python API). Jobs in the same namespace and resource group sharing a group can reach each other on every port: `HF_NETWORK_GROUP_HOSTNAME` resolves to every member, and `${HF_NETWORK_GROUP_PREFIX}<alias>` to the members that claimed an alias with `--network-alias <alias>` (CLI) or `network_aliases=[<alias>]` (Python API).
+Jobs can join a network group using `--network-group <name>` (CLI) or `network_group="<name>"` (Python API). Jobs in the same namespace and resource group sharing a group can reach each other on every port: `HF_NETWORK_GROUP_HOSTNAME` resolves to every member, and `<alias>` to the members that claimed an alias with `--network-alias <alias>` (CLI) or `network_aliases=[<alias>]` (Python API).
 
 This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before they are ready, so connect with retries. Group names and aliases are lowercase alphanumerics and dashes, 46 and 34 characters max; a job's aliases must be unique.
 
@@ -401,7 +400,7 @@ This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before 
 >>> hf jobs run --detach --network-group train --network-alias master python:3.12 python -m http.server 8000
 
 # Start a client in the same group
->>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'
+>>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://master:8000/"'
 ```
 
 ### Python
@@ -416,12 +415,12 @@ This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before 
 ... )
 >>> client = run_job(
 ...     image="python:3.12",
-...     command=["sh", "-c", 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'],
+...     command=["curl", "--retry", "10", "--retry-connrefused", "http://master:8000/"],
 ...     network_group="train",
 ... )
 ```
 
-Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master_addr "${HF_NETWORK_GROUP_PREFIX}master"`. See [Multi-node training](./jobs-training#multi-node-training) for a worked HSDP example.
+Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master_addr master`. See [Multi-node training](./jobs-training#multi-node-training) for a worked HSDP example.
 
 ## Timeout
 
