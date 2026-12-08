@@ -14,11 +14,11 @@ Start with `hf jobs uv run` when your Python script's dependencies can be instal
 
 The default image includes Python and uv. See [UV Jobs configuration](./jobs-configuration#uv-jobs) for the current default image and available options.
 
-You can run public images from [Hugging Face Container Repos](./containers) (`cr.hf.co`) or other registries such as Docker Hub and `ghcr.io`, or [build an image with a Docker Space](#build-your-own-image-with-a-docker-space).
+You can run public or [private](#host-your-own-image) images from [Hugging Face Container Repos](./containers) (`cr.hf.co`), public images from other registries such as Docker Hub and `ghcr.io`, or [build an image with a Docker Space](#build-your-own-image-with-a-docker-space).
 
 ## Use a ready-made image
 
-Use `hf jobs run` with an image and the command to run inside it. Any public image from [Hugging Face Container Repos](./containers) (`cr.hf.co`), Docker Hub, or another registry works, including a specific tag. Start with a small one:
+Use `hf jobs run` with an image and the command to run inside it. Any public or private image from [Hugging Face Container Repos](./containers) (`cr.hf.co`), or any public image from Docker Hub or another registry, works, including a specific tag. Start with a small one:
 
 ```bash
 hf jobs run ubuntu echo 'Hello from the cloud!'
@@ -69,11 +69,17 @@ If you want to use an image's preinstalled PyTorch, TRL or vLLM directly, use `h
 
 ## Host your own image
 
-Push custom images to a public [Hugging Face Container Repo](./containers) on `cr.hf.co` (with `hf container` or `docker push`), or pull public Container Repos such as [vllm/vllm](https://huggingface.co/containers/vllm/vllm), and pass the image reference to `hf jobs run`:
+Push custom images to a [Hugging Face Container Repo](./containers) on `cr.hf.co` (with `hf containers` or `docker push`), or pull public Container Repos such as [vllm/vllm](https://huggingface.co/containers/vllm/vllm), and pass the image reference to `hf jobs run`:
 
 ```bash
 hf jobs run --flavor cpu-basic --timeout 5m \
     cr.hf.co/vllm/vllm:v0.34.0 -- python3 -c "import vllm; print(vllm.__version__)"
+```
+
+Private Container Repos work the same way, without `docker login`. The Job pulls the image as the user who runs it, or for a [scheduled Job](./jobs-schedule) as its creator, who needs [read access](./containers-access) to the repository:
+
+```bash
+hf jobs run --flavor cpu-basic cr.hf.co/my-org/my-private-app:v1 -- python app.py
 ```
 
 Container Repos live in your account or organization next to your models, datasets, and buckets, and keep tagged versions pinned until you delete them. See [Container Repos](./containers) for creating a repo and pushing images.

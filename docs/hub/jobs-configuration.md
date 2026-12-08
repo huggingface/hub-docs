@@ -420,7 +420,7 @@ This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before 
 ... )
 ```
 
-Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master_addr master`.
+Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master_addr master`. See [Multi-node training](./jobs-training#multi-node-training) for a worked HSDP example.
 
 ## Timeout
 
