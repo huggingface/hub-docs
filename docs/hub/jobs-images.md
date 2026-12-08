@@ -14,11 +14,11 @@ Start with `hf jobs uv run` when your Python script's dependencies can be instal
 
 The default image includes Python and uv. See [UV Jobs configuration](./jobs-configuration#uv-jobs) for the current default image and available options.
 
-You can run images from [Hugging Face Container Repos](./containers) (`cr.hf.co`), public or [private](#host-your-own-image), public images from other registries such as Docker Hub and `ghcr.io`, or [build an image with a Docker Space](#build-your-own-image-with-a-docker-space).
+You can run public or [private](#host-your-own-image) images from [Hugging Face Container Repos](./containers) (`cr.hf.co`), public images from other registries such as Docker Hub and `ghcr.io`, or [build an image with a Docker Space](#build-your-own-image-with-a-docker-space).
 
 ## Use a ready-made image
 
-Use `hf jobs run` with an image and the command to run inside it. Any image from [Hugging Face Container Repos](./containers) (`cr.hf.co`) you can read, or any public image from Docker Hub or another registry, works, including a specific tag. Start with a small one:
+Use `hf jobs run` with an image and the command to run inside it. Any public or private image from [Hugging Face Container Repos](./containers) (`cr.hf.co`), or any public image from Docker Hub or another registry, works, including a specific tag. Start with a small one:
 
 ```bash
 hf jobs run ubuntu echo 'Hello from the cloud!'
@@ -76,7 +76,7 @@ hf jobs run --flavor cpu-basic --timeout 5m \
     cr.hf.co/vllm/vllm:v0.34.0 -- python3 -c "import vllm; print(vllm.__version__)"
 ```
 
-Private Container Repos work too, with no `docker login` or registry secret: the Job pulls the image as you (for a [scheduled Job](./jobs-schedule), as its creator), so you need [read access](./containers-access) to the repository:
+Private Container Repos work the same way, without `docker login`. The Job pulls the image as the user who runs it, or for a [scheduled Job](./jobs-schedule) as its creator, who needs [read access](./containers-access) to the repository:
 
 ```bash
 hf jobs run --flavor cpu-basic cr.hf.co/my-org/my-private-app:v1 -- python app.py

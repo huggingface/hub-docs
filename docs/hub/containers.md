@@ -110,7 +110,7 @@ Other OCI clients work the same way. Helm appends the chart name to the URL: `he
 
 ## Running in Hugging Face Jobs
 
-[Jobs](./jobs) run images from Container Repos, private ones included, without logging in: `hf jobs run cr.hf.co/my-org/my-app:v1 <command>` pulls the image as the user who runs the Job, so it needs read access to the repository. See [Host your own image](./jobs-images#host-your-own-image).
+[Jobs](./jobs) can run images from public and private Container Repos without logging in: `hf jobs run cr.hf.co/my-org/my-app:v1 <command>`. The Job pulls the image as the user who runs it, so they need read access to the repository. See [Host your own image](./jobs-images#host-your-own-image).
 
 ## Pulling from Kubernetes
 
