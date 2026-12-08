@@ -43,6 +43,40 @@ You can delete and refresh User Access Tokens by clicking on the **Manage** butt
 <img class="hidden dark:block" width="350" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/delete-token-dark.png"/>
 </div>
 
+### Prefill the new token form with a link
+
+You can link to [huggingface.co/settings/tokens/new](https://huggingface.co/settings/tokens/new) with query parameters that prefill the form. This is useful for docs, apps and agents that need someone to create a token with specific permissions: the person opening the link reviews the prefilled form and clicks **Create token**. Nothing is created until they do.
+
+For example, [this link](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write) prefills a fine-grained token named `bucket-sync` with write access to a single bucket (the bucket needs to exist):
+
+```
+https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write
+```
+
+And [this one](https://huggingface.co/settings/tokens/new?preset=inference&displayName=my-app) prefills a token from the **Inference** preset:
+
+```
+https://huggingface.co/settings/tokens/new?preset=inference&displayName=my-app
+```
+
+The supported parameters are:
+
+| Parameter | Value | Description |
+|---|---|---|
+| `displayName` | Any text | Prefills the token name. |
+| `tokenType` | `fineGrained` (default), `read` or `write` | The token type. |
+| `preset` | `read-only`, `inference`, `write`, `ci-cd`, `full-access` or `custom` | Selects a fine-grained permission preset. With a preset other than `custom`, only `displayName`, `orgs` and `userScope` are applied on top of it; the permission parameters below are ignored. |
+| `userScope` | `false` | With a preset and `orgs`, applies the preset to the organizations only, without any permission on your own account. |
+| `ownUserPermissions` | A permission name, for example `repo.content.read` or `inference.serverless.write`. Repeatable. | Permissions on your own account and repositories. |
+| `globalPermissions` | `discussion.write` or `post.write`. Repeatable. | Permissions to open discussions and write posts anywhere on the Hub. |
+| `canReadGatedRepos` | `true` | Allows the token to read public gated repositories you have access to. |
+| `orgs` | An organization name. Repeatable. | Organizations to grant permissions on. Organizations you're not a member of are ignored. |
+| `orgPermissions` | A permission name, for example `repo.content.read` or `org.read`. Repeatable. | Permissions applied to every organization in `orgs`. |
+| `repos` | `type:namespace/name`, where `type` is `model`, `dataset`, `space`, `bucket`, `kernel` or `container`. Repeatable, up to 100. | Repositories to scope the token to. Matching is case-insensitive, and repositories you can't access are silently left out. |
+| `repoPermissions` | `repo.content.read`, `repo.access.read`, `discussion.write` or `repo.write`. Repeatable. | Permissions applied to every repository in `repos`. `repo.write` also checks `repo.content.read` and `repo.access.read`. Ignored if `repos` doesn't select any repository. |
+
+Repeat a parameter to pass several values, for example `repos=model:username/model-a&repos=dataset:username/dataset-b`, and URL-encode values that contain special characters. Unknown permission names are ignored, but a malformed `repos` value (an unknown type, a missing `type:` prefix, or more than 100 values) makes the page fail to load. Without a `preset`, any permission, `orgs` or `repos` parameter selects the **Custom** preset.
+
 ## How to use User Access Tokens?
 
 There are plenty of ways to use a User Access Token to access the Hugging Face Hub, granting you the flexibility you need to build awesome apps on top of it.
