@@ -80,7 +80,7 @@ hf containers run --rm cr.hf.co/my-org/my-app:v2      # pull if needed, then doc
 
 It uses your Hugging Face [User Access Token](./security-tokens) (`read` to pull, `write` to push) and needs Docker with the [containerd image store](https://docs.docker.com/engine/storage/containerd/), on Linux or macOS. Any client can pull the images it pushes, and it pulls images pushed by any client.
 
-Because `hf containers` stores layers uncompressed, the images it pushes get different digests than with `docker push` and [use more storage](#pricing). To keep the `docker push` digests, for signatures or deployments pinned by digest, use `hf containers push --preserve-digests`. It is slower: a changed layer is then uploaded in full, and pulls decompress it, as with `docker push`.
+Because `hf containers` stores layers uncompressed, the images it pushes get different digests than with `docker push`. To keep the `docker push` digests, for signatures or deployments pinned by digest, use `hf containers push --preserve-digests`. It is slower: a changed layer is then uploaded in full, and pulls decompress it, as with `docker push`.
 
 ## Copying Images from Other Registries
 
@@ -93,7 +93,7 @@ hf containers copy registry.k8s.io/pause:3.10 cr.hf.co/my-org/pause:3.10
 
 Name the source as for `docker pull`: without a registry host, it is on Docker Hub. For a private source, log in to its registry first with `docker login`. The destination repository must [exist](#creating-a-repository); a destination without a tag takes the source's tag. Every platform of a multi-arch image is copied.
 
-To optimize for Xet deduplication, layers are stored uncompressed, like with `hf containers push`: the copy gets different digests than its source and [uses more storage](#pricing). To keep the source's digests, use `--preserve-digests`.
+To optimize for Xet deduplication, layers are stored uncompressed, like with `hf containers push`: the copy gets different digests than its source. To keep the source's digests, use `--preserve-digests`.
 
 ## Using Docker and Other OCI Clients
 
@@ -216,9 +216,6 @@ To see the **trade-off between compression and Xet deduplication**, say you rebu
 
 Pulls count toward the egress allowance included in your plan, shown in [Download Analytics](./download-analytics).
 
-Private storage is included in every plan: 100 GB for a free organization, and 1 TB per seat for Team and Enterprise organizations. Beyond it, Team and Enterprise organizations pay $18 per TB per month, with discounts at volume; a free organization needs to upgrade. For example:
-
-- 20 tagged versions of an image pushed as 5 GB, all sharing the same 4 GB base layers, take 4 + 20 × 1 = 24 GB: they fit in a free organization's private storage.
-- A Team organization with 10 members includes 10 TB of private storage. 12 releases of a vLLM image, about 9 GB each compressed and 21 GB uncompressed, use 110 GB of it pushed with `docker push`, 250 GB with `hf containers`.
+Private storage is included in every plan: 100 GB for a free organization, and 1 TB per seat for Team and Enterprise organizations. Beyond it, Team and Enterprise organizations pay $18 per TB per month, with discounts at volume; a free organization needs to upgrade.
 
 For usage above the [free tier](./storage-limits#storage-plans), see [hf.co/storage](https://huggingface.co/storage). For general billing information, see the [Billing](./billing) documentation.
