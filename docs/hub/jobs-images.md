@@ -76,13 +76,11 @@ hf jobs run --flavor cpu-basic --timeout 5m \
     cr.hf.co/vllm/vllm:v0.34.0 -- python3 -c "import vllm; print(vllm.__version__)"
 ```
 
-A private Container Repo works the same way, with no `docker login` and no registry secret: the Job pulls the image as you, the user who runs it (for a [scheduled Job](./jobs-schedule), the user who created the schedule). You need read access to the repository, as for any [private repo](./containers-access), whether it's in your account or one of your organizations:
+Private Container Repos work too, with no `docker login` or registry secret: the Job pulls the image as you (for a [scheduled Job](./jobs-schedule), as its creator), so you need [read access](./containers-access) to the repository:
 
 ```bash
 hf jobs run --flavor cpu-basic cr.hf.co/my-org/my-private-app:v1 -- python app.py
 ```
-
-If you can't read the repository, the Job is refused when you start it, with a `404 Not Found`.
 
 Container Repos live in your account or organization next to your models, datasets, and buckets, and keep tagged versions pinned until you delete them. See [Container Repos](./containers) for creating a repo and pushing images.
 
