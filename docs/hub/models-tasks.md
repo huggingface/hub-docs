@@ -28,9 +28,7 @@ The first step is to upload a model for your proposed task. Once you have a mode
 * 🐳 using a model from an [officially supported library](./models-libraries)
 * 🖨️ using a model with custom inference code. This experimental option has downsides, so we recommend using one of the other approaches.
 
-Finally, you can add a couple of UI elements, such as the task icon and the widget, that complete the integration in the Hub. 📷 
-
-Some steps are orthogonal; you don't need to do them in order. **You don't need the Inference API to add the icon.** This means that, even if there isn't full integration yet, users can still search for models of a given task.
+A task can be listed on the Hub before inference support is available. Use the task proposal issue to coordinate its icon and widget with the Hub team.
 
 ## Adding new tasks to the Hub
 
@@ -63,22 +61,11 @@ We recommend using [Hugging Face Spaces](./spaces) for these use cases.
 
 ### UI elements
 
-The Hub allows users to filter models by a given task. To do this, you need to add the task to several places. You'll also get to pick an icon for the task!
+The Hub allows users to filter models by task. Add the task to `PIPELINE_DATA` in [pipelines.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/pipelines.ts) and update the task definitions in [tasks/index.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/tasks/index.ts).
 
-1. Add the task type to `Types.ts`
-
-In [huggingface.js/packages/tasks/src/pipelines.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/pipelines.ts), you need to do a couple of things
-
-* Add the type to `PIPELINE_DATA`. Note that pipeline types are sorted into different categories (NLP, Audio, Computer Vision, and others).
-* You will also need to fill minor changes in [huggingface.js/packages/tasks/src/tasks/index.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/tasks/index.ts)
-
-2. Choose an icon
-
-You can add an icon in the [lib/Icons](https://github.com/huggingface/huggingface.js/tree/main/packages/widgets/src/lib/components/Icons) directory. We usually choose carbon icons from https://icones.js.org/collection/carbon. Also add the icon to [PipelineIcon](https://github.com/huggingface/huggingface.js/blob/main/packages/widgets/src/lib/components/PipelineIcon/PipelineIcon.svelte).
+You can suggest a [Carbon icon](https://icones.js.org/collection/carbon) in the task proposal. The Hub team integrates the icon into the Hub UI.
 
 
 ### Widget
 
-Once the task is in production, what could be more exciting than implementing some way for users to play directly with the models in their browser? 🤩 You can find all the widgets [here](https://huggingface.co/spaces/huggingfacejs/inference-widgets). 
-
-If you would be interested in contributing with a widget, you can look at the [implementation](https://github.com/huggingface/huggingface.js/tree/main/packages/widgets) of all the widgets.
+A widget lets users try a model in the browser. The Hub uses the model's `pipeline_tag` to select its widget. See [Widgets](./models-widgets) for availability and configuration, [Widget Examples](./models-widgets-examples) for input formats, and the [Inference Widgets Space](https://huggingface.co/spaces/huggingfacejs/inference-widgets) for demos.
