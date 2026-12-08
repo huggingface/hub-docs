@@ -233,28 +233,28 @@ args = SFTConfig(
 )
 ```
 
-Launch one Job per node in the same `--network-group`, give node 0 `--network-alias master`, and point `torchrun` at `${HF_NETWORK_GROUP_PREFIX}master`:
+Launch one Job per node in the same `--network-group`, give node 0 `--network-alias master`, and point `torchrun` at `master`:
 
 ```bash
 # Node 0 (master)
 hf jobs run -d --flavor rtx-pro-6000x2 --timeout 1h -s HF_TOKEN \
   --network-group hsdp-run --network-alias master \
   -v ./my-project:/code ghcr.io/astral-sh/uv:python3.12-bookworm -- \
-  bash -c 'uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
+  uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
     torchrun --nnodes=2 --nproc_per_node=2 --node_rank=0 \
-    --master_addr="${HF_NETWORK_GROUP_PREFIX}master" --master_port=29500 /code/train.py'
+    --master_addr=master --master_port=29500 /code/train.py
 
 # Node 1 (worker)
 hf jobs run -d --flavor rtx-pro-6000x2 --timeout 1h -s HF_TOKEN \
   --network-group hsdp-run \
   -v ./my-project:/code ghcr.io/astral-sh/uv:python3.12-bookworm -- \
-  bash -c 'uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
+  uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
     torchrun --nnodes=2 --nproc_per_node=2 --node_rank=1 \
-    --master_addr="${HF_NETWORK_GROUP_PREFIX}master" --master_port=29500 /code/train.py'
+    --master_addr=master --master_port=29500 /code/train.py
 ```
 
 > [!TIP]
-> Use `--node_rank` and `--master_addr="${HF_NETWORK_GROUP_PREFIX}master"` (as above) rather than `--rdzv_backend=c10d`, which advertises raw container hostnames instead of network-group aliases.
+> Use `--node_rank` and `--master_addr=master` (as above) rather than `--rdzv_backend=c10d`, which advertises raw container hostnames instead of network-group aliases.
 
 See the [Transformers FSDP2 guide](https://huggingface.co/docs/transformers/fsdp) for more on sharding options.
 
