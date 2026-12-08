@@ -108,6 +108,10 @@ docker pull cr.hf.co/my-org/my-app:v1
 
 Other OCI clients work the same way. Helm appends the chart name to the URL: `helm push mychart-0.1.0.tgz oci://cr.hf.co/my-org` pushes to `my-org/mychart`, which must exist beforehand.
 
+## Running in Hugging Face Jobs
+
+[Jobs](./jobs) run images from Container Repos, private ones included, without logging in: `hf jobs run cr.hf.co/my-org/my-app:v1 <command>` pulls the image as the user who runs the Job, so it needs read access to the repository. See [Host your own image](./jobs-images#host-your-own-image).
+
 ## Pulling from Kubernetes
 
 Store a `read` token in a pull secret, then reference it from your pods:
