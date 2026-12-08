@@ -23,6 +23,10 @@ With structured outputs, you get:
 
 In short, structured outputs make your applications more robust and reliable by ensuring every response matches your schema, with built-in validation and type safety.
 
+## Available models
+
+Structured outputs require a chat model and provider that support JSON Schema (`response_format`). Browse available models and check structured-output support on the [Inference Models page](https://huggingface.co/inference/models).
+
 ## Step 1: Define Your Schema
 
 Before making any API calls, you need to define the structure you want. Let's build a practical example: extracting structured information from research papers. This is a common real-world use case where you need to parse academic papers and extract key details like title, authors, contributions, and methodology.
@@ -66,7 +70,7 @@ Install the Hugging Face Hub python package:
 pip install huggingface_hub
 ```
 
-Initialize the `InferenceClient` with an Inference Provider (check this [list](https://huggingface.co/docs/inference-providers/providers) for all available providers) and your Hugging Face token.
+Initialize the `InferenceClient` with an Inference Provider (check this [list](../providers) for all available providers) and your Hugging Face token.
 
 ```python
 import os
@@ -96,7 +100,6 @@ Initialize an `OpenAI` client with the `base_url` and your Hugging Face token.
 import os
 from openai import OpenAI
 from pydantic import BaseModel
-from typing import List
 
 # Initialize the OpenAI client (works with Inference Providers)
 client = OpenAI(
@@ -197,7 +200,7 @@ or convolutional neural networks that include an encoder and a decoder...
 
 # Generate structured output using thinkingmachines/Inkling-2-Mini model
 # With the OpenAI client, you can use the `response_format` as a pydantic model
-completion = client.beta.chat.completions.parse(
+completion = client.chat.completions.parse(
     model="thinkingmachines/Inkling-2-Mini",
     messages=[
         {"role": "system", "content": "Extract paper title and abstract summary."},
@@ -285,7 +288,6 @@ import json
 
 from huggingface_hub import InferenceClient
 from pydantic import BaseModel
-from typing import List
 
 # Set your Hugging Face token
 # export HF_TOKEN="your_token_here"
@@ -370,8 +372,7 @@ if __name__ == "__main__":
 ```python
 import os
 from openai import OpenAI
-from pydantic import BaseModel, Field
-from typing import List
+from pydantic import BaseModel
 
 # Set your Hugging Face token
 # export HF_TOKEN="your_token_here"
@@ -420,7 +421,7 @@ def analyze_paper_structured():
         },
     ]
     
-    completion = client.beta.chat.completions.parse(
+    completion = client.chat.completions.parse(
         model="thinkingmachines/Inkling-2-Mini",
         messages=messages,
         response_format=PaperAnalysis,
@@ -431,6 +432,10 @@ def analyze_paper_structured():
     
     print(f"Title: {analysis.title}")
     print(f"Abstract Summary: {analysis.abstract_summary}")
+
+if __name__ == "__main__":
+    # Make sure you have set your HF_TOKEN environment variable
+    analyze_paper_structured()
 ```
 
 </hfoption>

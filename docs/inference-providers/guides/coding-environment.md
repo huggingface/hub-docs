@@ -46,6 +46,7 @@ This example connects to the [coding environment](https://openenv-coding-env.hf.
 Set up the connection to Inference Providers. You can find your User Access Token in your [settings page](https://huggingface.co/settings/tokens).
 
 ```python
+import os
 from openai import OpenAI
 
 client = OpenAI(
@@ -78,7 +79,7 @@ The environment will execute the code and return the results. We need to define 
 Next, we need to create utility functions to extract Python code and format feedback for the language model.
 
 > [!TIP]
-> For simplicity, we'll use a simple string matching and vanilla Python to extract the code and format the feedback. You might chose to use your favorite prompt engineering library to build more sophisticated functions.
+> For simplicity, we'll use a simple string matching and vanilla Python to extract the code and format the feedback. You might choose to use your favorite prompt engineering library to build more sophisticated functions.
 
 ```python
 import re
@@ -161,8 +162,8 @@ for step in range(1, MAX_ATTEMPTS + 1):
     response = client.chat.completions.create(
         model=MODEL,
         messages=history,
-        max_tokens=2048,
-        temperature=0.2,
+        max_tokens=MAX_TOKENS,
+        temperature=TEMPERATURE,
     )
 
     assistant_message = response.choices[0].message.content.strip()

@@ -42,7 +42,7 @@ The command above has five parts, and every command on this page has the same on
   ```
 
   `uv run` installs dependencies from `pyproject.toml` or the script's header, and local imports and relative paths work unchanged. See [Local directories](./jobs-configuration#local-directories).
-- **Code that needs system packages or a CUDA toolkit.** Build an image once and run it with `hf jobs run`. See [Build your own image with a Docker Space](./jobs-images#build-your-own-image-with-a-docker-space).
+- **Code that needs system packages or a CUDA toolkit.** Build an image once, push it to a public [Container Repo](./containers), and run it with `hf jobs run`. See [Host your own image](./jobs-images#host-your-own-image).
 
 A script can also carry its own launch config in a `[tool.hf-jobs]` table in the script header, as the TRL section shows. See [Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script). The same commands are available from Python as `run_uv_job()` and `run_job()`, covered in [Configuration](./jobs-configuration).
 

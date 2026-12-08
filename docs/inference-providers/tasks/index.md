@@ -17,9 +17,9 @@
     <a class="!no-underline border dark:border-gray-700 p-5 rounded-lg shadow hover:shadow-lg"
        href="./feature-extraction">
       <div class="w-full text-center bg-gradient-to-br from-indigo-400 to-indigo-500 rounded-lg py-1.5 font-semibold mb-5 text-white text-lg leading-relaxed">
-        Feature Extraction
+        Feature Extraction (deprecated)
       </div><p class="text-gray-700">
-        Converting a text into a vector often called "embedding".
+        Converting a text into a vector often called "embedding". Deprecated — see the Embeddings guide for the OpenAI-compatible endpoint.
       </p>
     </a>
 
@@ -37,7 +37,7 @@
       <div class="w-full text-center bg-gradient-to-br from-indigo-400 to-indigo-500 rounded-lg py-1.5 font-semibold mb-5 text-white text-lg leading-relaxed">
         Text to Video
       </div><p class="text-gray-700">
-        Generate an video based on a given text prompt.
+        Generate a video based on a given text prompt.
       </p>
     </a>
 
@@ -95,6 +95,15 @@
     </a>
 
     <a class="!no-underline border dark:border-gray-700 p-5 rounded-lg shadow hover:shadow-lg"
+       href="./image-text-to-text">
+      <div class="w-full text-center bg-gradient-to-br from-indigo-400 to-indigo-500 rounded-lg py-1.5 font-semibold mb-5 text-white text-lg leading-relaxed">
+        Image-Text to Text
+      </div><p class="text-gray-700">
+        Image-text-to-text models (vision-language models) take an image and text prompt as input and output text.
+      </p>
+    </a>
+
+    <a class="!no-underline border dark:border-gray-700 p-5 rounded-lg shadow hover:shadow-lg"
        href="./image-to-image">
       <div class="w-full text-center bg-gradient-to-br from-indigo-400 to-indigo-500 rounded-lg py-1.5 font-semibold mb-5 text-white text-lg leading-relaxed">
         Image to Image
@@ -135,7 +144,7 @@
       <div class="w-full text-center bg-gradient-to-br from-indigo-400 to-indigo-500 rounded-lg py-1.5 font-semibold mb-5 text-white text-lg leading-relaxed">
         Table Question Answering
       </div><p class="text-gray-700">
-        Table Question Answering (Table QA) is the answering a question about an information on a given table.
+        Table Question Answering (Table QA) is the task of answering a question about information in a given table.
       </p>
     </a>
 

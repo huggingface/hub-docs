@@ -7,6 +7,10 @@ When you provide a language model that has been fine-tuned to use tools with fun
 > [!TIP]
 > This guide assumes you have a Hugging Face account and access token. You can create a free account at [huggingface.co](https://huggingface.co) and get your token from your [settings page](https://huggingface.co/settings/tokens).
 
+## Available models
+
+Function calling requires a chat model that supports tool use. Browse available models and check tool-calling support on the [Inference Models page](https://huggingface.co/inference/models?desc_sort=toolCalling).
+
 ## Defining Functions
 
 The first step is implementing the functions you want the model to call. We'll use a simple weather function example that returns the current weather for a given location.
@@ -16,7 +20,7 @@ As always, we'll start by initializing the client for our inference client.
 <hfoptions id="define-functions">
 <hfoption id="openai">
 
-In the OpenAI client, we'll use the `base_url` parameter to specify the provider we want to use for the request.
+In the OpenAI client, we'll use the `base_url` parameter to point the client to the Hugging Face Inference Providers router (`https://router.huggingface.co/v1`).
 
 ```python
 import json
@@ -158,9 +162,9 @@ if response_message.tool_calls:
         messages=messages,
     )
 
-    return final_response.choices[0].message.content
+    print(final_response.choices[0].message.content)
 else:
-    return response_message.content
+    print(response_message.content)
 
 ```
 
@@ -238,7 +242,7 @@ response = client.chat.completions.create(
 
 We have defined multiple functions and added them to the tools list. The model will decide when to call them based on user input. We can also use the `tool_choice` parameter to force the model to call a specific function.
 
-We can handle the tool executions in a similar way to the single function example. This time using an `elif` statement to handle the different functions.
+We can handle the tool executions in a similar way to the single function example, using the `AVAILABLE_FUNCTIONS` registry to dispatch each function call.
 
 ```python
 # execute the response
@@ -246,16 +250,17 @@ response_message = response.choices[0].message
 
 # check if the model wants to call functions
 if response_message.tool_calls:
+    # add assistant's response to messages
+    messages.append(response_message)
+
     # process the tool calls
     for tool_call in response_message.tool_calls:
         function_name = tool_call.function.name
         function_args = json.loads(tool_call.function.arguments)
 
         # execute the function
-        if function_name == "get_current_weather":
-            result = get_current_weather(function_args["location"])
-        elif function_name == "get_weather_forecast":
-            result = get_weather_forecast(function_args["location"], function_args["date"])
+        function_to_call = AVAILABLE_FUNCTIONS[function_name]
+        result = function_to_call(**function_args)
 
         # add the result to the conversation
         messages.append({
@@ -271,9 +276,9 @@ if response_message.tool_calls:
         messages=messages,
     )
 
-    return final_response.choices[0].message.content
+    print(final_response.choices[0].message.content)
 else:
-    return response_message.content
+    print(response_message.content)
 
 ```
 
@@ -295,7 +300,7 @@ In the OpenAI client, you can specify the provider you want to use for the reque
 
 ```diff
 # The OpenAI client automatically routes through Inference Providers
-# You can specify provider preferences in your HF settings
+# Uses default routing; turn off providers you don't want in hf.co/settings/inference-providers
 client = OpenAI(
     base_url="https://router.huggingface.co/v1",
     api_key=os.environ["HF_TOKEN"],
@@ -317,7 +322,7 @@ In the Hugging Face Hub client, you can specify the provider you want to use for
 ```diff
 # Specify a provider directly
 client = InferenceClient(
-    token=os.environ["HF_TOKEN"]
+    token=os.environ["HF_TOKEN"],
 +    provider="auto"  # default routing, skips providers turned off in hf.co/settings/inference-providers
 -    provider="together"  # manually select Together AI
 -    provider="novita"  # manually select Novita
@@ -332,7 +337,7 @@ client = InferenceClient(
 By switching provider, you can see the model's response change because each provider uses a different configuration of the model.
 
 > [!WARNING]
-> Each inference provider has different capabilities and performance characteristics. You can find more information about each provider in the [Inference Providers](/docs/inference-providers/providers) section.
+> Each inference provider has different capabilities and performance characteristics. You can find more information about each provider in the [Inference Providers](../providers) section.
 
 ### Tool Choice Options
 
@@ -400,7 +405,7 @@ Here, we're forcing the model to call the `get_current_weather` function, and no
 
 Use strict mode to ensure function calls follow your schema exactly. This is useful to prevent the model from calling functions with unexpected arguments, or calling functions that don't exist.
 
-```python
+```diff
 # Define tools with strict mode
 tools = [
     {
@@ -455,7 +460,7 @@ for chunk in stream:
 Streaming allows you to process responses as they arrive, show real-time progress to users, and handle long-running function calls more efficiently.
 
 > [!WARNING]
-> Streaming is not supported by all providers. You can check the provider's documentation to see if it supports streaming, or you can refer to this [dynamic model compatibility table](https://huggingface.co/inference-providers/models).
+> Streaming is not supported by all providers. You can check the provider's documentation to see if it supports streaming, or you can refer to this [dynamic model compatibility table](https://huggingface.co/inference/models).
 
 ## Next Steps
 

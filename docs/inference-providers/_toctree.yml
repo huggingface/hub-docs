@@ -20,6 +20,12 @@
     title: Chat Completion
   - local: guides/responses-api
     title: Responses API (beta)
+  - local: guides/streaming
+    title: Streaming
+  - local: guides/image-inputs
+    title: Image Inputs
+  - local: guides/reasoning-controls
+    title: Reasoning Controls
   - local: guides/messages-api
     title: Messages API
   - local: guides/function-calling
@@ -28,21 +34,27 @@
     title: Structured Outputs
   - local: prompt-caching
     title: Prompt Caching
-  - local: tasks/feature-extraction
+  - local: guides/embeddings
     title: Embeddings
   - local: tasks/text-to-image
     title: Text to Image
   - local: tasks/text-to-video
     title: Text to Video
-  - local: tasks/automatic-speech-recognition
+  - local: guides/speech-to-text
     title: Speech to Text
+  - local: guides/text-to-speech
+    title: Text to Speech
   - title: Other Tasks
     isExpanded: false
     sections:
     - local: tasks/audio-classification
       title: Audio Classification
+    - local: tasks/automatic-speech-recognition
+      title: Automatic Speech Recognition
     - local: tasks/fill-mask
       title: Fill Mask
+    - local: tasks/feature-extraction
+      title: Feature Extraction (deprecated)
     - local: tasks/image-classification
       title: Image Classification
     - local: tasks/image-segmentation
