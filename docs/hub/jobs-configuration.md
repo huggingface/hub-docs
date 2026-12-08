@@ -392,7 +392,7 @@ Use `-R` (remote forwarding) to let the Job access a service running on your mac
 
 Jobs can join a network group using `--network-group <name>` (CLI) or `network_group="<name>"` (Python API). Jobs in the same namespace and resource group sharing a group can reach each other on every port: `HF_NETWORK_GROUP_HOSTNAME` resolves to every member, and an alias claimed with `--network-alias <alias>` (CLI) or `network_aliases=[<alias>]` (Python API) resolves bare, with no prefix, to the members that claimed it.
 
-This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before they are ready, so connect with retries. Group names are lowercase alphanumerics and dashes, 46 characters max. Aliases follow the same charset, up to 40 characters, up to 10 per job, unique within a job, and can't start with `nw-`, `nwa-` or `ip-`. Groups currently run on a single cluster.
+This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before they are ready, so connect with retries. Group names are lowercase alphanumerics and dashes, 46 characters max. Aliases follow the same charset, up to 40 characters, up to 9 per job, unique within a job, and can't start with `nw-`, `nwa-` or `ip-`. Groups currently run on a single cluster.
 
 ### CLI
 
