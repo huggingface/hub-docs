@@ -113,8 +113,8 @@ Similarly to the [built-in environment variables in Spaces](./spaces-overview#bu
 | `ACCELERATOR` | The type of device: `cpu` for CPU flavors, `gpu` for GPU flavors, `neuron` for Neuron flavors. |
 | `CPU_CORES` | The number of CPU cores allocated to the job. |
 | `MEMORY` | The amount of memory allocated to the job (e.g., `16.0G`). |
-| `HF_NETWORK_GROUP_HOSTNAME` | Hostname resolving to every job in the job's [network group](#network-groups). Only set when the job declares one. |
-| `HF_NETWORK_GROUP_PREFIX` | Prefix to prepend to an alias to get the hostname of the group members claiming it (e.g., `${HF_NETWORK_GROUP_PREFIX}master`). Only set when the job declares a network group. |
+| `HF_NETWORK_GROUP_HOSTNAME` | Hostname resolving to every member of the job's [network group](#network-groups), once each. Only set when the job declares one. |
+| `HF_NETWORK_GROUP_PREFIX` | Empty. Kept so that scripts written before aliases resolved bare still work, e.g. `${HF_NETWORK_GROUP_PREFIX}master` resolves the same as `master`. Only set when the job declares a network group. |
 
 Prefer the `HF_JOB_*` names in new code: they are specific to Hugging Face Jobs, while names such as `JOB_ID` are also set by other platforms. `JOB_ID` keeps working.
 
@@ -390,9 +390,9 @@ Use `-R` (remote forwarding) to let the Job access a service running on your mac
 
 ## Network groups
 
-Jobs can join a network group using `--network-group <name>` (CLI) or `network_group="<name>"` (Python API). Jobs in the same namespace and resource group sharing a group can reach each other on every port: `HF_NETWORK_GROUP_HOSTNAME` resolves to every member, and `${HF_NETWORK_GROUP_PREFIX}<alias>` to the members that claimed an alias with `--network-alias <alias>` (CLI) or `network_aliases=[<alias>]` (Python API).
+Jobs can join a network group using `--network-group <name>` (CLI) or `network_group="<name>"` (Python API). Jobs in the same namespace and resource group sharing a group can reach each other on every port: `HF_NETWORK_GROUP_HOSTNAME` resolves to every member, and an alias claimed with `--network-alias <alias>` (CLI) or `network_aliases=[<alias>]` (Python API) resolves bare, with no prefix, to the members that claimed it.
 
-This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before they are ready, so connect with retries. Group names and aliases are lowercase alphanumerics and dashes, 46 and 34 characters max; a job's aliases must be unique.
+This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before they are ready, so connect with retries. Group names are lowercase alphanumerics and dashes, 46 characters max. Aliases follow the same charset, up to 40 characters, up to 10 per job, unique within a job, and can't start with `nw-`, `nwa-` or `ip-`. Groups currently run on a single cluster.
 
 ### CLI
 
@@ -401,7 +401,7 @@ This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before 
 >>> hf jobs run --detach --network-group train --network-alias master python:3.12 python -m http.server 8000
 
 # Start a client in the same group
->>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'
+>>> hf jobs run --detach --network-group train python:3.12 curl --retry 10 --retry-connrefused "http://master:8000/"
 ```
 
 ### Python
@@ -416,12 +416,12 @@ This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before 
 ... )
 >>> client = run_job(
 ...     image="python:3.12",
-...     command=["sh", "-c", 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'],
+...     command=["curl", "--retry", "10", "--retry-connrefused", "http://master:8000/"],
 ...     network_group="train",
 ... )
 ```
 
-Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master_addr "${HF_NETWORK_GROUP_PREFIX}master"`.
+Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master-addr master`.
 
 ## Timeout
 
