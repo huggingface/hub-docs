@@ -9,7 +9,6 @@ For more details, check out:
   - curl: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/curl.ts
   - python: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/python.ts
   - javascript: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/js.ts
-- the "tasks" content for recommended models: https://huggingface.co/api/tasks
 --->
 
 ## Chat Completion
@@ -31,6 +30,10 @@ For Chat Completion models, we provide an interactive UI Playground for easier t
 <a href="https://huggingface.co/playground" target="_blank"><img src="https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/9_Tgf0Tv65srhBirZQMTp.png" style="max-width: 400px; width: 100%;"/></a>
 
 Access the Inference UI Playground and start exploring: [https://huggingface.co/playground](https://huggingface.co/playground)
+
+### Available models
+
+Browse all chat completion models (including pricing, context length, and provider support) on the [Inference Models page](https://huggingface.co/inference/models), or filter on the Hub for [conversational models](https://huggingface.co/models?other=conversational&inference_provider=all&sort=trending).
 
 ### Using the API
 

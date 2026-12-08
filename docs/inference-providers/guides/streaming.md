@@ -10,6 +10,10 @@ Streaming returns a model's output as it is generated, instead of waiting for th
 - Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
 
+## Available models
+
+Streaming works with most chat models served on Inference Providers. Browse available models on the [Inference Models page](https://huggingface.co/inference/models).
+
 ## Stream chat completions
 
 Set `stream=True` (Python) or `stream: true` (TypeScript and curl) on a Chat Completions request. The response arrives as a sequence of chunks, each with a small piece of the answer in `delta`.

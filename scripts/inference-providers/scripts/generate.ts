@@ -169,15 +169,6 @@ function writeTaskDoc(templateName: string, content: string): Promise<void> {
     );
 }
 
-/////////////////////////
-//// Task page utils ////
-/////////////////////////
-
-const TASKS_API_URL = "https://huggingface.co/api/tasks";
-console.log(`   🕸️  Fetching ${TASKS_API_URL}`);
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const TASKS_DATA = (await authFetchJson(TASKS_API_URL)) as any;
-
 /////////////////////
 //// Specs utils ////
 /////////////////////
@@ -361,7 +352,7 @@ const TIP_LINK_TO_TASK_PAGE_TEMPLATE = Handlebars.compile(`> [!TIP]
 `);
 
 const TIP_LIST_MODELS_LINK_TEMPLATE = Handlebars.compile(
-  `Explore all available models and find the one that suits you best [here](https://huggingface.co/models?inference=warm&pipeline_tag={{task}}&sort=trending), or from the terminal with the [\`hf\` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
+  `Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag={{task}}&inference_provider=all&sort=trending), or from the terminal with the [\`hf\` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
 \`\`\`bash
 hf models ls --warm --pipeline-tag {{task}} --sort trending_score
@@ -389,15 +380,6 @@ const DATA: {
   constants: {
     specsHeaders: string;
   };
-  recommendedModels: Record<
-    string, // task
-    {
-      id: string;
-      description: string;
-      inference: string | undefined;
-      tags: string[];
-    }[]
-  >;
   perProviderWarmModels: Record<
     string, // task
     {
@@ -425,34 +407,11 @@ const DATA: {
   constants: {
     specsHeaders: SPECS_HEADERS,
   },
-  recommendedModels: {},
   perProviderWarmModels: {},
   snippets: {},
   specs: {},
   tips: { linksToTaskPage: {}, listModelsLink: {} },
 };
-
-// For each task, retrieve inference status of all recommended models
-await Promise.all(
-  TASKS.map(async (task) => {
-    await Promise.all(
-      TASKS_DATA[task].models.map(
-        async (model: {
-          id: string;
-          description: string;
-          inference: string | undefined;
-          tags: string[] | undefined;
-        }) => {
-          console.log(`   ⚡ Checking inference status ${model.id}`);
-          let url = `https://huggingface.co/api/models/${model.id}?expand[]=inference&expand[]=tags`;
-          const modelData = await authFetchJson(url);
-          model.inference = modelData.inference;
-          model.tags = modelData.tags;
-        },
-      ),
-    );
-  }),
-);
 
 /// A provider may serve a live model for a task that `@huggingface/inference`
 /// has no snippet helper for. Emitting an `<InferenceSnippet>` for such a combo
@@ -556,13 +515,6 @@ await Promise.all(
   }),
 );
 
-// Filter recommended models (i.e. recommended + warm)
-TASKS.forEach((task) => {
-  DATA.recommendedModels[task] = TASKS_DATA[task].models.filter(
-    (model: { inference: string }) => model.inference === "warm",
-  );
-});
-
 function buildProviderMapping(
   models: {
     modelId: string;
@@ -636,9 +588,6 @@ async function fetchChatCompletion() {
   console.log(
     "   ⚡ Prepare data for chat-completion (conversational text-generation)",
   );
-  DATA.recommendedModels["chat-completion"] = DATA.recommendedModels[
-    "text-generation"
-  ].filter((model) => model.tags?.includes("conversational"));
 
   DATA.perProviderWarmModels["chat-completion"] = await fetchWarmModels(
     "text-generation",
@@ -660,10 +609,6 @@ async function fetchChatCompletion() {
   console.log(
     "   ⚡ Prepare data for chat-completion (conversational image-text-to-text)",
   );
-  DATA.recommendedModels["conversational-image-text-to-text"] =
-    DATA.recommendedModels["image-text-to-text"].filter((model) =>
-      model.tags?.includes("conversational"),
-    );
   DATA.perProviderWarmModels["image-text-to-text"] = await fetchWarmModels(
     "image-text-to-text",
     true,

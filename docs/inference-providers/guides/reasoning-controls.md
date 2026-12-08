@@ -9,7 +9,10 @@ Reasoning models spend extra tokens thinking before they answer. Reasoning contr
 
 - Inference Providers credits: included monthly with PRO, Team and Enterprise, or [purchased](../pricing).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens) with "Make calls to Inference Providers" permission stored in `HF_TOKEN`.
-- A reasoning model: in [`/v1/models`](../hub-api#list-openai-compatible-models), these have a `reasoning` field.
+
+## Available models
+
+Reasoning controls work with reasoning-capable chat models. Browse available models on the [Inference Models page](https://huggingface.co/inference/models), or query [`/v1/models`](../hub-api#list-openai-compatible-models) and look for models with a `reasoning` field (which lists `reasoning.supported_efforts` and whether `reasoning.mandatory` is `true`).
 
 ## Set the reasoning effort
 

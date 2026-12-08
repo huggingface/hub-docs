@@ -7,6 +7,10 @@ When you provide a language model that has been fine-tuned to use tools with fun
 > [!TIP]
 > This guide assumes you have a Hugging Face account and access token. You can create a free account at [huggingface.co](https://huggingface.co) and get your token from your [settings page](https://huggingface.co/settings/tokens).
 
+## Available models
+
+Function calling requires a chat model that supports tool use. Browse available models and check tool-calling support on the [Inference Models page](https://huggingface.co/inference/models?desc_sort=toolCalling).
+
 ## Defining Functions
 
 The first step is implementing the functions you want the model to call. We'll use a simple weather function example that returns the current weather for a given location.
