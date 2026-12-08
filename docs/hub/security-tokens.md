@@ -47,7 +47,7 @@ You can delete and refresh User Access Tokens by clicking on the **Manage** butt
 
 You can link to [huggingface.co/settings/tokens/new](https://huggingface.co/settings/tokens/new) with query parameters that prefill the form. This is useful for docs, apps and agents that need someone to create a token with specific permissions: the person opening the link reviews the prefilled form and clicks **Create token**. Nothing is created until they do.
 
-For example, [this link](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write) prefills a fine-grained token named `bucket-sync` with write access to a single bucket:
+For example, [this link](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write) prefills a fine-grained token named `bucket-sync` with write access to a single bucket (the bucket needs to exist):
 
 ```
 https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write
