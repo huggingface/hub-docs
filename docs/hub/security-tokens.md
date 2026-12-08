@@ -49,15 +49,11 @@ You can link to [huggingface.co/settings/tokens/new](https://huggingface.co/sett
 
 For example, this link prefills a fine-grained token named `bucket-sync` with write access to a single bucket:
 
-```
-https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write
-```
+[https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=bucket-sync&repos=bucket:username/my-bucket&repoPermissions=repo.write)
 
 And this one prefills a token from the **Inference** preset:
 
-```
-https://huggingface.co/settings/tokens/new?preset=inference&displayName=my-app
-```
+[https://huggingface.co/settings/tokens/new?preset=inference&displayName=my-app](https://huggingface.co/settings/tokens/new?preset=inference&displayName=my-app)
 
 The supported parameters are:
 
@@ -75,7 +71,7 @@ The supported parameters are:
 | `repos` | `type:namespace/name`, where `type` is `model`, `dataset`, `space`, `bucket`, `kernel` or `container`. Repeatable, up to 100. | Repositories to scope the token to. Matching is case-insensitive, and repositories you can't access are silently left out. |
 | `repoPermissions` | `repo.content.read`, `repo.access.read`, `discussion.write` or `repo.write`. Repeatable. | Permissions applied to every repository in `repos`. `repo.write` also checks `repo.content.read` and `repo.access.read`. Ignored if `repos` doesn't select any repository. |
 
-Repeat a parameter to pass several values, for example `repos=model:username/model-a&repos=dataset:username/dataset-b`, and URL-encode values that contain special characters. Unknown permission names are ignored, but a malformed `repos` value (an unknown type, a missing `type:` prefix, or more than 100 values) makes the page fail to load. Without a `preset` other than `custom`, any permission, `orgs` or `repos` parameter selects the **Custom** preset.
+Repeat a parameter to pass several values, for example `repos=model:username/model-a&repos=dataset:username/dataset-b`, and URL-encode values that contain special characters. Unknown permission names are ignored, but a malformed `repos` value (an unknown type, a missing `type:` prefix, or more than 100 values) makes the page fail to load. Without a `preset`, any permission, `orgs` or `repos` parameter selects the **Custom** preset.
 
 ## How to use User Access Tokens?
 
