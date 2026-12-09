@@ -6,7 +6,7 @@
 
 ## Getting started with a Custom Domain
 
-Spaces Custom Domain allows you to host your Space on a custom domain of your choosing: `yourdomain.example.com`. The custom domain must be a valid DNS name.
+Spaces Custom Domain allows you to host your Space on a custom domain or subdomain of your choosing: `yourdomain.com` or `sub.yourdomain.io`. The custom domain must be a valid DNS name.
 
 > [!NOTE]
 > Custom domains require your Space to have **public** or **protected** visibility. They are not supported on private Spaces.
@@ -18,12 +18,41 @@ Spaces Custom Domain allows you to host your Space on a custom domain of your ch
 
 ### Setting up your domain
 
-You can submit a custom domain in the settings of your Space, under "Custom Domain". You'll need to add a CNAME record pointing your domain to `hf.space`:
+You can submit a custom domain in the settings of your Space, under "Custom Domain".
 
 <div class="flex justify-center">
     <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/custom-domain-dns_light.png"/>
     <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/custom-domain-dns_dark.png"/>
 </div>
+
+After inputting your custom domain, we will display some instructions that you need to setup on our DNS provider.
+
+For a subdomain such as `www.example.com`, add a CNAME record pointing it to `hf.space`.
+For a root-level domain (also called apex) like `example.com`, read the following section.
+
+#### Host your Space at the root-level
+
+##### Option 1. Point the root domain to `hf.space`
+
+Use an `ALIAS` record (called `ANAME` by some DNS providers) or CNAME flattening at the root (also called the zone apex). Your DNS provider looks up `hf.space` and returns its current IP addresses, so the record follows address changes automatically.
+
+| DNS provider | Record to create for `example.com` |
+| --- | --- |
+| [Cloudflare](https://developers.cloudflare.com/dns/cname-flattening/) | Create a `CNAME` at `@` pointing to `hf.space` and select **DNS only**. Cloudflare flattens the root CNAME. |
+| [DNSimple](https://support.dnsimple.com/articles/alias-record/) | Create an `ALIAS` at the root pointing to `hf.space`. |
+| [Namecheap](https://www.namecheap.com/support/knowledgebase/article.aspx/10128/2237/how-to-create-an-alias-record/) | Create an `ALIAS` at `@` pointing to `hf.space`. Available on BasicDNS, FreeDNS, and PremiumDNS. |
+| [Porkbun](https://kb.porkbun.com/article/85-how-to-connect-your-root-domain-when-your-web-host-wont-provide-an-ip-address) | Select **ALIAS - CNAME flattening**, leave **Host** blank, and enter `hf.space` as the answer. |
+| [Google Cloud DNS](https://docs.cloud.google.com/dns/docs/records-overview#alias_records) | Create an `ALIAS` at the root pointing to `hf.space` using the gcloud CLI or API. This preview feature requires a public zone with DNSSEC disabled. |
+
+##### Option 2. Set A records at the root
+
+If your DNS provider cannot alias the root to an external hostname (AWS Route 53 for instance), set the root's A record to all three IPv4 addresses below. In this example, `@` represents `example.com`.
+
+```dns
+@  IN  A  34.228.148.230
+@  IN  A  52.6.65.23
+@  IN  A  3.219.13.128
+```
 
 ### Verifying your domain
 
@@ -36,7 +65,7 @@ After submission, the request will move to "pending" status:
 
 Once the DNS is properly configured, you'll see a "ready" status confirming the custom domain is active for your Space.
 
-If you've completed all the steps but aren't seeing a "ready" status, you can enter your domain [here](https://toolbox.googleapps.com/apps/dig/#CNAME/) to verify it points to `hf.space`. If it doesn't, please check your domain host to ensure the CNAME record was added correctly.
+If the domain is still pending, [look up your subdomain's CNAME](https://toolbox.googleapps.com/apps/dig/#CNAME/) and check that its target is `hf.space`. For a root domain, [look up its A records](https://toolbox.googleapps.com/apps/dig/#A/) and compare the addresses with the current A records for `hf.space`.
 
 ## Removing a Custom Domain
 
