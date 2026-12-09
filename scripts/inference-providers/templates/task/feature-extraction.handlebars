@@ -1,5 +1,8 @@
 ## Feature Extraction
 
+> [!WARNING]
+> This page is deprecated. For creating and using embeddings, see the [Embeddings guide](https://huggingface.co/docs/inference-providers/guides/embeddings).
+
 Feature extraction is the task of converting a text into a vector (often called "embedding").
 
 Example applications:
@@ -9,15 +12,14 @@ Example applications:
 
 {{{tips.linksToTaskPage.feature-extraction}}}
 
-### Recommended models
-
-{{#each recommendedModels.feature-extraction}}
-- [{{this.id}}](https://huggingface.co/{{this.id}}): {{this.description}}
-{{/each}}
+### Available models
 
 {{{tips.listModelsLink.feature-extraction}}}
 
 ### Using the API
+
+> [!TIP]
+> Any OpenAI client works too, with `POST https://router.huggingface.co/v1/embeddings`. See [Speech and embeddings](../routing#speech-and-embeddings).
 
 {{{snippets.feature-extraction}}}
 

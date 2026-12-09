@@ -114,7 +114,6 @@ Similarly to the [built-in environment variables in Spaces](./spaces-overview#bu
 | `CPU_CORES` | The number of CPU cores allocated to the job. |
 | `MEMORY` | The amount of memory allocated to the job (e.g., `16.0G`). |
 | `HF_NETWORK_GROUP_HOSTNAME` | Hostname resolving to every job in the job's [network group](#network-groups). Only set when the job declares one. |
-| `HF_NETWORK_GROUP_PREFIX` | Prefix to prepend to an alias to get the hostname of the group members claiming it (e.g., `${HF_NETWORK_GROUP_PREFIX}master`). Only set when the job declares a network group. |
 
 Prefer the `HF_JOB_*` names in new code: they are specific to Hugging Face Jobs, while names such as `JOB_ID` are also set by other platforms. `JOB_ID` keeps working.
 
@@ -132,7 +131,7 @@ Jobs also set the following variables so that thread pools match the CPU cores a
 | `OMP_NUM_THREADS`  | Set to `CPU_CORES`. Sets the thread count for OpenMP and dependent libraries such as PyTorch, OpenBLAS (NumPy, SciPy), MKL, or NumExpr. Left unset on GPU and Neuron flavors, where launchers such as `torchrun`, `accelerate launch` and vLLM choose the thread count. |
 | `PYTHON_CPU_COUNT` | Set to `CPU_CORES`. Returned by `os.cpu_count()` and `os.process_cpu_count()` to reflect the cores allocated to the job. Python 3.13+ only: on older versions, read `CPU_CORES` instead.                                                                                |
 
-Every variable in this section except `HF_NETWORK_GROUP_HOSTNAME` and `HF_NETWORK_GROUP_PREFIX` is a default: a value you set in the job's environment variables (`-e`) or secrets (`-s`) replaces it.
+Every variable in this section except `HF_NETWORK_GROUP_HOSTNAME` is a default: a value you set in the job's environment variables (`-e`) or secrets (`-s`) replaces it.
 
 ### User-defined environment variables
 
@@ -256,38 +255,21 @@ Here is another example to run a fine-tuning script like [trl/scripts/sft.py](ht
 > [!TIP]
 > For comprehensive guidance on running model training jobs with TRL on Hugging Face infrastructure, check out the [TRL Jobs Training documentation](https://huggingface.co/docs/trl/main/en/jobs_training). It covers fine-tuning recipes, hardware selection, and best practices for training models efficiently.
 
-See the list of available `--flavor` options using the `hf jobs hardware` command (default is `cpu-basic`):
+See the list of `--flavor` options, pricing, and current availability using `hf jobs hardware` (default is `cpu-basic`; see [Pricing and Billing](./jobs-pricing) for the full hardware table):
 
 ```bash
 >>> hf jobs hardware
-name             pretty name             cpu       ram      storage   accelerator               cost/min  cost/hour
-cpu-basic        CPU Basic               2 vCPU    16 GB    50 GB                               $0.0002   $0.01
-cpu-upgrade      CPU Upgrade             8 vCPU    32 GB    50 GB                               $0.0005   $0.03
-cpu-performance  CPU Performance         32 vCPU   256 GB   1024 GB                             $0.0317   $1.90
-cpu-xl           CPU XL                  16 vCPU   124 GB   1000 GB                             $0.0167   $1.00
-t4-small         Nvidia T4 - small       4 vCPU    15 GB    50 GB     1x T4 (16 GB)             $0.0067   $0.40
-t4-medium        Nvidia T4 - medium      8 vCPU    30 GB    100 GB    1x T4 (16 GB)             $0.0100   $0.60
-a10g-small       Nvidia A10G - small     4 vCPU    15 GB    110 GB    1x A10G (24 GB)           $0.0167   $1.00
-a10g-large       Nvidia A10G - large     12 vCPU   46 GB    200 GB    1x A10G (24 GB)           $0.0250   $1.50
-a10g-largex2     2x Nvidia A10G - large  24 vCPU   92 GB    1000 GB   2x A10G (48 GB)           $0.0500   $3.00
-a10g-largex4     4x Nvidia A10G - large  48 vCPU   184 GB   2000 GB   4x A10G (96 GB)           $0.0833   $5.00
-a100-large       Nvidia A100 - large     12 vCPU   142 GB   1000 GB   1x A100 (80 GB)           $0.0417   $2.50
-a100x4           4x Nvidia A100          48 vCPU   568 GB   4000 GB   4x A100 (320 GB)          $0.1667   $10.00
-a100x8           8x Nvidia A100          96 vCPU   1136 GB  8000 GB   8x A100 (640 GB)          $0.3333   $20.00
-h200             Nvidia H200             23 vCPU   256 GB   3000 GB   1x H200 (141 GB)          $0.0833   $5.00
-h200x2           Nvidia H200             46 vCPU   512 GB   6000 GB   2x H200 (282 GB)          $0.1667   $10.00
-h200x4           Nvidia H200             92 vCPU   1024 GB  12000 GB  4x H200 (564 GB)          $0.3333   $20.00
-h200x8           Nvidia H200             184 vCPU  2048 GB  24000 GB  8x H200 (1128 GB)         $0.6667   $40.00
-rtx-pro-6000     Nvidia RTX PRO 6000     23 vCPU   256 GB   475 GB    1x RTX PRO 6000 (96 GB)   $0.0458   $2.75
-rtx-pro-6000x2   Nvidia RTX PRO 6000     46 vCPU   512 GB   950 GB    2x RTX PRO 6000 (192 GB)  $0.0917   $5.50
-rtx-pro-6000x4   Nvidia RTX PRO 6000     92 vCPU   1024 GB  1900 GB   4x RTX PRO 6000 (384 GB)  $0.1833   $11.00
-rtx-pro-6000x8   Nvidia RTX PRO 6000     184 vCPU  2048 GB  3800 GB   8x RTX PRO 6000 (768 GB)  $0.3667   $22.00
-l4x1             1x Nvidia L4            8 vCPU    30 GB    400 GB    1x L4 (24 GB)             $0.0133   $0.80
-l4x4             4x Nvidia L4            48 vCPU   186 GB   3200 GB   4x L4 (96 GB)             $0.0633   $3.80
-l40sx1           1x Nvidia L40S          8 vCPU    62 GB    380 GB    1x L40S (48 GB)           $0.0300   $1.80
-l40sx4           4x Nvidia L40S          48 vCPU   382 GB   3200 GB   4x L40S (192 GB)          $0.1383   $8.30
-l40sx8           8x Nvidia L40S          192 vCPU  1534 GB  6500 GB   8x L40S (384 GB)          $0.3917   $23.50
+NAME            PRETTY NAME            CPU      RAM     STORAGE  ACCELERATOR              COST/MIN COST/HOUR AVAILABILITY
+--------------- ---------------------- -------- ------- -------- ------------------------ -------- --------- ------------
+cpu-basic       CPU Basic              2 vCPU   16 GB   50 GB                             $0.0002  $0.01     available
+a10g-small      Nvidia A10G - small    4 vCPU   15 GB   110 GB   1x A10G (24 GB)          $0.0167  $1.00     available
+a100-large      Nvidia A100 - large    12 vCPU  142 GB  1000 GB  1x A100 (80 GB)          $0.0417  $2.50     available
+h200            Nvidia H200            23 vCPU  256 GB  3000 GB  1x H200 (141 GB)         $0.0833  $5.00     available
+l4x1            1x Nvidia L4           8 vCPU   30 GB   400 GB   1x L4 (24 GB)            $0.0133  $0.80     low
+...
 ```
+
+`hf jobs hardware` (and `list_jobs_hardware()` in Python) reports each flavor's current availability: `available`, `low` (a Job may wait longer for hardware), or `not_available`. Availability changes with demand, so run the command to check live capacity.
 
 ## Expose Ports
 
@@ -407,7 +389,7 @@ Use `-R` (remote forwarding) to let the Job access a service running on your mac
 
 ## Network groups
 
-Jobs can join a network group using `--network-group <name>` (CLI) or `network_group="<name>"` (Python API). Jobs in the same namespace and resource group sharing a group can reach each other on every port: `HF_NETWORK_GROUP_HOSTNAME` resolves to every member, and `${HF_NETWORK_GROUP_PREFIX}<alias>` to the members that claimed an alias with `--network-alias <alias>` (CLI) or `network_aliases=[<alias>]` (Python API).
+Jobs can join a network group using `--network-group <name>` (CLI) or `network_group="<name>"` (Python API). Jobs in the same namespace and resource group sharing a group can reach each other on every port: `HF_NETWORK_GROUP_HOSTNAME` resolves to every member, and `<alias>` to the members that claimed an alias with `--network-alias <alias>` (CLI) or `network_aliases=[<alias>]` (Python API).
 
 This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before they are ready, so connect with retries. Group names and aliases are lowercase alphanumerics and dashes, 46 and 34 characters max; a job's aliases must be unique.
 
@@ -418,7 +400,7 @@ This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before 
 >>> hf jobs run --detach --network-group train --network-alias master python:3.12 python -m http.server 8000
 
 # Start a client in the same group
->>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'
+>>> hf jobs run --detach --network-group train python:3.12 sh -c 'curl --retry 10 --retry-connrefused "http://master:8000/"'
 ```
 
 ### Python
@@ -433,12 +415,12 @@ This works on `hf jobs run` and `hf jobs uv run`. Members are resolvable before 
 ... )
 >>> client = run_job(
 ...     image="python:3.12",
-...     command=["sh", "-c", 'curl --retry 10 --retry-connrefused "http://${HF_NETWORK_GROUP_PREFIX}master:8000/"'],
+...     command=["curl", "--retry", "10", "--retry-connrefused", "http://master:8000/"],
 ...     network_group="train",
 ... )
 ```
 
-Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master_addr "${HF_NETWORK_GROUP_PREFIX}master"`.
+Multi-node training frameworks can use an alias as the rendezvous host, e.g. `torchrun --master_addr master`. See [Multi-node training](./jobs-training#multi-node-training) for a worked HSDP example.
 
 ## Timeout
 

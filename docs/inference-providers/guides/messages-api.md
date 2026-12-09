@@ -7,6 +7,10 @@ The Messages API (from Anthropic) lets you call Inference Providers with the Ant
 - A Hugging Face account with compute credits (purchased, or included with PRO, Team, or Enterprise).
 - A fine-grained [Hugging Face token](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained) with the "Make calls to Inference Providers" permission, stored in `HF_TOKEN`.
 
+## Available models
+
+The Messages API works with any chat model served on Inference Providers. Browse available models on the [Inference Models page](https://huggingface.co/inference/models).
+
 ## Use it with Claude Code
 
 Claude Code talks to the Messages API, so any chat model on Inference Providers can back it. See [Claude Code](../integrations/claude-code) for the setup.

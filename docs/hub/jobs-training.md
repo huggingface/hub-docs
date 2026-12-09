@@ -42,7 +42,7 @@ The command above has five parts, and every command on this page has the same on
   ```
 
   `uv run` installs dependencies from `pyproject.toml` or the script's header, and local imports and relative paths work unchanged. See [Local directories](./jobs-configuration#local-directories).
-- **Code that needs system packages or a CUDA toolkit.** Build an image once, push it to a public [Container Repo](./containers), and run it with `hf jobs run`. See [Host your own image](./jobs-images#host-your-own-image).
+- **Code that needs system packages or a CUDA toolkit.** Build an image once, push it to a public or private [Container Repo](./containers), and run it with `hf jobs run`. See [Host your own image](./jobs-images#host-your-own-image).
 
 A script can also carry its own launch config in a `[tool.hf-jobs]` table in the script header, as the TRL section shows. See [Define the launch config in the script](./jobs-configuration#define-the-launch-config-in-the-script). The same commands are available from Python as `run_uv_job()` and `run_job()`, covered in [Configuration](./jobs-configuration).
 
@@ -196,6 +196,67 @@ hf jobs uv run --flavor a10g-small --timeout 30m -s HF_TOKEN -- \
 ```
 
 This finishes in about five minutes and pushes the LoRA. Raise `--max_train_steps` for a real run; the [FLUX.2 README](https://github.com/huggingface/diffusers/blob/main/examples/dreambooth/README_flux2.md) uses 500. The other READMEs in that folder cover the remaining models and their memory options. Check the top of a script for a `# /// script` block: scripts without one, such as the SDXL script, need their dependencies passed with `--with`.
+
+## Multi-node training
+
+You can scale training across multiple Jobs by putting them in the same [network group](./jobs-configuration#network-groups) and launching `torchrun` with **Hybrid Sharded Data Parallel (HSDP)** and gradient accumulation.
+
+HSDP matches how multi-node Jobs are connected: each Job shards weights across its local GPUs over fast intra-node links, and replicates across Jobs so only a single gradient all-reduce crosses the network at the end of each gradient-accumulation step. That keeps multi-node scaling fast without custom networking or pipeline parallelism — on a 2-node `rtx-pro-6000x2` `Qwen/Qwen3-8B` SFT run (`gradient_accumulation_steps=8`), HSDP runs ~10× faster than plain FSDP across the same 4 GPUs (16.4 s vs 163 s per step) with identical loss.
+
+Configure it in Transformers / TRL with three settings:
+
+- `fsdp_size`: GPUs per Job (`LOCAL_WORLD_SIZE`), keeping parameter sharding inside each node.
+- `dp_replicate_size`: number of Jobs, replicating across nodes.
+- `gradient_accumulation_steps > 1`: Transformers `Trainer` defers the cross-node gradient all-reduce until the final micro-batch of each step.
+
+```python
+import os
+import torch
+from transformers import DistributedConfig
+from trl import SFTConfig
+
+local_gpus = int(os.environ["LOCAL_WORLD_SIZE"])
+nnodes = int(os.environ["WORLD_SIZE"]) // local_gpus
+
+args = SFTConfig(
+    output_dir="out",
+    model_init_kwargs={
+        "dtype": torch.bfloat16,
+        "distributed_config": DistributedConfig(
+            fsdp_size=local_gpus,
+            dp_replicate_size=nnodes,
+        ),
+    },
+    gradient_accumulation_steps=8,
+    save_only_model=True,
+    ...
+)
+```
+
+Launch one Job per node in the same `--network-group`, give node 0 `--network-alias master`, and point `torchrun` at `master`:
+
+```bash
+# Node 0 (master)
+hf jobs run -d --flavor rtx-pro-6000x2 --timeout 1h -s HF_TOKEN \
+  --network-group hsdp-run --network-alias master \
+  -v ./my-project:/code ghcr.io/astral-sh/uv:python3.12-bookworm -- \
+  uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
+    torchrun --nnodes=2 --nproc_per_node=2 --node_rank=0 \
+    --master_addr=master --master_port=29500 /code/train.py
+
+# Node 1 (worker)
+hf jobs run -d --flavor rtx-pro-6000x2 --timeout 1h -s HF_TOKEN \
+  --network-group hsdp-run \
+  -v ./my-project:/code ghcr.io/astral-sh/uv:python3.12-bookworm -- \
+  uv run --no-project --with torch --with transformers --with trl --with datasets --with accelerate \
+    torchrun --nnodes=2 --nproc_per_node=2 --node_rank=1 \
+    --master_addr=master --master_port=29500 /code/train.py
+```
+
+> [!TIP]
+> Use `--node_rank` and `--master_addr=master` (as above) rather than `--rdzv_backend=c10d`, which advertises raw container hostnames instead of network-group aliases.
+
+See the [Transformers FSDP2 guide](https://huggingface.co/docs/transformers/fsdp) for more on sharding options.
 
 ## Going further
 
