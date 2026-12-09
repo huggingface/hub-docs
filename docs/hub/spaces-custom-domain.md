@@ -51,9 +51,6 @@ If your DNS provider cannot alias the root to an external hostname (AWS Route 53
 @  IN  A  3.219.13.128
 ```
 
-> [!WARNING]
-> These IP addresses can change over time. Run `dig +short hf.space A` to check the current values before setup. If they change later, update your A records to keep your Space reachable.
-
 ### Verifying your domain
 
 After submission, the request will move to "pending" status:
