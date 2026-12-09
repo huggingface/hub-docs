@@ -41,8 +41,6 @@ Poll result: GET https://microsoft-trellis-2.hf.space/gradio_api/call/{endpoint}
 File inputs: POST https://microsoft-trellis-2.hf.space/gradio_api/upload -F "files=@file.ext", use as: {"path": "<returned-path>", "meta": {"_type": "gradio.FileData"}, "orig_name": "file.ext"}
 ```
 
-The `ZeroGPU:` line only appears for Spaces running on ZeroGPU, and private Spaces get an extra `Private Space: the token is required.` line.
-
 ## File inputs
 
 When an endpoint takes a file (image, audio, video, etc.), upload it first and reference the returned path in your call. Upload to `/gradio_api/upload` and reuse the path it returns:
@@ -66,7 +64,7 @@ Inputs that accept a public URL (rather than an uploaded file) can be passed dir
 
 Most popular Spaces run on [ZeroGPU](./spaces-zerogpu), which uses the caller's daily quota. Agents should always pass an `$HF_TOKEN` so calls are billed to your account rather than a throttled anonymous pool. The same token is also required for private Spaces. Create one at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) (the `agents.md` instructions link to this page directly).
 
-Send the token in the `X-HF-Authorization` header rather than `Authorization`. Hugging Face reads it to grant access to private Spaces and to use your ZeroGPU quota, but does not pass it on to the Space's own code, so your token is not exposed to the Space. This is the same header `gradio_client` uses.
+Send the token in the `X-HF-Authorization` header rather than `Authorization`. Hugging Face reads it to grant access to private Spaces and to use your ZeroGPU quota, but does not pass it on to the Space's own code, so your token is not exposed to the Space. 
 
 ```bash
 curl -H "X-HF-Authorization: Bearer $HF_TOKEN" \
