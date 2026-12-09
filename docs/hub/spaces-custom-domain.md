@@ -46,9 +46,9 @@ Use an `ALIAS` record (called `ANAME` by some DNS providers) or CNAME flattening
 If your DNS provider cannot alias the root to an external hostname (AWS Route 53 for instance), set the root's A record to all three IPv4 addresses below. In this example, `@` represents `example.com`.
 
 ```dns
-@  IN  A  44.218.40.212
-@  IN  A  44.195.52.237
-@  IN  A  44.223.168.227
+@  IN  A  34.228.148.230
+@  IN  A  52.6.65.23
+@  IN  A  3.219.13.128
 ```
 
 > [!WARNING]
