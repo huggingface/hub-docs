@@ -18,16 +18,19 @@ Spaces Custom Domain allows you to host your Space on a custom domain or subdoma
 
 ### Setting up your domain
 
-You can submit a custom domain in the settings of your Space, under "Custom Domain". For a subdomain such as `www.example.com`, add a CNAME record pointing it to `hf.space`.
+You can submit a custom domain in the settings of your Space, under "Custom Domain".
 
 <div class="flex justify-center">
     <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/custom-domain-dns_light.png"/>
     <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/custom-domain-dns_dark.png"/>
 </div>
 
-#### Host your Space at the root-level
+After inputting your custom domain, we will display some instructions that you need to setup on our DNS provider.
 
-To serve your Space at `https://example.com`, enter `example.com` under **Custom Domain** in your Space settings. Then choose one of the following options at your DNS provider.
+For a subdomain such as `www.example.com`, add a CNAME record pointing it to `hf.space`.
+For a root-level domain (also called apex) like `example.com`, read the following section.
+
+#### Host your Space at the root-level
 
 ##### Option 1. Point the root domain to `hf.space`
 
