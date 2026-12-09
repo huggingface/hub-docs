@@ -15,7 +15,7 @@ Text-to-image models generate images from natural language prompts. With Inferen
 
 Browse all currently supported models on the [Text-to-Image models page](https://huggingface.co/models?pipeline_tag=text-to-image&inference_provider=all&sort=trending), or list them from the terminal with `hf models ls --warm --pipeline-tag text-to-image --sort trending_score`.
 
-Models trade off image quality, prompt adherence, and speed. For example, `black-forest-labs/FLUX.1-dev` (used below) produces high-detail images, while `black-forest-labs/FLUX.1-schnell` and `Tongyi-MAI/Z-Image-Turbo` generate images in fewer steps for faster, lower-cost requests. Compare the model cards to pick one for your use case.
+Models trade off image quality, prompt adherence, and speed. Compare the model cards to pick one for your use case.
 
 ## Generate an image
 
@@ -130,7 +130,7 @@ client = InferenceClient(
 ## Tips and limitations
 
 - **Be descriptive.** Specify the subject, style, lighting, and composition rather than relying on a few keywords.
-- **Check aspect ratio and step limits.** Some models restrict `width` and `height` to multiples of 8 or 16, or work best with a fixed step count (for example, 4 steps for `FLUX.1-schnell`).
+- **Check aspect ratio and step limits.** Some models restrict `width` and `height` to multiples of 8 or 16, or work best with a specific step count (especially distilled or turbo models).
 - **Use `extra_body` for provider-specific options.** In Python, pass provider-specific fields that are not standard arguments via `extra_body={...}`.
 - **Check usage rights.** Confirm that the model's license permits your intended use, especially for commercial outputs.
 

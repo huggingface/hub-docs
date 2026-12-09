@@ -15,7 +15,7 @@ Text-to-video models generate short video clips from natural language prompts. W
 
 Browse all currently supported models on the [Text-to-Video models page](https://huggingface.co/models?pipeline_tag=text-to-video&inference_provider=all&sort=trending), or list them from the terminal with `hf models ls --warm --pipeline-tag text-to-video --sort trending_score`.
 
-Models differ in visual quality, motion fidelity, clip length, and generation speed. For example, `Wan-AI/Wan2.2-TI2V-5B` (used below) is a fast, lightweight option, while larger models like `Wan-AI/Wan2.2-T2V-A14B` and `tencent/HunyuanVideo` trade higher latency and cost for richer detail and motion. Compare the model cards to pick one for your use case.
+Models differ in visual quality, motion fidelity, clip length, and generation speed. Compare the model cards to pick one for your use case.
 
 ## Generate a video
 
