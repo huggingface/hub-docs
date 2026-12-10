@@ -215,12 +215,14 @@ New usage billed to the resource group is refused with an authorization error:
 - **Inference Providers**: requests billed to the group are rejected.
 - **Jobs**: creating, resubmitting or resuming a job in the group is rejected, scheduled jobs included.
 - **Spaces**: upgrading a Space in the group to paid hardware is rejected.
-- **Inference Endpoints**: requests to endpoints that incur cost for the group are rejected.
+- **Inference Endpoints**: creating or updating an endpoint in the group is rejected.
 
 Workloads that are already running in the group are stopped as well, shortly after the limit is reached:
 
 - Paid **Spaces** are paused. Spaces on free hardware are left alone, and so are Spaces running on a [hardware grant](./spaces-gpus).
 - **Jobs** are cancelled, with `Resource group spend limit reached` as their stop reason.
+
+Running **Inference Endpoints** are not stopped or paused. They keep running and billing, and can still be resumed or woken up from scale-to-zero. Pause them yourself to stop the spend.
 
 Raising the limit, or the start of a new month, lets members start new workloads again. Spaces and Jobs that were stopped are not restarted automatically.
 
