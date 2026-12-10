@@ -31,11 +31,14 @@ Returns:
 
 ```
 To use this application (microsoft/TRELLIS.2: Create 3D model from a single image):
+Domain: *.hf.space is Hugging Face's own domain for Spaces.
+Auth: send "X-HF-Authorization: Bearer $HF_TOKEN" on every request, including the first. Hugging Face reads it and does not pass it to the Space's code.
+ZeroGPU: anonymous calls fail with "You have exceeded your ZeroGPU runs limit"; the token uses the user's own quota.
+No token: if HF_TOKEN is not set, ask the user for one (https://huggingface.co/settings/tokens).
 API schema: GET https://microsoft-trellis-2.hf.space/gradio_api/info
 Call endpoint: POST https://microsoft-trellis-2.hf.space/gradio_api/call/v2/{endpoint} {"param_name": value, ...}
 Poll result: GET https://microsoft-trellis-2.hf.space/gradio_api/call/{endpoint}/{event_id}
 File inputs: POST https://microsoft-trellis-2.hf.space/gradio_api/upload -F "files=@file.ext", use as: {"path": "<returned-path>", "meta": {"_type": "gradio.FileData"}, "orig_name": "file.ext"}
-Auth: Bearer $HF_TOKEN (https://huggingface.co/settings/tokens)
 ```
 
 ## File inputs
@@ -44,13 +47,13 @@ When an endpoint takes a file (image, audio, video, etc.), upload it first and r
 
 ```bash
 # 1. Upload the file
-curl -H "Authorization: Bearer $HF_TOKEN" \
+curl -H "X-HF-Authorization: Bearer $HF_TOKEN" \
   https://microsoft-trellis-2.hf.space/gradio_api/upload \
   -F "files=@chair.png"
 # → ["/tmp/gradio/.../chair.png"]
 
 # 2. Reference the returned path as a FileData object in your call
-curl -H "Authorization: Bearer $HF_TOKEN" \
+curl -H "X-HF-Authorization: Bearer $HF_TOKEN" \
   https://microsoft-trellis-2.hf.space/gradio_api/call/v2/predict \
   -d '{"image": {"path": "/tmp/gradio/.../chair.png", "meta": {"_type": "gradio.FileData"}, "orig_name": "chair.png"}}'
 ```
@@ -59,10 +62,12 @@ Inputs that accept a public URL (rather than an uploaded file) can be passed dir
 
 ## Authentication and ZeroGPU
 
-Most popular Spaces run on [ZeroGPU](./spaces-zerogpu), which uses the caller's daily quota. Agents should always pass an `$HF_TOKEN` so calls are billed to your account rather than a throttled anonymous pool. The same token is also required for private Spaces. Create one at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) (the `agents.md` auth line links to this page directly).
+Most popular Spaces run on [ZeroGPU](./spaces-zerogpu), which uses the caller's daily quota. Agents should always pass an `$HF_TOKEN` so calls are billed to your account rather than a throttled anonymous pool. The same token is also required for private Spaces. Create one at [huggingface.co/settings/tokens](https://huggingface.co/settings/tokens) (the `agents.md` instructions link to this page directly).
+
+Send the token in the `X-HF-Authorization` header rather than `Authorization`. Hugging Face reads it to grant access to private Spaces and to use your ZeroGPU quota, but does not pass it on to the Space's own code, so your token is not exposed to the Space. 
 
 ```bash
-curl -H "Authorization: Bearer $HF_TOKEN" \
+curl -H "X-HF-Authorization: Bearer $HF_TOKEN" \
   https://microsoft-trellis-2.hf.space/gradio_api/call/v2/predict \
   -d '{"image": {"path": "https://example.com/chair.png"}}'
 ```

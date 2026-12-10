@@ -36,9 +36,9 @@
     title: Prompt Caching
   - local: guides/embeddings
     title: Embeddings
-  - local: tasks/text-to-image
+  - local: guides/text-to-image
     title: Text to Image
-  - local: tasks/text-to-video
+  - local: guides/text-to-video
     title: Text to Video
   - local: guides/speech-to-text
     title: Speech to Text
@@ -75,6 +75,10 @@
       title: Text Classification
     - local: tasks/text-generation
       title: Text Generation
+    - local: tasks/text-to-image
+      title: Text to Image
+    - local: tasks/text-to-video
+      title: Text to Video
     - local: tasks/token-classification
       title: Token Classification
     - local: tasks/translation
