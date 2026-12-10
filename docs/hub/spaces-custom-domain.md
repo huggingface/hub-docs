@@ -16,7 +16,7 @@ Spaces Custom Domain allows you to host your Space on a custom domain or subdoma
     <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/custom-domain-feature_dark.png"/>
 </div>
 
-### Setting up your domain
+## Setting up your domain
 
 You can submit a custom domain in the settings of your Space, under "Custom Domain".
 
@@ -30,9 +30,9 @@ After inputting your custom domain, we will display some instructions that you n
 For a subdomain such as `www.example.com`, add a CNAME record pointing it to `hf.space`.
 For a root-level domain (also called apex) like `example.com`, read the following section.
 
-#### Host your Space at the root-level
+### Host your Space at the root-level
 
-##### Option 1. Point the root domain to `hf.space`
+#### Option 1. Point the root domain to `hf.space`
 
 Use an `ALIAS` record (called `ANAME` by some DNS providers) or CNAME flattening at the root (also called the zone apex). Your DNS provider looks up `hf.space` and returns its current IP addresses, so the record follows address changes automatically.
 
@@ -44,7 +44,7 @@ Use an `ALIAS` record (called `ANAME` by some DNS providers) or CNAME flattening
 | [Porkbun](https://kb.porkbun.com/article/85-how-to-connect-your-root-domain-when-your-web-host-wont-provide-an-ip-address) | Select **ALIAS - CNAME flattening**, leave **Host** blank, and enter `hf.space` as the answer. |
 | [Google Cloud DNS](https://docs.cloud.google.com/dns/docs/records-overview#alias_records) | Create an `ALIAS` at the root pointing to `hf.space` using the gcloud CLI or API. This preview feature requires a public zone with DNSSEC disabled. |
 
-##### Option 2. Set A records at the root
+#### Option 2. Set A records at the root
 
 If your DNS provider cannot alias the root to an external hostname (AWS Route 53 for instance), set the root's A record to all three IPv4 addresses below. In this example, `@` represents `example.com`.
 
