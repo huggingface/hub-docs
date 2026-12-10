@@ -96,7 +96,7 @@ export ANTHROPIC_CUSTOM_HEADERS="X-HF-Bill-To: your-org-name"
 claude
 ```
 
-Replace `your-org-name` with the name of the organization you want to bill to. The org must be a Team or Enterprise org that you're a member of.
+Replace `your-org-name` with the name of the organization you want to bill to. The organization must be a Team or Enterprise organization you belong to. See [Organization Billing](../pricing#billing-for-team-and-enterprise-organizations) for more details.
 
 ## Resources
 

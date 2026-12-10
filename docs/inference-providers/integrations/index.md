@@ -25,7 +25,7 @@ This table lists _some_ tools, libraries, and applications that work with Huggin
 | [GitHub Copilot Chat](https://docs.github.com/en/copilot)          | AI pair programmer in VS Code                                           | [Getting started](./vscode)                                                                                                                        |
 | [fast-agent](https://fast-agent.ai/)                               | Flexible framework building MCP/ACP powered Agents, Workflows and evals | [Official docs](https://fast-agent.ai/models/llm_providers/#hugging-face)                                                                          |
 | [Haystack](https://haystack.deepset.ai/)                           | Open-source LLM framework for building production applications          | [Official docs](https://docs.haystack.deepset.ai/docs/huggingfaceapichatgenerator)                                                                |
-| [Inspect](https://inspect.aisi.org.uk/)                            | AI safety and evaluation framework                                      | [Official docs](https://inspect.aisi.org.uk/providers.html#hugging-face)                                                                           |
+| [Inspect](https://inspect.aisi.org.uk/)                            | AI safety and evaluation framework                                      | [Official docs](https://inspect.aisi.org.uk/providers.html#hugging-face), [Tutorial](../guides/evaluation-inspect-ai)                              |
 | [LangChain](https://www.langchain.com/)                            | LLM application framework                                               | [Official docs](https://docs.langchain.com/oss/python/integrations/providers/huggingface#huggingfaceendpoint)                                      |
 | [LiteLLM](https://www.litellm.ai/)                                 | Unified interface for 100+ LLMs                                         | [Official docs](https://docs.litellm.ai/docs/providers/huggingface)                                                                               |
 | [LlamaIndex](https://www.llamaindex.ai/)                           | Data framework for LLM applications                                     | [Official docs](https://developers.llamaindex.ai/python/examples/llm/huggingface/#use-a-model-via-inference-providers)                            |
@@ -65,7 +65,7 @@ AI-powered coding assistants and development environments.
 
 Tools for assessing and ensuring AI safety and performance.
 
-- [Inspect](https://inspect.aisi.org.uk/) - AI safety and evaluation framework ([Official docs](https://inspect.aisi.org.uk/providers.html#hugging-face))
+- [Inspect](https://inspect.aisi.org.uk/) - AI safety and evaluation framework ([Official docs](https://inspect.aisi.org.uk/providers.html#hugging-face), [Tutorial](../guides/evaluation-inspect-ai))
 
 ### LLM Frameworks
 
@@ -90,6 +90,6 @@ Tools for creating synthetic datasets.
 
 If a tool doesn't have explicit support for Inference Providers, it's often still compatible via its OpenAI-compatible API. Check your tool's documentation to see if it can be pointed at a custom endpoint.
 
-<!-- ## Add Your Integration
+## Add Your Integration
 
-Building something with Inference Providers? [Let us know](./adding-integration) and we'll add it to the list. -->
+Building something with Inference Providers? [Let us know](./adding-integration) and we'll add it to the list.

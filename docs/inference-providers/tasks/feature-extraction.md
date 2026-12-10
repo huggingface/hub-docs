@@ -9,10 +9,12 @@ For more details, check out:
   - curl: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/curl.ts
   - python: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/python.ts
   - javascript: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/js.ts
-- the "tasks" content for recommended models: https://huggingface.co/api/tasks
 --->
 
 ## Feature Extraction
+
+> [!WARNING]
+> This page is deprecated. For creating and using embeddings, see the [Embeddings guide](https://huggingface.co/docs/inference-providers/guides/embeddings).
 
 Feature extraction is the task of converting a text into a vector (often called "embedding").
 
@@ -25,17 +27,18 @@ Example applications:
 > For more details about the `feature-extraction` task, check out its [dedicated page](https://huggingface.co/tasks/feature-extraction)! You will find examples and related materials.
 
 
-### Recommended models
+### Available models
 
-- [thenlper/gte-large](https://huggingface.co/thenlper/gte-large): A powerful feature extraction model for natural language processing tasks.
-
-Explore all available models and find the one that suits you best [here](https://huggingface.co/models?inference=warm&pipeline_tag=feature-extraction&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
+Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag=feature-extraction&inference_provider=all&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
 ```bash
 hf models ls --warm --pipeline-tag feature-extraction --sort trending_score
 ```
 
 ### Using the API
+
+> [!TIP]
+> Any OpenAI client works too, with `POST https://router.huggingface.co/v1/embeddings`. See [Speech and embeddings](../routing#speech-and-embeddings).
 
 
 <InferenceSnippet
@@ -51,7 +54,7 @@ hf models ls --warm --pipeline-tag feature-extraction --sort trending_score
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 
 | Payload |  |  |
@@ -67,7 +70,7 @@ hf models ls --warm --pipeline-tag feature-extraction --sort trending_score
 
 #### Response
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **(array)** | _array[]_ | Output is an array of arrays. |
 

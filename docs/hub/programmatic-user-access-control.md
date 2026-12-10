@@ -7,6 +7,7 @@ This guide describes how to manage organization member roles and resource group 
 - [Change member role via API](#change-member-role-via-api) — Set a member's org role and resource group assignments (one member per request).
 - [Resource Groups API](#resource-groups-api) — List resource groups and add users to them.
 - [Configure auto-join via API](#configure-auto-join-via-api) — Enable or disable auto-join on a Resource Group.
+- [Link SCIM groups to Resource Groups via API](#link-scim-groups-to-resource-groups-via-api) — Link or unlink a SCIM group and a Resource Group.
 - [Invite external collaborators via API](#invite-external-collaborators-via-api) — Invite users from outside the organization into a Resource Group.
 - [Change member account type via API](#change-member-account-type-via-api) — Convert a member into an external collaborator, or back.
 
@@ -469,6 +470,60 @@ Content-Type: application/json
 
 > [!NOTE]
 > Disabling auto-join does **not** remove members who were previously auto-joined. It only stops future org members from being added automatically. Existing members remain in the Resource Group.
+
+## Link SCIM groups to Resource Groups via API
+
+If your organization uses [SCIM group provisioning](./enterprise-scim#group-provisioning), you can link SCIM groups to Resource Groups with an access token instead of the **SSO → SCIM** settings page. Requires the **Admin** role in the organization, and a token with the `org.write` permission on it (a fine-grained token scoped to the organization, or a `write` token). [Service account](./enterprise-service-accounts) tokens with `org.write` also work. Both endpoints are also documented in the OpenAPI reference: <a href="https://huggingface.co/spaces/huggingface/openapi#tag/resource-groups/PUT/api/organizations/%7Bname%7D/scim-groups/%7BgroupId%7D/resource-groups/%7BresourceGroupId%7D">Link SCIM group</a> and <a href="https://huggingface.co/spaces/huggingface/openapi#tag/resource-groups/DELETE/api/organizations/%7Bname%7D/scim-groups/%7BgroupId%7D/resource-groups/%7BresourceGroupId%7D">Unlink SCIM group</a>.
+
+**Link a SCIM group, or change the role of an existing link**
+
+```http
+PUT /api/organizations/{org_name}/scim-groups/{scim_group_id}/resource-groups/{resource_group_id}
+Authorization: Bearer <your_access_token>
+Content-Type: application/json
+
+{
+  "role": "write"
+}
+```
+
+- **Path parameters**
+  - `org_name`: Organization slug (e.g. `my-org`).
+  - `scim_group_id`: The SCIM group's ID, as returned in the `id` field by the SCIM `/Groups` endpoints.
+  - `resource_group_id`: The Resource Group's ID (24-character hex string; get IDs from the [list resource groups endpoint](#list-resource-groups)).
+- **Body**
+  - `role`: The role that members of the SCIM group get in the Resource Group. One of `"no_access"`, `"read"`, `"contributor"`, `"write"`, `"admin"`, or `"inherit"`.
+
+When the link is new, current members of the SCIM group are added to the Resource Group, which then stays in sync with the SCIM group. The Resource Group must have auto-join disabled, and must have no members the first time it's linked to a SCIM group. If the link already exists, the request updates its role. Members whose role was [changed manually](./enterprise-scim#scim-managed-resource-groups) keep it.
+
+**Unlink a SCIM group**
+
+```http
+DELETE /api/organizations/{org_name}/scim-groups/{scim_group_id}/resource-groups/{resource_group_id}
+Authorization: Bearer <your_access_token>
+```
+
+Members of the SCIM group are removed from the Resource Group, unless another linked SCIM group still includes them. Those members get the highest role from their remaining links, unless their role was changed manually.
+
+**Example (curl)**
+
+```bash
+curl -s -X PUT \
+  -H "Authorization: Bearer $HF_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"role": "write"}' \
+  "https://huggingface.co/api/organizations/my-org/scim-groups/$SCIM_GROUP_ID/resource-groups/507f1f77bcf86cd799439011"
+```
+
+Both endpoints return the Resource Groups linked to the SCIM group after the change, as a list of `{ "id": ..., "role": ... }` objects (empty if none are left).
+
+**Typical errors:**
+
+- `400` — Invalid `role`, or the Resource Group has auto-join enabled, or it has members and isn't linked to a SCIM group yet.
+- `402` — Organization is not on a Plus, Enterprise, or Academia plan.
+- `403` — Not allowed (e.g. you aren't an org admin, or the token lacks `org.write`).
+- `404` — The SCIM group or Resource Group doesn't exist, or (for `DELETE`) the two aren't linked.
+- `409` — The SCIM group's links were changed by another request in the meantime. Retry the request.
 
 ## Set spend limits via API
 

@@ -29,11 +29,11 @@ For this example, we'll use [FLUX.1-schnell](https://huggingface.co/black-forest
 > hf models ls --pipeline-tag text-to-image --warm --sort trending_score
 > ```
 >
-> Swap `--warm` for `--inference-provider fal-ai` to narrow to a specific provider, or add `--json` for machine-readable output. See the [Hub API page](https://huggingface.co/docs/inference-providers/hub-api) for the full set of filters.
+> Swap `--warm` for `--inference-provider fal-ai` to narrow to a specific provider, or add `--json` for machine-readable output. See the [Hub API page](../hub-api) for the full set of filters.
 
 ## Step 2: Try the Interactive Widget
 
-Before writing any code, try the widget directly on the [model page](https://huggingface.co/black-forest-labs/FLUX.1-dev?inference_provider=fal-ai):  
+Before writing any code, try the widget directly on the [model page](https://huggingface.co/black-forest-labs/FLUX.1-schnell?inference_provider=fal-ai):  
 
 ![widget image](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers-guides/widget.png)
 
@@ -50,7 +50,7 @@ This widget uses the same endpoint you're about to implement in code.
 
 ## Step 3: From Clicks to Code
 
-Now let's replicate this with Python. Click the **"View Code Snippets"** button in the widget to see the [generated code snippets](https://huggingface.co/black-forest-labs/FLUX.1-dev?inference_api=true&language=python&inference_provider=auto).
+Now let's replicate this with Python. Click the **"View Code Snippets"** button in the widget to see the [generated code snippets](https://huggingface.co/black-forest-labs/FLUX.1-schnell?inference_api=true&language=python&inference_provider=auto).
 
 ![code snippets image](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/inference-providers-guides/code-snippets.png)
 
@@ -93,6 +93,7 @@ image = client.text_to_image(
     "Astronaut riding a horse",
     model="black-forest-labs/FLUX.1-schnell",
 )
+image.save("astronaut.png")
 ```
 
 </hfoption>
@@ -108,6 +109,7 @@ npm install @huggingface/inference
 Then, you can use the code snippet to generate an image in your app.
 
 ```typescript
+import fs from "fs";
 import { InferenceClient } from "@huggingface/inference";
 
 const client = new InferenceClient(process.env.HF_TOKEN);
@@ -115,10 +117,13 @@ const client = new InferenceClient(process.env.HF_TOKEN);
 const image = await client.textToImage({
     provider: "auto",
     model: "black-forest-labs/FLUX.1-schnell",
-	inputs: "Astronaut riding a horse",
-	parameters: { num_inference_steps: 5 },
+    inputs: "Astronaut riding a horse",
+    parameters: { num_inference_steps: 5 },
 });
-/// Use the generated image (it's a Blob)
+
+// Save the generated image (Blob) locally
+const buffer = Buffer.from(await image.arrayBuffer());
+fs.writeFileSync("astronaut.png", buffer);
 ```
 
 </hfoption>
@@ -148,7 +153,7 @@ But if you want to be more specific, you can also specify a provider. Let's see 
 
 ### Understanding Provider Selection
 
-When you use `provider="auto"` (which is the default), the system automatically selects the first available provider for your chosen model based on your preference order in your [Inference Provider settings](https://hf.co/settings/inference-providers). This provides:
+When you use `provider="auto"` (which is the default), the system automatically selects an available provider for your chosen model and skips any providers you turned off in your [Inference Providers settings](https://huggingface.co/settings/inference-providers) (see [Routing and Providers](../routing) for details). This provides:
 
 - **Automatic failover**: If one provider is unavailable, the system tries the next one
 - **Simplified setup**: No need to research which providers support your model
@@ -248,4 +253,4 @@ Now that you've seen how easy it is to use AI models, you might wonder:
 - How does billing work?
 - What other models can you use?
 
-Continue to the next guide to understand the provider ecosystem and make informed choices about authentication and billing. 
+Continue to [Routing and Providers](../routing) and [Pricing and Billing](../pricing) to understand how provider selection and billing work, or jump straight into [Building Your First AI App](./building-first-app) to build a complete application with multiple providers.

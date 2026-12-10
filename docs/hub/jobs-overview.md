@@ -33,7 +33,7 @@ Use `hf jobs uv run` to run a Python script remotely. Specify its dependencies u
 
 ### Docker images
 
-Use `hf jobs run` with a Docker image and the command to run. The image provides the tools and libraries your workload needs, whether you're using Python or another language. Choose an [existing image](./jobs-images), use one built from a [Docker Space](./spaces-sdks-docker), or build your own.
+Use `hf jobs run` with a Docker image and the command to run. The image provides the tools and libraries your workload needs, whether you're using Python or another language. Pull from a public or private [Hugging Face Container Repo](./containers) (`cr.hf.co`), use another [registry image](./jobs-images), or build one with a [Docker Space](./spaces-sdks-docker).
 
 ```diff
 - docker run <image> <command>

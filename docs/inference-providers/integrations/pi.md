@@ -4,7 +4,7 @@
 
 ## Overview
 
-Pi natively supports Hugging Face Inference Providers, giving you access to open models from 17+ providers through a single interface.
+Pi natively supports Hugging Face Inference Providers, giving you access to open models from dozens of providers through a single interface.
 
 ## Prerequisites
 
@@ -61,7 +61,7 @@ To bill inference usage to a Hugging Face organization instead of your personal 
 }
 ```
 
-Replace `"your-org-name"` with the name of the organization you want to bill to.
+Replace `"your-org-name"` with the name of the organization you want to bill to. The organization must be a Team or Enterprise organization you belong to. See [Organization Billing](../pricing#billing-for-team-and-enterprise-organizations) for more details.
 
 ## Resources
 
