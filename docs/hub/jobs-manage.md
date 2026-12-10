@@ -36,7 +36,7 @@ Specify your organization `namespace` to list Jobs under your organization:
 
 ## Filter Jobs
 
-Your most-used labels are shown above the Jobs list with the number of Jobs using each; click one to filter by it, or type any `key=value` label:
+Filter the Jobs list by status, or open the **Labels** dropdown next to the status filters to filter by label. The dropdown lists your recently used labels with the number of Jobs using each; search them, or type any `key=value` label and press Enter. Select several labels to only show Jobs that have all of them. You can also click a label on a Job to add it to the filters. The list updates in place as you change filters:
 
 <div class="flex justify-center">
 <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-labels-page.png"/>
