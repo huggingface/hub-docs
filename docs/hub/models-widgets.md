@@ -167,7 +167,7 @@ Not all models have widgets available. Widget availability depends on:
 
 To view the full list of supported tasks, check out [our dedicated documentation page](https://huggingface.co/docs/inference-providers/tasks/index).
 
-The list of all providers and the tasks they support is available in [this documentation page](https://huggingface.co/docs/inference-providers/index#partners).
+The list of all providers and the tasks they support is available in [this documentation page](https://huggingface.co/docs/inference-providers/providers).
 
 For models without provider support, you can still showcase functionality using [example outputs](#example-outputs) in your model card.
 
