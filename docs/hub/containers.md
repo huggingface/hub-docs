@@ -112,7 +112,18 @@ Other OCI clients work the same way. Helm appends the chart name to the URL: `he
 
 [Jobs](./jobs) can run images from public and private Container Repos without logging in: `hf jobs run cr.hf.co/my-org/my-app:v1 <command>`. The Job pulls the image as the user who runs it, so they need read access to the repository. See [Host your own image](./jobs-images#host-your-own-image).
 
-A Job can also build an image and push it, without Docker on your machine: `hf containers build --job -t cr.hf.co/my-org/my-app:v1 hf://buckets/my-org/build-src/app`. See [Build an image in a Job](./jobs-images#build-an-image-in-a-job).
+## Build an image in a Job
+
+`hf containers build --job` builds your image in a [Job](./jobs) and pushes it to a Container Repo, so you don't need Docker locally. The build context must be on the Hub, in a [bucket](./storage-buckets) or in a model, dataset or Space repo:
+
+```bash
+hf buckets create my-org/build-src --private
+hf buckets sync ./app hf://buckets/my-org/build-src/app
+hf containers create my-org/my-app --private
+hf containers build --job -t cr.hf.co/my-org/my-app:v1 hf://buckets/my-org/build-src/app
+```
+
+The command streams the build logs and prints the digest of the pushed image. It takes `-t`, `-f` and `--build-arg` like `hf containers build`, and `--flavor`, `--timeout`, `--namespace` and `--detach` like `hf jobs run`. See the [hf-containers README](https://github.com/huggingface/hf-containers#readme) for all options.
 
 ## Pulling from Kubernetes
 
