@@ -14,7 +14,7 @@ Start with `hf jobs uv run` when your Python script's dependencies can be instal
 
 The default image includes Python and uv. See [UV Jobs configuration](./jobs-configuration#uv-jobs) for the current default image and available options.
 
-You can run public or [private](#host-your-own-image) images from [Hugging Face Container Repos](./containers) (`cr.hf.co`), public images from other registries such as Docker Hub and `ghcr.io`, or [build an image with a Docker Space](#build-your-own-image-with-a-docker-space).
+You can run public or [private](#host-your-own-image) images from [Hugging Face Container Repos](./containers) (`cr.hf.co`), public images from other registries such as Docker Hub and `ghcr.io`, or build an image [in a Job](./containers#build-an-image-in-a-job) or [with a Docker Space](#build-your-own-image-with-a-docker-space).
 
 ## Use a ready-made image
 
