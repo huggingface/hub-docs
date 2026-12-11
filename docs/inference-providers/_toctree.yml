@@ -102,6 +102,8 @@
       title: Pi
     - local: integrations/hermes-agent
       title: Hermes Agent
+    - local: integrations/praex
+      title: Praex
     - local: integrations/vscode
       title: VS Code with GitHub Copilot
   - title: Apps and Libraries
