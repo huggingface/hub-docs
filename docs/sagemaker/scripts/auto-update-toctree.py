@@ -170,6 +170,7 @@ def update_toctree_yaml():
         "text-generation": "Text generation (LLMs)",
         "embeddings": "Embeddings",
         "image": "Image generation",
+        "video": "Video generation",
         "audio": "Audio and speech",
         "document": "Document understanding",
         "other": "Other",

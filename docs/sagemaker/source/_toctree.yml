@@ -65,6 +65,11 @@
           sections:
             - local: examples/sagemaker-sdk-flux-2-image-generation
               title: "Decorate your house with Flux.2 and Amazon SageMaker AI"
+        - title: Video generation
+          isExpanded: false
+          sections:
+            - local: examples/sagemaker-sdk-minimax-h3-video-generation-neuron
+              title: "Generate video with sound using MiniMax-H3 on AWS Trainium with Amazon SageMaker AI"
         - title: Audio and speech
           isExpanded: false
           sections:
