@@ -170,6 +170,8 @@ But some scopes like `read-repos` or `read-billing` apply to organizations as we
 
 The user can select which organizations to grant access to when authorizing the app. If you require access to a specific organization, you can add `orgIds=ORG_ID` as a query parameter to the OAuth authorization URL. The organization ID is available in the `orgs[].sub` field of the userinfo response.
 
+Organizations on a Team or Enterprise plan can [require admin approval](./security-oauth-apps) before an OAuth app accesses their resources. Until your app is approved, its tokens have no member rights in that organization, and the userinfo and `whoami` responses list `oauth-app-policy` in `securityRestrictions`. Users can request access from the consent screen.
+
 ## Syncing organization membership as groups
 
 The userinfo response (`https://huggingface.co/oauth/userinfo`) includes a `groups` claim: the names of the organizations the user belongs to, as an array of strings.
