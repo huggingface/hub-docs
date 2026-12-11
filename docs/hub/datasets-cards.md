@@ -11,9 +11,8 @@ You can also add dataset metadata to your card. The metadata describes important
 A dataset repo will render its README.md as a dataset card. To control how the Hub displays the card, you should create a YAML section in the README file to define some metadata. Start by adding three --- at the top, then include all of the relevant metadata, and close the section with another group of --- like the example below:
 
 ```yaml
-language: 
-- "List of ISO 639-1 code for your language"
-- lang1
+language:
+- lang1 # ISO 639-1 code for a language in the dataset
 - lang2
 pretty_name: "Pretty Name of the Dataset"
 tags:
@@ -24,6 +23,14 @@ task_categories:
 - task1
 - task2
 ```
+
+Use `language` to list the languages of the dataset records, not the languages of the README. For example, an English-only evaluation dataset should declare only English, even if its README is written in both English and Chinese:
+
+```yaml
+language: [en]
+```
+
+Add `zh` only if the dataset includes Chinese records. If language coverage varies by split, describe which languages appear in each split in the body of the dataset card.
 
 The metadata that you add to the dataset card enables certain interactions on the Hub. For example:
 
