@@ -14,7 +14,7 @@ Start with `hf jobs uv run` when your Python script's dependencies can be instal
 
 The default image includes Python and uv. See [UV Jobs configuration](./jobs-configuration#uv-jobs) for the current default image and available options.
 
-You can run public or [private](#host-your-own-image) images from [Hugging Face Container Repos](./containers) (`cr.hf.co`), public images from other registries such as Docker Hub and `ghcr.io`, or [build an image with a Docker Space](#build-your-own-image-with-a-docker-space).
+You can run public or [private](#host-your-own-image) images from [Hugging Face Container Repos](./containers) (`cr.hf.co`), public images from other registries such as Docker Hub and `ghcr.io`, or build an image [in a Job](#build-an-image-in-a-job) or [with a Docker Space](#build-your-own-image-with-a-docker-space).
 
 ## Use a ready-made image
 
@@ -69,7 +69,7 @@ If you want to use an image's preinstalled PyTorch, TRL or vLLM directly, use `h
 
 ## Host your own image
 
-Push custom images to a [Hugging Face Container Repo](./containers) on `cr.hf.co` (with `hf containers` or `docker push`), or pull public Container Repos such as [vllm/vllm](https://huggingface.co/containers/vllm/vllm), and pass the image reference to `hf jobs run`:
+Push custom images to a [Hugging Face Container Repo](./containers) on `cr.hf.co` (with `hf containers` or `docker push`, or by [building in a Job](#build-an-image-in-a-job)), or pull public Container Repos such as [vllm/vllm](https://huggingface.co/containers/vllm/vllm), and pass the image reference to `hf jobs run`:
 
 ```bash
 hf jobs run --flavor cpu-basic --timeout 5m \
@@ -83,6 +83,31 @@ hf jobs run --flavor cpu-basic cr.hf.co/my-org/my-private-app:v1 -- python app.p
 ```
 
 Container Repos live in your account or organization next to your models, datasets, and buckets, and keep tagged versions pinned until you delete them. See [Container Repos](./containers) for creating a repo and pushing images.
+
+## Build an image in a Job
+
+[`hf containers build --job`](./containers#pushing-and-pulling-with-hf-containers) builds a Dockerfile in a Job and pushes the image to a Container Repo, without Docker on your machine. The build context is a folder on the Hub: sync a local folder to a [Storage Bucket](./storage-buckets) first, or use a folder of a model, dataset or Space repo.
+
+```bash
+hf extensions install hf-containers
+hf containers create my-org/my-app --private
+hf buckets create my-org/build-src --private --exist-ok
+hf buckets sync ./app hf://buckets/my-org/build-src/app
+hf containers build --job -t cr.hf.co/my-org/my-app:v1 hf://buckets/my-org/build-src/app
+```
+
+The command follows the build's logs and prints the digest of the pushed image. Run the image with no login:
+
+```bash
+hf jobs run --flavor cpu-basic cr.hf.co/my-org/my-app:v1 -- python app.py
+```
+
+`-f` names the Dockerfile, relative to the context, and `--build-arg NAME=VALUE` passes build arguments. `-t` can be repeated for more tags in the same repository. `--flavor`, `--timeout` and `--namespace` set the build Job's hardware, time limit, and the user or organization it runs in, and `--detach` returns without following the logs. See the [`hf-containers` README](https://github.com/huggingface/hf-containers#readme) for every option.
+
+The build Job gets no Hugging Face token, only a credential that can push to that one repository. The repository must exist, and you need write access to it. The build pulls Docker Hub base images through the `mirror.gcr.io` mirror.
+
+> [!WARNING]
+> `RUN` steps can read the push credential. Build only Dockerfiles you trust.
 
 ## Build your own image with a Docker Space
 

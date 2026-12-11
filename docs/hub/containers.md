@@ -112,6 +112,8 @@ Other OCI clients work the same way. Helm appends the chart name to the URL: `he
 
 [Jobs](./jobs) can run images from public and private Container Repos without logging in: `hf jobs run cr.hf.co/my-org/my-app:v1 <command>`. The Job pulls the image as the user who runs it, so they need read access to the repository. See [Host your own image](./jobs-images#host-your-own-image).
 
+A Job can also build an image and push it, without Docker on your machine: `hf containers build --job -t cr.hf.co/my-org/my-app:v1 hf://buckets/my-org/build-src/app`. See [Build an image in a Job](./jobs-images#build-an-image-in-a-job).
+
 ## Pulling from Kubernetes
 
 Store a `read` token in a pull secret, then reference it from your pods:
