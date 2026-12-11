@@ -120,10 +120,8 @@ Other OCI clients work the same way. Helm appends the chart name to the URL: `he
 hf buckets create my-org/build-src --private
 hf buckets sync ./app hf://buckets/my-org/build-src/app
 hf containers create my-org/my-app --private
-hf containers build --job -t cr.hf.co/my-org/my-app:v1 hf://buckets/my-org/build-src/app
+hf containers build --job --flavor t4-small -t cr.hf.co/my-org/my-app:v1 hf://buckets/my-org/build-src/app
 ```
-
-The command streams the build logs and prints the digest of the pushed image. It takes `-t`, `-f` and `--build-arg` like `hf containers build`, and `--flavor`, `--timeout`, `--namespace` and `--detach` like `hf jobs run`. See the [hf-containers README](https://github.com/huggingface/hf-containers#readme) for all options.
 
 ## Pulling from Kubernetes
 
