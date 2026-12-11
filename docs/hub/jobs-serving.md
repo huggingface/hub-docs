@@ -74,7 +74,7 @@ The same pattern works with any server that speaks HTTP. llama.cpp's `llama serv
 ...   --temp 1.0 --top-p 0.95 --top-k 64
 ```
 
-With `huggingface_hub>=2.7.0`, everything after the image is passed to the container as-is, so `llama serve`'s flags are not parsed by `hf jobs run` and no `--` separator is needed.
+Everything after the image is passed to the container as-is, so `llama serve`'s flags are not parsed by `hf jobs run`.
 
 > [!TIP]
 > You can skip the model download entirely by mounting the model repo as a read-only volume and pointing the server at the file directly:
