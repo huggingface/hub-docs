@@ -14,8 +14,8 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@huggingface/inference": "^4.13.32",
-    "@huggingface/tasks": "^0.22.13",
+    "@huggingface/inference": "^4.14.2",
+    "@huggingface/tasks": "^0.22.50",
     "@types/node": "^22.5.0",
     "handlebars": "^4.7.8",
     "node": "^20.17.0",

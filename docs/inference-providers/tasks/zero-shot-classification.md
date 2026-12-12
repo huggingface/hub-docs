@@ -32,7 +32,7 @@ hf models ls --warm --pipeline-tag zero-shot-classification --sort trending_scor
 
 <InferenceSnippet
     pipeline=zero-shot-classification
-    providersMapping={ {"hf-inference":{"modelId":"facebook/bart-large-mnli","providerModelId":"facebook/bart-large-mnli"}} }
+    providersMapping={ {"hf-inference":{"modelId":"typeform/distilbert-base-uncased-mnli","providerModelId":"typeform/distilbert-base-uncased-mnli"}} }
 />
 
 
