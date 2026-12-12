@@ -35,7 +35,7 @@ hf models ls --warm --pipeline-tag text-to-image --sort trending_score
 
 <InferenceSnippet
     pipeline=text-to-image
-    providersMapping={ {"fal-ai":{"modelId":"black-forest-labs/FLUX.1-dev","providerModelId":"fal-ai/flux/dev"},"hf-inference":{"modelId":"stabilityai/stable-diffusion-3-medium-diffusers","providerModelId":"stabilityai/stable-diffusion-3-medium-diffusers"},"replicate":{"modelId":"stabilityai/stable-diffusion-3.5-medium","providerModelId":"stability-ai/stable-diffusion-3.5-medium"},"wavespeed":{"modelId":"black-forest-labs/FLUX.1-dev","providerModelId":"wavespeed-ai/flux-dev"}} }
+    providersMapping={ {"fal-ai":{"modelId":"black-forest-labs/FLUX.1-schnell","providerModelId":"fal-ai/flux/schnell"},"hf-inference":{"modelId":"stabilityai/stable-diffusion-3-medium-diffusers","providerModelId":"stabilityai/stable-diffusion-3-medium-diffusers"},"wavespeed":{"modelId":"black-forest-labs/FLUX.1-schnell","providerModelId":"wavespeed-ai/flux-schnell"}} }
 />
 
 
