@@ -16,7 +16,7 @@ Decision models use the System One API, served by the router at `POST https://ro
 
 Decision models are served through OpenRouter. Their Hub pipeline tags vary, so search by name rather than by task. Some examples: [`Cloudflare/clef-2`](https://huggingface.co/Cloudflare/clef-2), [`perplexity-ai/pplx-decider-v1.2`](https://huggingface.co/perplexity-ai/pplx-decider-v1.2) and [`baselabs/joey-1`](https://huggingface.co/baselabs/joey-1).
 
-To compare decision models, check the [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index). You can also try any of them in the zero-shot classification widget on the model page.
+To compare decision models, check the [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index).
 
 ## Classify a text
 
