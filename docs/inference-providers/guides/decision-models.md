@@ -14,16 +14,9 @@ Decision models use the System One API, served by the router at `POST https://ro
 
 ## Available models
 
-Decision models are served through OpenRouter. Their Hub pipeline tags vary, so search by name rather than by task:
+Decision models are served through OpenRouter. Their Hub pipeline tags vary, so search by name rather than by task. Some examples: [`Cloudflare/clef-2`](https://huggingface.co/Cloudflare/clef-2), [`perplexity-ai/pplx-decider-v1.2`](https://huggingface.co/perplexity-ai/pplx-decider-v1.2) and [`baselabs/joey-1`](https://huggingface.co/baselabs/joey-1).
 
-| Provider | Models |
-| --- | --- |
-| Baseten | [`baselabs/bison-1`](https://huggingface.co/baselabs/bison-1), [`baselabs/elephant-1`](https://huggingface.co/baselabs/elephant-1), [`baselabs/groundhog-1`](https://huggingface.co/baselabs/groundhog-1), [`baselabs/joey-1`](https://huggingface.co/baselabs/joey-1), [`baselabs/mammoth-1`](https://huggingface.co/baselabs/mammoth-1) |
-| Cloudflare | [`Cloudflare/clef`](https://huggingface.co/Cloudflare/clef), [`Cloudflare/clef-2`](https://huggingface.co/Cloudflare/clef-2), [`Cloudflare/clef-flash`](https://huggingface.co/Cloudflare/clef-flash), [`Cloudflare/clef-omni`](https://huggingface.co/Cloudflare/clef-omni) |
-| DeepInfra | [`nace-ai/drex-v1.5`](https://huggingface.co/nace-ai/drex-v1.5) |
-| Perplexity | [`perplexity-ai/pplx-decider-v1.2`](https://huggingface.co/perplexity-ai/pplx-decider-v1.2), [`perplexity-ai/pplx-decider-flash-v1.2`](https://huggingface.co/perplexity-ai/pplx-decider-flash-v1.2) |
-
-You can try any of them in the zero-shot classification widget on the model page. Models differ in speed, price and accuracy on your data, so test a few on real examples before picking one.
+To compare decision models, check the [Jev Decision Index](https://huggingface.co/spaces/multimodalart/jev-decision-index). You can also try any of them in the zero-shot classification widget on the model page.
 
 ## Classify a text
 
@@ -220,7 +213,7 @@ Add the provider's suffix to the model ID, for example `Cloudflare/clef-2:cloudf
 - **Use thresholds on probabilities.** For automated decisions, act only above a probability or `confidence` you have tested, and send the rest to a person or a larger model.
 - **Group related questions.** Several questions in one call cost less and take less time than one call per question.
 - **Recheck thresholds when you switch models.** The same input can get different probabilities from different models.
-- **`box` questions are not supported.** The providers listed above reject them with a 400 error.
+- **`box` questions are not supported.** Current providers reject them with a 400 error.
 
 ## Using the API
 
