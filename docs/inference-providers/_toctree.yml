@@ -44,6 +44,8 @@
     title: Speech to Text
   - local: guides/text-to-speech
     title: Text to Speech
+  - local: guides/decision-models
+    title: Decision Models
   - title: Other Tasks
     isExpanded: false
     sections:

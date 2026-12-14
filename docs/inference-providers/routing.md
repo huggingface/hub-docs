@@ -33,6 +33,8 @@ Speech to text, text to speech and embeddings have OpenAI-compatible endpoints:
 | [Text to speech](./guides/text-to-speech) | `POST https://router.huggingface.co/v1/audio/speech` |
 | [Embeddings](./guides/embeddings) | `POST https://router.huggingface.co/v1/embeddings` |
 
+[Decision models](./guides/decision-models) use `POST https://router.huggingface.co/v1/systemone`, the System One API.
+
 Pin a provider with its suffix, for example `openai/whisper-large-v3:together`. `:fastest` and `:cheapest` only work for language models.
 
 ```python
