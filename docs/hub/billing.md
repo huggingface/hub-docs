@@ -103,6 +103,17 @@ Once the subscription is approved, organizations that already have a credit card
 
 Cloud marketplace billing is available for organizations only, and replaces the credit card as the organization's payment method. Adding credits is not available while an organization is billed through a cloud marketplace: usage is metered and reported to your cloud provider instead. Linking and unlinking a cloud marketplace account is recorded in your organization's [audit logs](./audit-logs).
 
+## Check and purchase credits from the CLI
+
+You can check your credit balance or create a purchase link with the [`hf` CLI](/docs/huggingface_hub/package_reference/cli#hf-billing):
+
+```bash
+hf billing credits info              # add --namespace my-org for an organization
+hf billing credits purchase-link 50  # nothing is charged until confirmed in a browser
+```
+
+In Python, use [`get_credits`](/docs/huggingface_hub/package_reference/hf_api#huggingface_hub.HfApi.get_credits) and [`create_credits_purchase_link`](/docs/huggingface_hub/package_reference/hf_api#huggingface_hub.HfApi.create_credits_purchase_link).
+
 ## Support FAQ 
 
 **Q. Why do I need to add credits? What can I use them for?**

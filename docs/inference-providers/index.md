@@ -42,7 +42,7 @@ When you build AI applications, it's tough to manage multiple provider APIs, com
 
 **Instant Access to Cutting-Edge Models**: Go beyond mainstream providers to access thousands of specialized models across multiple AI tasks. Whether you need the latest language models, state-of-the-art image generators, or domain-specific embeddings, you'll find them here.
 
-**Zero Vendor Lock-in**: Unlike being tied to a single provider's model catalog, you get access to models from Cerebras, Groq, Together AI, Replicate, and more — all through one consistent interface.
+**Zero Vendor Lock-in**: Unlike being tied to a single provider's model catalog, you get access to models from Cerebras, Fireworks, Together AI, Replicate, and more — all through one consistent interface.
 
 **Production-Ready Performance**: Built for enterprise workloads with the reliability your applications demand.
 
@@ -53,7 +53,7 @@ Here's what you can build:
 - **Search & Retrieval**: State-of-the-art embeddings for semantic search, RAG systems, and recommendation engines
 - **Traditional ML Tasks**: Ready-to-use models for classification, NER, summarization, and speech recognition
 
-⚡ **Get Started**: Inference Providers is pay-as-you-go, with monthly included credits for [PRO users](https://hf.co/subscribe/pro) and [Team & Enterprise organizations](https://huggingface.co/enterprise).
+⚡ **Get Started**: Inference Providers is pay-as-you-go, with monthly included credits for [PRO users](https://huggingface.co/subscribe/pro) and [Team & Enterprise organizations](https://huggingface.co/enterprise).
 
 ## Key Features
 
@@ -72,9 +72,9 @@ We'll walk through a practical example using [deepseek-ai/DeepSeek-V4.1-Flash](h
 
 ### Inference Playground
 
-Before diving into integration, explore models interactively with our [Inference Playground](https://huggingface.co/playground). Test different [chat completion models](http://huggingface.co/models?inference_provider=all&sort=trending&other=conversational) with your prompts and compare responses to find the perfect fit for your use case.
+Before diving into integration, explore models interactively with our [Inference Playground](https://huggingface.co/playground). Test different [chat completion models](https://huggingface.co/models?inference_provider=all&sort=trending&other=conversational) with your prompts and compare responses to find the perfect fit for your use case.
 
-<a href="https://huggingface.co/playground" target="blank"><img src="https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/9_Tgf0Tv65srhBirZQMTp.png" alt="Inference Playground thumbnail" style="max-width: 550px; width: 100%;"/></a>
+<a href="https://huggingface.co/playground" target="_blank"><img src="https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/9_Tgf0Tv65srhBirZQMTp.png" alt="Inference Playground thumbnail" style="max-width: 550px; width: 100%;"/></a>
 
 Prefer the terminal? Run `hf models ls --warm` with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list) to list every model served by at least one provider, and add `--json` for scripts and agents. See the [Hub API](./hub-api) page for the full set of filters.
 
@@ -90,6 +90,12 @@ Let's start with the most common use case: conversational AI using large languag
 
 Whether you prefer our native clients, want OpenAI compatibility, or need direct HTTP access, we'll show you how to get up and running with just a few lines of code.
 
+The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
+
+You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
+
+You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
+
 #### Python
 
 Here are three ways to integrate Inference Providers into your Python applications, from high-level convenience to low-level control:
@@ -104,19 +110,12 @@ In your terminal, install the Hugging Face Hub Python client and log in:
 
 ```shell
 pip install huggingface_hub
-hf auth login # get a read token from hf.co/settings/tokens
+hf auth login # use a fine-grained token with Inference Providers permission from hf.co/settings/tokens
 ```
 
 You can now use the client with a Python interpreter.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```python
-import os
 from huggingface_hub import InferenceClient
 
 client = InferenceClient()
@@ -140,12 +139,6 @@ print(completion.choices[0].message)
 
 If you're already using OpenAI's Python client, then you need a **drop-in OpenAI replacement**. Just swap-out the base URL to instantly access hundreds of additional open-weights models through our provider network.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```python
 import os
 from openai import OpenAI
@@ -156,7 +149,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-    model="deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+    model="deepseek-ai/DeepSeek-V4.1-Flash",
     messages=[
         {
             "role": "user",
@@ -164,6 +157,8 @@ completion = client.chat.completions.create(
         }
     ],
 )
+
+print(completion.choices[0].message)
 ```
 
 </hfoption>
@@ -171,12 +166,6 @@ completion = client.chat.completions.create(
 <hfoption id="requests">
 
 For maximum control and interoperability with custom frameworks, use our OpenAI-compatible REST API directly.
-
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
 
 ```python
 import os
@@ -191,7 +180,7 @@ payload = {
             "content": "How many 'G's in 'huggingface'?"
         }
     ],
-    "model": "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash",
 }
 
 response = requests.post(API_URL, headers=headers, json=payload)
@@ -220,19 +209,13 @@ npm install @huggingface/inference
 
 Then use the client with JavaScript.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```js
 import { InferenceClient } from "@huggingface/inference";
 
 const client = new InferenceClient(process.env.HF_TOKEN);
 
 const chatCompletion = await client.chatCompletion({
-  model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+  model: "deepseek-ai/DeepSeek-V4.1-Flash",
   messages: [
     {
       role: "user",
@@ -250,12 +233,6 @@ console.log(chatCompletion.choices[0].message);
 
 If you're already using OpenAI's JavaScript client, then you need a **drop-in OpenAI replacement**. Just swap-out the base URL to instantly access hundreds of additional open-weights models through our provider network.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```javascript
 import OpenAI from "openai";
 
@@ -265,7 +242,7 @@ const client = new OpenAI({
 });
 
 const completion = await client.chat.completions.create({
-  model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+  model: "deepseek-ai/DeepSeek-V4.1-Flash",
   messages: [
     {
       role: "user",
@@ -283,12 +260,6 @@ console.log(completion.choices[0].message.content);
 
 For lightweight applications or custom implementations, use our REST API directly with standard fetch.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```js
 import fetch from "node-fetch";
 
@@ -301,7 +272,7 @@ const response = await fetch(
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+      model: "deepseek-ai/DeepSeek-V4.1-Flash",
       messages: [
         {
           role: "user",
@@ -322,12 +293,6 @@ console.log(await response.json());
 
 For testing, debugging, or integrating with any HTTP client, here's the raw REST API format.
 
-The [default routing](./routing#default-routing) balances price, speed and reliability across the providers serving the model.
-
-You can change the provider selection policy by appending a policy suffix to the model id: `:fastest` for the highest throughput, or `:cheapest` for the lowest price. For example, `deepseek-ai/DeepSeek-V4.1-Flash:cheapest`.
-
-You can also select the provider of your choice by appending the provider name to the model id (e.g. `"deepseek-ai/DeepSeek-V4.1-Flash:novita"`).
-
 ```bash
 curl https://router.huggingface.co/v1/chat/completions \
     -H "Authorization: Bearer $HF_TOKEN" \
@@ -339,7 +304,7 @@ curl https://router.huggingface.co/v1/chat/completions \
                 "content": "How many G in huggingface?"
             }
         ],
-        "model": "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+        "model": "deepseek-ai/DeepSeek-V4.1-Flash",
         "stream": false
     }'
 ```
@@ -439,7 +404,7 @@ await client.chatCompletion({
 import os
 from huggingface_hub import InferenceClient
 
-client = InferenceClient(token=os.environ["HF_TOKEN"])
+client = InferenceClient(api_key=os.environ["HF_TOKEN"])
 
 # Explicit provider selection
 result = client.chat_completion(

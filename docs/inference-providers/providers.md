@@ -100,7 +100,7 @@ A model's page on the Hub lists its providers. To compare their price, speed and
 
 ## Image, video, audio, embeddings and more
 
-Other tasks go to the following providers through the [Hugging Face SDKs](./tasks/index). Each link lists the models a provider serves on the Hub. To pick a provider, pass the id shown on its card as `provider`. The list of providers is also available on each model's page.
+Image, video, classification, and other non-LLM tasks go to the following providers through the [Hugging Face SDKs](./tasks/index) (speech and embeddings are also available here via `hf-inference`, `fal-ai`, and `replicate`, in addition to the OpenAI-compatible endpoints routed via OpenRouter above). Each link lists the models a provider serves on the Hub. To pick a provider, pass the id shown on its card as `provider`. The list of providers is also available on each model's page.
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 my-6">
 <div id="fal-ai" class="flex items-center gap-3 rounded-xl border border-gray-200 dark:border-gray-800 px-4 py-3">

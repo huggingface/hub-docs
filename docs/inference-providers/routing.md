@@ -29,9 +29,9 @@ Speech to text, text to speech and embeddings have OpenAI-compatible endpoints:
 
 | Task | Endpoint |
 | --- | --- |
-| [Speech to text](./tasks/automatic-speech-recognition) | `POST https://router.huggingface.co/v1/audio/transcriptions` |
-| Text to speech | `POST https://router.huggingface.co/v1/audio/speech` |
-| [Embeddings](./tasks/feature-extraction) | `POST https://router.huggingface.co/v1/embeddings` |
+| [Speech to text](./guides/speech-to-text) | `POST https://router.huggingface.co/v1/audio/transcriptions` |
+| [Text to speech](./guides/text-to-speech) | `POST https://router.huggingface.co/v1/audio/speech` |
+| [Embeddings](./guides/embeddings) | `POST https://router.huggingface.co/v1/embeddings` |
 
 Pin a provider with its suffix, for example `openai/whisper-large-v3:together`. `:fastest` and `:cheapest` only work for language models.
 

@@ -6,8 +6,10 @@ Blog Articles let you publish long-form content directly on the Hub — model re
 
 To publish under **your personal namespace**, you need a confirmed email and must satisfy at least one of the following:
 
-- You have an active [PRO](./pro) subscription.
+- You have had an active [PRO](./pro) subscription for at least 60 continuous days.
 - You are a member of a [Team or Enterprise](https://huggingface.co/enterprise) organization (with `write` or `admin` role in that organization).
+
+If you qualify through PRO, personal blog publishing unlocks 60 days after your PRO subscription started. Until then, clicking **New Article** shows the date when publishing unlocks. If your PRO subscription is set to end before that date, publishing does not unlock. Membership in a Team or Enterprise organization (with `write` or `admin` role) lets you publish right away, with no waiting period.
 
 Managed users (users provisioned through Enterprise IdP) cannot publish under their personal namespace.
 

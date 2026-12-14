@@ -68,6 +68,9 @@ hf buckets create my-org/shared-bucket
 
 # Create a bucket in a specific storage region (us or eu)
 hf buckets create my-org/shared-bucket --region eu
+
+# Create a bucket with a description
+hf buckets create my-bucket --description "Training checkpoints"
 ```
 
 ### From Python
@@ -86,13 +89,16 @@ create_bucket("my-org/shared-bucket")
 
 # Create a bucket in a specific storage region ("us" or "eu")
 create_bucket("my-org/shared-bucket", region="eu")
+
+# Create a bucket with a description
+create_bucket("my-bucket", description="Training checkpoints")
 ```
 
 Without `--region` (`region` in Python), new buckets use the namespace's default [storage region](./storage-regions) (US by default). Choosing `us` or `eu` requires a [Team or Enterprise](https://huggingface.co/enterprise) plan.
 
-### Changing visibility
+### Changing visibility and description
 
-You can change a bucket's visibility after creation:
+You can change a bucket's visibility or description after creation. Passing an empty description removes it:
 
 ```bash
 # Make a bucket private
@@ -100,6 +106,10 @@ hf buckets settings username/my-bucket --private
 
 # Make it public again
 hf buckets settings username/my-bucket --public
+
+# Set or remove the description
+hf buckets settings username/my-bucket --description "Training checkpoints"
+hf buckets settings username/my-bucket --description ""
 ```
 
 ```python
@@ -107,6 +117,8 @@ from huggingface_hub import update_bucket_settings
 
 update_bucket_settings("username/my-bucket", private=True)
 update_bucket_settings("username/my-bucket", private=False)
+update_bucket_settings("username/my-bucket", description="Training checkpoints")
+update_bucket_settings("username/my-bucket", description="")  # remove the description
 ```
 
 For the full Python API reference including deleting, moving, and listing buckets, see the [`huggingface_hub` Buckets guide](https://huggingface.co/docs/huggingface_hub/guides/buckets).
@@ -344,6 +356,8 @@ Besides its content, a bucket file can store a modification time (`mtime`, in mi
 
 - Permission bits, e.g. `0o755` = `493`.
 - Optionally the file-type bits of a regular file (`S_IFREG`, `0o100000`) or a symlink (`S_IFLNK`, `0o120000`). A symlink is a file whose content is the link target. Other file types (e.g. directories) are rejected with a `400`; directories have no stored mode.
+
+Uploads from local paths with `huggingface_hub` keep the file's POSIX mode (exposed as `BucketFile.mode`); it is not restored on download.
 
 Files are written with `POST /api/buckets/<owner>/<bucket-name>/batch`, an NDJSON body with one operation per line. `addFile`, `copyFile` and `updateMetadata` lines must come before `deleteFile` lines:
 
