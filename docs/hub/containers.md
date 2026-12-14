@@ -2,10 +2,10 @@
 
 Container Repos are a repo type on the Hugging Face Hub for Docker and other [OCI](https://opencontainers.org/) images, served by the Hugging Face container registry, `cr.hf.co`, and powered by the [Xet](./xet/index) storage backend. They live in your organization next to its models, datasets and Spaces.
 
-Push and pull images with [`hf containers`](#pushing-and-pulling-with-hf-containers), the recommended client, or with Docker and any other OCI client, and browse their tags on the Hub.
+Push and pull images with [`hf containers`](#pushing-and-pulling-with-hf-containers), the recommended client, or with Docker and any other OCI client, and browse their tags on the Hub. Visit [hf.co/containers](https://huggingface.co/containers) for an overview and a selection of featured containers.
 
 > [!NOTE]
-> To enable Container Repos, toggle the setting in your [personal settings](https://huggingface.co/settings/account) or your organization's Account settings.
+> To enable Container Repos, toggle the setting in your [personal settings](https://huggingface.co/settings/account#container-repos) or your organization's Account settings.
 
 > [!TIP]
 > Images count toward your organization's Hub storage. See [Pricing](#pricing) for examples, and [hf.co/storage](https://huggingface.co/storage) for pricing details.
