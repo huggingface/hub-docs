@@ -75,6 +75,10 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Event:** `org.rotate_token`
   - Token approval system — Enabling or disabling the policy, authorization requests, approvals, denials, and revocations.
   - **Events:** `org.token_approval.enabled`, `org.token_approval.disabled`, `org.token_approval.authorization_request`, `org.token_approval.authorization_request.authorized`, `org.token_approval.authorization_request.revoked`, `org.token_approval.authorization_request.denied`
+  - Fine-grained tokens policy — Enabling or disabling the policy.
+  - **Events:** `org.token_fine_grained.enabled`, `org.token_fine_grained.disabled`
+  - Existing read/write tokens exemption — Enabling or disabling the exemption.
+  - **Events:** `org.token_classic_exemption.enabled`, `org.token_classic_exemption.disabled`
   - Repository-scoped tokens — Enabling or disabling the policy.
   - **Events:** `org.token_repo_scope.enabled`, `org.token_repo_scope.disabled`
   - SSO — Logins and joins via SSO, and members authorizing or deauthorizing their access tokens and SSH keys.

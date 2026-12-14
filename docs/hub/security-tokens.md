@@ -207,6 +207,8 @@ Revocation only affects the organization that revoked it. The token continues to
 
 If your organization has set a policy requiring fine-grained tokens, read/write tokens will be rejected with a `403` error when used against that organization's resources.
 
+If the organization exempts existing read/write tokens, read/write tokens you created before the exemption was enabled keep working, even after you refresh them. Read/write tokens created afterwards are rejected. See [Exempting Existing Read/Write Tokens](./enterprise-tokens-management#exempting-existing-readwrite-tokens).
+
 ### When your organization requires repository-scoped tokens (Enterprise organizations)
 
 If your organization requires repository-scoped tokens, your fine-grained tokens can't have repository permissions on the whole organization. Select specific repositories under **Repositories permissions**, or Resource Groups under **Resource groups permissions**, instead. Existing tokens with organization-wide repository permissions are rejected with a `403` error on that organization's resources. See [Require Repository-Scoped Tokens](./enterprise-tokens-management#require-repository-scoped-tokens).
