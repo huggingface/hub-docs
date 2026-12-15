@@ -284,71 +284,50 @@ See [Copying files between repos and buckets](./storage-buckets#copying-files-be
 > [!WARNING]
 > hf-s3ream is an open-source community tool, not an officially supported Hugging Face product. Test it on a small prefix before using it for a large migration.
 
-[hf-s3ream](https://github.com/glutamatt/hf-s3ream) (Apache-2.0) copies an AWS S3 or Google Cloud Storage prefix into a bucket on [Jobs](./jobs). It is made for large copies, from a few TiB. You have no machine to manage. And no single network card limits the speed: many copier Jobs copy in parallel, each one straight from the source to the bucket.
+[hf-s3ream](https://github.com/glutamatt/hf-s3ream) (Apache-2.0) copies an AWS S3 or Google Cloud Storage prefix into a bucket. It is meant for copies of a few TiB or more. The copy runs on [Jobs](./jobs): many copier Jobs read from the source and write to the bucket in parallel. No machine of yours is involved, so one network card doesn't limit the speed.
 
-### Why use hf-s3ream
+### What it does
 
-hf-s3ream is designed to make a large copy simple and fast:
-
-- **No machine to run.** The copy runs on Jobs, straight from the source to the bucket. You don't set up a VM, keep it running for hours, or watch it. Closing the terminal or the browser tab doesn't stop the copy.
-- **Time and cost known first.** A short dry run reads the list of files and proposes a plan, with the estimated time and Jobs cost. It picks the machine type and the number of copiers for you. `--max-cost` refuses a copy over your budget.
-- **The work is shared automatically.** The list of files is split into parts of similar size, one for each copier. Parts with many small files and parts with a few large files get different settings.
-- **Fast, without wasted cost.** hf-s3ream adds copiers while the copy gets faster, and stops when more copiers don't help. When the storage slows down, it uses fewer. You don't pay for copiers that add no speed.
-- **Efficient copiers.** Each copier reads and uploads at the same time, in memory only, with no local disk. It reads large files in parallel parts, and uploads through the [Xet](./xet/index) client.
-- **Reliable.** A part that fails is copied again automatically. At the end, the bucket is checked against the source (file names and sizes), and missing files are listed with the command that copies them again.
-- **Easy to follow.** Live progress, time left, and cost so far: in the terminal, or on a live graph in the Space. `--json` gives one event per line for scripts and coding agents.
+- **Plan.** A short dry run lists the source and shows the estimated time and Jobs cost. `--max-cost` sets a budget.
+- **Split and scale.** The files are split into parts, one for each copier. Copiers are added while the throughput grows, and fewer are used when the storage slows down.
+- **Copy.** Each copier reads and uploads at the same time, in memory, with no local disk.
+- **Retry and check.** A part that fails runs again, and the data already stored is not uploaded again. At the end, the file names and sizes in the bucket are compared with the source.
 
 Use [a mount and `hf sync`](#from-aws-s3-or-s3-compatible-storage) instead when:
 
-- **The bucket must follow a source that changes.** hf-s3ream lists the source once, at the start. It adds and replaces files, but it never deletes files in the bucket, and it doesn't support files that are overwritten during the copy. `hf sync --delete` keeps the bucket in step with the source.
-- **Only a machine inside a private network (VPC) can read the source.** Jobs can't reach it. `hf s3ream --local` runs the copy in Docker on that machine, but as one process, without the parallel copier Jobs.
-- **The source is somewhere else**, for example Azure Blob Storage.
-- **The copy is small.** A mount and `hf sync` are simpler.
+- the bucket must follow a source that changes: hf-s3ream lists the source once, and never deletes files in the bucket.
+- only a machine in a private network (VPC) can read the source. `hf s3ream --local` runs there, but as one process.
 
-Two limits set the time of a copy:
-
-- **The bytes.** In our tests, each copier sent about 1.1 GiB/s, and a copy runs up to 64 copiers at the same time.
-- **The files.** In our tests, a bucket registered about 1,000 files per second. With many small files, this limit sets the time, and more copiers don't help: 10 million files take about three hours.
-
-The dry run does this calculation on your own source. For scale: in our largest test (December 2026), with files of about 90 MiB, hf-s3ream copied more than 1,000 TiB across 11.7 million files in less than 6 hours, for less than $1 of Jobs per TiB. The [hf-s3ream blog post](https://huggingface.co/blog/hf-s3ream) gives the details.
+In our tests, a bucket registered about 1,000 files per second. So with many small files, the number of files sets the time: 10 million files take about three hours. Our largest test (December 2026) copied more than 1,000 TiB, in 11.7 million files of about 90 MiB, in less than 6 hours, for less than $1 of Jobs per TiB. Details are in the [blog post](https://huggingface.co/blog/hf-s3ream).
 
 ### Start a copy
 
-From a terminal, install hf-s3ream as an [extension](https://huggingface.co/docs/huggingface_hub/guides/cli-extensions) of the `hf` CLI (version 2.4 or later). It uses your `hf auth login` token. For an S3 source, it takes the AWS credentials from your environment or your AWS CLI profile (SSO included).
+From a terminal, install the [extension](https://huggingface.co/docs/huggingface_hub/guides/cli-extensions) of the `hf` CLI (version 2.4 or later). It uses your `hf auth login` token, and the AWS credentials from your environment or AWS CLI profile.
 
 ```bash
 hf extensions install glutamatt/hf-s3ream
 hf s3ream s3://my-source-bucket/my/prefix/ hf://buckets/<namespace>/<bucket>
 ```
 
-For a Google Cloud Storage source, write it with `gs://`, and give an [HMAC key](https://cloud.google.com/storage/docs/authentication/hmackeys) of a service account that can read the bucket. Only an HMAC key works:
+For Google Cloud Storage, use a `gs://` source with an HMAC key: see [A source on Google Cloud Storage](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#a-source-on-google-cloud-storage).
 
-```bash
-export CLOUDSDK_STORAGE_GS_XML_ACCESS_KEY_ID=<access ID>
-export CLOUDSDK_STORAGE_GS_XML_SECRET_ACCESS_KEY=<secret>
-hf s3ream gs://my-gcs-bucket/my/prefix/ hf://buckets/<namespace>/<bucket>
-```
+The command shows the plan and asks before it starts the copy. `--dry-run` stops after the plan. A missing bucket is created as private. `my/prefix/a/b.bin` becomes `a/b.bin` in the bucket. Other options: `--no-sign-request` for a public bucket, and `--namespace <org>` to bill an organization (`hf s3ream --help` lists them all).
 
-The command shows the plan, and starts the copy only after you confirm. With `--dry-run`, it stops after the plan: nothing is copied or created. A missing destination bucket is created as a private bucket. Each file keeps its path below the prefix: `my/prefix/a/b.bin` becomes `a/b.bin` in the bucket. Other useful options: `--no-sign-request` for a public bucket (for example from the [AWS Open Data registry](https://registry.opendata.aws/)), `--namespace <org>` to run and bill the Jobs under an organization, and `--yes`, `--detach` and `--json` for scripts and coding agents. `hf s3ream --help` lists them all.
-
-From a browser, the [hf-s3ream Space](https://huggingface.co/spaces/glutamatt/hf-s3ream) starts the same copy, with nothing to install. Sign in with Hugging Face, and enter the source, the destination, and the keys that can read the source: AWS keys, or the HMAC key for a `gs://` source. For a public bucket, turn on **Public bucket** instead. **Analyze** shows the plan, and creates the destination bucket (private) if it doesn't exist. **Run copy** starts the copy.
+From a browser, the [hf-s3ream Space](https://huggingface.co/spaces/glutamatt/hf-s3ream) starts the same copy: sign in, enter the source, the destination and the keys (or turn on **Public bucket**), click **Analyze** to see the plan, then **Run copy**.
 
 ### Follow, stop, or resume a copy
 
-- From a terminal, `hf s3ream attach <run>` follows the copy again, `hf s3ream status <run>` shows where it is, and `hf s3ream stop <run>` stops it. `<run>` is the label printed at the start, or the planner Job ID.
-- In the Space, open the same page address again to follow the copy, and click **Stop copy** to stop it.
-- You can also cancel the planner Job on your [Jobs page](https://huggingface.co/jobs) or with `hf jobs cancel <planner-job-id>`: the planner cancels its copiers.
+The copy continues if you close the terminal or the browser tab. `hf s3ream attach <run>`, `status <run>` and `stop <run>` follow, show, and stop a copy. `<run>` is the label printed at the start, or the planner Job ID. In the Space, open the same page address again, or click **Stop copy**. Canceling the planner Job on your [Jobs page](https://huggingface.co/jobs) also stops its copiers.
 
-Files already copied stay in the bucket. To finish an interrupted copy, or to copy the files added to the source after the start, run it again with `--skip-existing` (**Skip existing** in the Space): files already in the bucket with the same path and size are skipped.
+Files already copied stay in the bucket. To finish a copy, or to copy files added to the source after the start, run it again with `--skip-existing` (**Skip existing** in the Space): files with the same path and size are skipped.
 
 ### Costs, credentials, and limits
 
-- **Costs.** The Jobs are billed to your account by the minute, so it needs a positive [credit balance](https://huggingface.co/settings/billing). AWS or Google bills its data transfer and requests to the owner of the source bucket: see [where to run a large migration](#where-to-run-a-large-migration).
-- **Credentials.** The source keys go to the Jobs as encrypted secrets, so give the copy a read-only key. For S3, use a key for the source prefix only (`s3:ListBucket` and `s3:GetObject`): the [user guide](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#minimal-aws-policy) has a minimal policy. For Cloud Storage, use the HMAC key of a service account that can only read the bucket (`roles/storage.objectViewer`): see [A source on Google Cloud Storage](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#a-source-on-google-cloud-storage).
-- **What is copied.** Only file names and bytes: no versions, metadata, or tags. Some key names aren't valid in a bucket: see the [object key naming rules](./storage-buckets-s3#object-key-naming).
-- **Not supported.** S3 Requester Pays buckets. Cloud Storage objects stored with `Content-Encoding: gzip`: their copy fails, so skip them with `--exclude`.
+- **Costs.** Jobs are billed by the minute to your account, which needs a positive [credit balance](https://huggingface.co/settings/billing). AWS or Google bills data transfer to the owner of the source bucket: see [where to run a large migration](#where-to-run-a-large-migration).
+- **Credentials.** The keys go to the Jobs as encrypted secrets. Use a read-only key: for S3, limited to the prefix ([minimal policy](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#minimal-aws-policy)); for Cloud Storage, a service account with `roles/storage.objectViewer` on the bucket ([details](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#a-source-on-google-cloud-storage)).
+- **What is copied.** File names and bytes only: no versions, metadata, or tags. Some key names aren't valid in a bucket: see the [naming rules](./storage-buckets-s3#object-key-naming).
 
-More limits, and what to do: the hf-s3ream [user guide](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#limits).
+Other limits: see the hf-s3ream [user guide](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#limits).
 
 ## Where to run a large migration
 
