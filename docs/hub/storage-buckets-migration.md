@@ -284,7 +284,7 @@ See [Copying files between repos and buckets](./storage-buckets#copying-files-be
 > [!WARNING]
 > hf-s3ream is an open-source community tool, not an officially supported Hugging Face product. Test it on a small prefix before using it for a large migration.
 
-[hf-s3ream](https://github.com/glutamatt/hf-s3ream) (Apache-2.0) copies an AWS S3 or Google Cloud Storage prefix into a bucket on [Jobs](./jobs). It is made for large copies, from a few TiB. With a mount and `hf sync`, all the data goes through one machine that you run, and the network of this machine limits the speed. hf-s3ream has no machine in the middle: many copier Jobs copy in parallel, from the source to the bucket.
+[hf-s3ream](https://github.com/glutamatt/hf-s3ream) (Apache-2.0) copies an AWS S3 or Google Cloud Storage prefix into a bucket on [Jobs](./jobs). It is made for large copies, from a few TiB. You have no machine to manage. And no single network card limits the speed: many copier Jobs copy in parallel, each one straight from the source to the bucket.
 
 ### Why use hf-s3ream
 
@@ -294,7 +294,7 @@ hf-s3ream is designed to make a large copy simple and fast:
 - **Time and cost known first.** A short dry run reads the list of files and proposes a plan, with the estimated time and Jobs cost. It picks the machine type and the number of copiers for you. `--max-cost` refuses a copy over your budget.
 - **The work is shared automatically.** The list of files is split into parts of similar size, one for each copier. Parts with many small files and parts with a few large files get different settings.
 - **Fast, without wasted cost.** hf-s3ream adds copiers while the copy gets faster, and stops when more copiers don't help. When the storage slows down, it uses fewer. You don't pay for copiers that add no speed.
-- **Efficient copiers.** Each copier reads and uploads at the same time, in memory only, with no local disk. It reads large files in parallel parts. Like `hf sync`, it uploads through the [Xet](./xet/index) client.
+- **Efficient copiers.** Each copier reads and uploads at the same time, in memory only, with no local disk. It reads large files in parallel parts, and uploads through the [Xet](./xet/index) client.
 - **Reliable.** A part that fails is copied again automatically. At the end, the bucket is checked against the source (file names and sizes), and missing files are listed with the command that copies them again.
 - **Easy to follow.** Live progress, time left, and cost so far: in the terminal, or on a live graph in the Space. `--json` gives one event per line for scripts and coding agents.
 
