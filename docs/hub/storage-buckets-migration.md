@@ -284,11 +284,19 @@ See [Copying files between repos and buckets](./storage-buckets#copying-files-be
 > [!WARNING]
 > hf-s3ream is an open-source community tool, not an officially supported Hugging Face product. Test it on a small prefix before using it for a large migration.
 
-[hf-s3ream](https://github.com/glutamatt/hf-s3ream) (Apache-2.0) copies an AWS S3 or Google Cloud Storage prefix into a bucket on [Jobs](./jobs). A planner Job splits the prefix into parts, and many copier Jobs copy these parts in parallel. The data goes from the source to the bucket without going through a machine that you run. Like `hf sync`, the copiers write through the [Xet](./xet/index) client.
+[hf-s3ream](https://github.com/glutamatt/hf-s3ream) (Apache-2.0) copies an AWS S3 or Google Cloud Storage prefix into a bucket on [Jobs](./jobs). It is made for large copies, from a few TiB. With a mount and `hf sync`, all the data goes through one machine that you run, and the network of this machine limits the speed. hf-s3ream has no machine in the middle: many copier Jobs copy in parallel, from the source to the bucket.
 
-### Best for large copies
+### Why use hf-s3ream
 
-hf-s3ream is best for a large copy, from a few TiB, out of AWS S3 or Google Cloud Storage. You have no machine to choose, keep running, and watch: the copy runs on Jobs, and its speed grows with the number of copiers. Before anything is copied, you see the estimated time and cost. You can resume an interrupted copy, and the destination is checked at the end.
+hf-s3ream is designed to make a large copy simple and fast:
+
+- **No machine to run.** The copy runs on Jobs, straight from the source to the bucket. You don't set up a VM, keep it running for hours, or watch it. Closing the terminal or the browser tab doesn't stop the copy.
+- **Time and cost known first.** A short dry run reads the list of files and proposes a plan, with the estimated time and Jobs cost. It picks the machine type and the number of copiers for you. `--max-cost` refuses a copy over your budget.
+- **The work is shared automatically.** The list of files is split into parts of similar size, one for each copier. Parts with many small files and parts with a few large files get different settings.
+- **Fast, without wasted cost.** hf-s3ream adds copiers while the copy gets faster, and stops when more copiers don't help. When the storage slows down, it uses fewer. You don't pay for copiers that add no speed.
+- **Efficient copiers.** Each copier reads and uploads at the same time, in memory only, with no local disk. It reads large files in parallel parts. Like `hf sync`, it uploads through the [Xet](./xet/index) client.
+- **Reliable.** A part that fails is copied again automatically. At the end, the bucket is checked against the source (file names and sizes), and missing files are listed with the command that copies them again.
+- **Easy to follow.** Live progress, time left, and cost so far: in the terminal, or on a live graph in the Space. `--json` gives one event per line for scripts and coding agents.
 
 Use [a mount and `hf sync`](#from-aws-s3-or-s3-compatible-storage) instead when:
 
@@ -302,7 +310,7 @@ Two limits set the time of a copy:
 - **The bytes.** In our tests, each copier sent about 1.1 GiB/s, and a copy runs up to 64 copiers at the same time.
 - **The files.** In our tests, a bucket registered about 1,000 files per second. With many small files, this limit sets the time, and more copiers don't help: 10 million files take about three hours.
 
-Before anything is copied, a dry run does this calculation on your own source, and shows the estimated time and Jobs cost. For scale: in our largest test (December 2026), with files of about 90 MiB, hf-s3ream copied more than 1,000 TiB across 11.7 million files in less than 6 hours, for less than $1 of Jobs per TiB. The [hf-s3ream blog post](https://huggingface.co/blog/hf-s3ream) gives the details.
+The dry run does this calculation on your own source. For scale: in our largest test (December 2026), with files of about 90 MiB, hf-s3ream copied more than 1,000 TiB across 11.7 million files in less than 6 hours, for less than $1 of Jobs per TiB. The [hf-s3ream blog post](https://huggingface.co/blog/hf-s3ream) gives the details.
 
 ### Start a copy
 
@@ -321,28 +329,17 @@ export CLOUDSDK_STORAGE_GS_XML_SECRET_ACCESS_KEY=<secret>
 hf s3ream gs://my-gcs-bucket/my/prefix/ hf://buckets/<namespace>/<bucket>
 ```
 
-1. **The plan.** A short dry-run Job lists the source and proposes a plan, with the estimated time and Jobs cost. With `--dry-run`, the command stops here: nothing is copied or created.
-2. **The copy.** After you confirm, one planner Job starts the copier Jobs. It adds copiers while they make the copy faster. If the destination bucket doesn't exist, it is created as a private bucket.
-3. **The check.** At the end, the planner compares the destination with the source: file names and sizes, not their content.
+The command shows the plan, and starts the copy only after you confirm. With `--dry-run`, it stops after the plan: nothing is copied or created. A missing destination bucket is created as a private bucket. Each file keeps its path below the prefix: `my/prefix/a/b.bin` becomes `a/b.bin` in the bucket. Other useful options: `--no-sign-request` for a public bucket (for example from the [AWS Open Data registry](https://registry.opendata.aws/)), `--namespace <org>` to run and bill the Jobs under an organization, and `--yes`, `--detach` and `--json` for scripts and coding agents. `hf s3ream --help` lists them all.
 
-Each file keeps its path below the prefix: `my/prefix/a/b.bin` becomes `a/b.bin` in the bucket. Useful options:
-
-- `--no-sign-request` reads a public bucket, for example from the [AWS Open Data registry](https://registry.opendata.aws/), with no credentials.
-- `--max-cost USD` doesn't start the copy if the estimate is higher.
-- `--namespace <org>` runs the Jobs under an organization, which pays for them.
-- `--yes`, `--detach` and `--json` are for scripts and coding agents. `hf s3ream --help` lists all options.
-
-From a browser, the [hf-s3ream Space](https://huggingface.co/spaces/glutamatt/hf-s3ream) starts the same copy, with nothing to install. Sign in with Hugging Face, and enter the source, the destination, and the keys that can read the source: AWS keys, or the HMAC key for a `gs://` source. For a public bucket, turn on **Public bucket** instead. **Analyze** shows the plan, and creates the destination bucket (private) if it doesn't exist. **Run copy** starts the copy and shows it on a live graph.
+From a browser, the [hf-s3ream Space](https://huggingface.co/spaces/glutamatt/hf-s3ream) starts the same copy, with nothing to install. Sign in with Hugging Face, and enter the source, the destination, and the keys that can read the source: AWS keys, or the HMAC key for a `gs://` source. For a public bucket, turn on **Public bucket** instead. **Analyze** shows the plan, and creates the destination bucket (private) if it doesn't exist. **Run copy** starts the copy.
 
 ### Follow, stop, or resume a copy
-
-The copy keeps running if you close the terminal or the browser tab.
 
 - From a terminal, `hf s3ream attach <run>` follows the copy again, `hf s3ream status <run>` shows where it is, and `hf s3ream stop <run>` stops it. `<run>` is the label printed at the start, or the planner Job ID.
 - In the Space, open the same page address again to follow the copy, and click **Stop copy** to stop it.
 - You can also cancel the planner Job on your [Jobs page](https://huggingface.co/jobs) or with `hf jobs cancel <planner-job-id>`: the planner cancels its copiers.
 
-Files already copied stay in the bucket. To finish an interrupted copy, run it again with `--skip-existing` (**Skip existing** in the Space): files already in the bucket with the same path and size are skipped. Files added to the source after the start are counted but not copied: run the copy again with `--skip-existing` to copy them.
+Files already copied stay in the bucket. To finish an interrupted copy, or to copy the files added to the source after the start, run it again with `--skip-existing` (**Skip existing** in the Space): files already in the bucket with the same path and size are skipped.
 
 ### Costs, credentials, and limits
 
