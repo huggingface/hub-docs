@@ -327,7 +327,11 @@ Files already copied stay in the bucket. To finish a copy, or to copy files adde
 - **Credentials.** The keys go to the Jobs as encrypted secrets. Use a read-only key: for S3, limited to the prefix ([minimal policy](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#minimal-aws-policy)); for Cloud Storage, a service account with `roles/storage.objectViewer` on the bucket ([details](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#a-source-on-google-cloud-storage)).
 - **What is copied.** File names and bytes only: no versions, metadata, or tags. Some key names aren't valid in a bucket: see the [naming rules](./storage-buckets-s3#object-key-naming).
 
-Other limits: see the hf-s3ream [user guide](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#limits).
+More in the hf-s3ream documentation:
+
+- [User guide](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md): credentials and the minimal AWS policy, the plan, how to stop or run a copy again, and all the limits.
+- [CLI reference](https://github.com/glutamatt/hf-s3ream/blob/main/cli/README.md): all options, `--local`, and the JSON events and exit codes for scripts and coding agents.
+- [How it works](https://github.com/glutamatt/hf-s3ream/blob/main/docs/ARCHITECTURE.md): the Jobs of a copy, and [how the number of copiers is chosen](https://github.com/glutamatt/hf-s3ream/blob/main/docs/ADAPTIVE-CONCURRENCY.md).
 
 ## Where to run a large migration
 
