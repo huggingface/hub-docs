@@ -13,7 +13,7 @@ Wherever you can, make your data readable as a filesystem and run `hf sync`. It 
 | Google Cloud Storage | [Mount with `gcsfuse`, then `hf sync`](#from-google-cloud-storage-or-azure-blob-storage) | [hf-s3ream](#very-large-s3-prefixes-with-hf-s3ream) for large copies, rclone, or a [Job](#run-the-migration-in-the-background-with-jobs) |
 | Azure Blob Storage | [Mount with `blobfuse2`, then `hf sync`](#from-google-cloud-storage-or-azure-blob-storage) | rclone, or a [Job](#run-the-migration-in-the-background-with-jobs) |
 | A Hub repository or another bucket | [`hf buckets cp` (server-side)](#from-a-hub-repository-or-another-bucket) | — |
-| Large AWS S3 or Cloud Storage prefix (a few TiB or more) | [hf-s3ream](#very-large-s3-prefixes-with-hf-s3ream) | Mount + `hf sync`, [split by subpath](#split-by-subpath-experimental) |
+| Large AWS S3 or Google Cloud Storage prefix (a few TiB or more) | [hf-s3ream](#very-large-s3-prefixes-with-hf-s3ream) | Mount + `hf sync`, [split by subpath](#split-by-subpath-experimental) |
 
 Why `hf sync` is the default:
 
@@ -279,7 +279,7 @@ hf buckets cp hf://buckets/<namespace>/<bucket-a>/<path> hf://buckets/<namespace
 
 See [Copying files between repos and buckets](./storage-buckets#copying-files-between-repos-and-buckets) for the Python equivalent.
 
-## Very large S3 or Cloud Storage prefixes with hf-s3ream[[very-large-s3-prefixes-with-hf-s3ream]]
+## Very large S3 or Google Cloud Storage prefixes with hf-s3ream[[very-large-s3-prefixes-with-hf-s3ream]]
 
 > [!WARNING]
 > hf-s3ream is an open-source community tool, not an officially supported Hugging Face product. Test it on a small prefix before using it for a large migration.
@@ -289,9 +289,9 @@ See [Copying files between repos and buckets](./storage-buckets#copying-files-be
 ### What it does
 
 - **Plan.** A short dry run lists the source and shows the estimated time and Jobs cost. `--max-cost` sets a budget.
-- **Split and scale.** The files are split into parts, one for each copier. Copiers are added while the throughput grows, and fewer are used when the storage slows down.
+- **Split and scale.** The file list is split into key ranges, one for each copier. Copiers are added while the throughput grows, and fewer are used when the storage slows down.
 - **Copy.** Each copier reads and uploads at the same time, in memory, with no local disk.
-- **Retry and check.** A part that fails runs again, and the data already stored is not uploaded again. At the end, the file names and sizes in the bucket are compared with the source.
+- **Retry and check.** A key range that fails runs again, and the data already stored is not uploaded again. At the end, the file names and sizes in the bucket are compared with the source.
 
 Use [a mount and `hf sync`](#from-aws-s3-or-s3-compatible-storage) instead when:
 
@@ -302,7 +302,7 @@ In our tests, a bucket registered about 1,000 files per second. So with many sma
 
 ### Start a copy
 
-From a terminal, install the [extension](https://huggingface.co/docs/huggingface_hub/guides/cli-extensions) of the `hf` CLI (version 2.4 or later). It uses your `hf auth login` token, and the AWS credentials from your environment or AWS CLI profile.
+From a terminal, install the [extension](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-extensions) of the `hf` CLI (version 2.4 or later). It uses your `hf auth login` token, and the AWS credentials from your environment or AWS CLI profile.
 
 ```bash
 hf extensions install glutamatt/hf-s3ream
@@ -311,7 +311,7 @@ hf s3ream s3://my-source-bucket/my/prefix/ hf://buckets/<namespace>/<bucket>
 
 For Google Cloud Storage, use a `gs://` source with an HMAC key: see [A source on Google Cloud Storage](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#a-source-on-google-cloud-storage).
 
-The command shows the plan and asks before it starts the copy. `--dry-run` stops after the plan. A missing bucket is created as private. `my/prefix/a/b.bin` becomes `a/b.bin` in the bucket. Other options: `--no-sign-request` for a public bucket, and `--namespace <org>` to bill an organization (`hf s3ream --help` lists them all).
+The command shows the plan and asks before it starts the copy. A missing bucket is created as private once you confirm. `--dry-run` stops after the plan, without creating the bucket. `my/prefix/a/b.bin` becomes `a/b.bin` in the bucket. Other options: `--no-sign-request` for a public bucket, and `--namespace <org>` to bill an organization (`hf s3ream --help` lists them all).
 
 From a browser, the [hf-s3ream Space](https://huggingface.co/spaces/glutamatt/hf-s3ream) starts the same copy: sign in, enter the source, the destination and the keys (or turn on **Public bucket**), click **Analyze** to see the plan, then **Run copy**.
 
@@ -324,7 +324,7 @@ Files already copied stay in the bucket. To finish a copy, or to copy files adde
 ### Costs, credentials, and limits
 
 - **Costs.** Jobs are billed by the minute to your account, which needs a positive [credit balance](https://huggingface.co/settings/billing). AWS or Google bills data transfer to the owner of the source bucket: see [where to run a large migration](#where-to-run-a-large-migration).
-- **Credentials.** The keys go to the Jobs as encrypted secrets. Use a read-only key: for S3, limited to the prefix ([minimal policy](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#minimal-aws-policy)); for Cloud Storage, a service account with `roles/storage.objectViewer` on the bucket ([details](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#a-source-on-google-cloud-storage)).
+- **Credentials.** The keys go to the Jobs as encrypted secrets. Use a read-only key: for S3, limited to the prefix ([minimal policy](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#minimal-aws-policy)); for Google Cloud Storage, a service account with `roles/storage.objectViewer` on the bucket ([details](https://github.com/glutamatt/hf-s3ream/blob/main/docs/GUIDE.md#a-source-on-google-cloud-storage)).
 - **What is copied.** File names and bytes only: no versions, metadata, or tags. Some key names aren't valid in a bucket: see the [naming rules](./storage-buckets-s3#object-key-naming).
 
 More in the hf-s3ream documentation:
