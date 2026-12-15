@@ -215,16 +215,17 @@ New usage billed to the resource group is refused with an authorization error:
 - **Inference Providers**: requests billed to the group are rejected.
 - **Jobs**: creating, resubmitting or resuming a job in the group is rejected, scheduled jobs included.
 - **Spaces**: upgrading a Space in the group to paid hardware is rejected.
-- **Inference Endpoints**: creating or updating an endpoint in the group is rejected.
+- **Inference Endpoints**: creating, updating or resuming an endpoint in the group is rejected.
 
 Workloads that are already running in the group are stopped as well, shortly after the limit is reached:
 
 - Paid **Spaces** are paused. Spaces on free hardware are left alone, and so are Spaces running on a [hardware grant](./spaces-gpus).
 - **Jobs** are cancelled, with `Resource group spend limit reached` as their stop reason.
+- Running **Inference Endpoints** are paused.
 
-Running **Inference Endpoints** are not stopped or paused. They keep running and billing, and can still be resumed or woken up from scale-to-zero. Pause them yourself to stop the spend.
+Requests to an Inference Endpoint, including ones that wake it up from scale-to-zero, are not blocked by the limit itself: the endpoint keeps serving until it is paused.
 
-Raising the limit, or the start of a new month, lets members start new workloads again. Spaces and Jobs that were stopped are not restarted automatically.
+Raising the limit, or the start of a new month, lets members start new workloads again. Spaces, Jobs and Inference Endpoints that were stopped are not restarted automatically.
 
 You can also set spend limits programmatically, see [Set spend limits via API](./programmatic-user-access-control#set-spend-limits-via-api), or with `hf resource-groups update --spend-limit` (see [Manage Resource Groups from the CLI](#manage-resource-groups-from-the-cli)).
 
