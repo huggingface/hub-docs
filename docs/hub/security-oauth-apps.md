@@ -8,7 +8,7 @@ By default, any OAuth app a member authorizes can access the organization's reso
 With restrictions on:
 
 - An OAuth token from an unapproved app has no member rights in the organization. It can still read the organization's public resources.
-- Approval is per app. Once you approve an OAuth app, every member who selected the organization gets access, without authorizing the app again.
+- Approval is per app. Once you approve an OAuth app, access is granted to it for every member who previously requested access, without authorizing the app again.
 - Hugging Face apps and the organization's own apps, listed under [**Organization apps**](./oauth#organization-owned-oauth-apps), are always allowed.
 - Spaces that use [OAuth](./spaces-oauth) need approval like any other app, even when the organization owns them, because any member with write access can turn OAuth on in a Space.
 
@@ -58,6 +58,6 @@ The **OAuth app requests** list on the **Access policy** tab shows every app mem
 For each request, you can:
 
 - Click **Approve** to let the app access the organization. The member who requested it receives an email.
-- Click **Deny** to block it. Denying an app doesn't revoke existing tokens. The app loses access to the organization's resources on its next request, and members keep their personal authorization.
+- Click **Deny** to block it. The app loses access to the organization's resources on its next request, and members keep their personal authorization.
 
 Policy changes, requests, and decisions are recorded in the organization's [audit logs](./audit-logs#oauth-apps).
