@@ -112,6 +112,8 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Events:** `oauth.app.secret.rotate`, `oauth.app.secret.delete`, `oauth.app.secret.expire`
 - **Token issuance** — Tokens issued to members through the organization's [Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693) app.
   - **Event:** `oauth.token`
+- **OAuth app access policy** — Turning [OAuth app access restrictions](./security-oauth-apps) on or off, member requests for an app, and admin approvals and denials. Request, approval and denial events include the app's name and client ID.
+  - **Events:** `org.oauth_app_approval.enabled`, `org.oauth_app_approval.disabled`, `org.oauth_app_approval.requested`, `org.oauth_app_approval.approved`, `org.oauth_app_approval.denied`
 - **Token revocation**: Revocation of an OAuth token with access to the organization, after it was submitted to the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint.
   - **Event:** `oauth.token.revoke`
 
