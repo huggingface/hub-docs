@@ -9,7 +9,7 @@ Paper pages allow people to find artifacts related to a paper such as models, da
 
 ## Linking a Paper to a model, dataset or Space
 
-If the repository card (`README.md`) includes a link to a Paper page (either on HF or an Arxiv abstract/PDF), the Hugging Face Hub will extract the arXiv ID and link the paper to the repository.
+If the repository card (`README.md`) includes a link to a Paper page (either on HF or an arXiv abstract/PDF), the Hugging Face Hub will extract the arXiv ID and link the paper to the repository.
 
 On model and dataset pages, up to five linked papers are listed in the right sidebar:
 
@@ -59,8 +59,8 @@ Yes. If you are an author of the paper or the person who submitted it to [Daily 
 
 ### Do you support ACL anthology?
 
-We're starting with Arxiv as it accounts for 95% of the paper URLs Hugging Face users have linked in their repos organically. We'll check how this evolve and potentially extend to other paper hosts in the future.
+We're starting with arXiv as it accounts for 95% of the paper URLs Hugging Face users have linked in their repos organically. We'll check how this evolves and potentially extend to other paper hosts in the future.
 
 ### Can I have a Paper page even if I have no model/dataset/Space?
 
-Yes. You can go to [the main Papers page](https://huggingface.co/papers), click search and write the name of the paper or the full Arxiv id. If the paper does not exist, you will get an option to index it. You can also just visit the page `hf.co/papers/xxxx.yyyyy` replacing with the arxiv id of the paper you wish to index.
+Yes. You can go to [the main Papers page](https://huggingface.co/papers), click search and write the name of the paper or the full arXiv ID. If the paper does not exist, you will get an option to index it. You can also just visit the page `hf.co/papers/xxxx.yyyyy` replacing with the arXiv ID of the paper you wish to index.

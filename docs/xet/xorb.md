@@ -54,7 +54,7 @@ The chunk header is serialized as follows:
 - **Compression Type** (1 byte): Algorithm used for compression (See mapping below)
 - **Uncompressed Size** (3 bytes): Size of raw chunk data (before compression) as a 3 byte little-endian unsigned integer.
 
-Both Compressed and Uncompressed Size can fit in a 3 byte integer, given that that a raw uncompressed chunk can be 128KiB at most,
+Both Compressed and Uncompressed Size can fit in a 3 byte integer, given that a raw uncompressed chunk can be 128KiB at most,
 requiring 18 binary digits to represent.
 If utilizing the intended compression scheme results in a larger compressed chunk then the chunk SHOULD be stored uncompressed with then
 the uncompressed size also being at a maximum of 128KiB.
