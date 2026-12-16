@@ -1,4 +1,4 @@
-# OAuth app access policy
+# OAuth apps access policy
 
 > [!WARNING]
 > This feature is part of the <a href="https://huggingface.co/enterprise">Team & Enterprise</a> plans.
