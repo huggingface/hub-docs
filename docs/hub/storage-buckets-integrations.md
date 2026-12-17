@@ -16,6 +16,19 @@ df = pd.read_parquet("hf://buckets/username/my-bucket/data.parquet")
 df.to_parquet("hf://buckets/username/my-bucket/output.parquet")
 ```
 
+## Polars
+
+[Polars](https://pola.rs/) reads `hf://buckets/` paths natively in its `scan_*` and `read_*` functions (Parquet, CSV, NDJSON, IPC), including globs and directories, with predicate and projection pushdown:
+
+```python
+import polars as pl
+
+lf = pl.scan_parquet("hf://buckets/username/my-bucket/data/**/*.parquet")
+df = lf.filter(pl.col("score") > 0.5).collect()
+```
+
+Buckets are not versioned, so `@revision` syntax does not apply. Native `hf://buckets/` access is read-only; to write to a bucket from Polars, use the [S3-compatible API](./storage-buckets-s3) or [`HfFileSystem`](/docs/huggingface_hub/guides/hf_file_system). See [Polars on the Hub](./datasets-polars) for authentication and optimization options.
+
 ## Dask
 
 Dask reads and writes lazily, one partition per file, so you can process datasets larger than memory straight from a bucket:

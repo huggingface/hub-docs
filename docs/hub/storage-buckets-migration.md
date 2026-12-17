@@ -353,7 +353,7 @@ Sizing starting points, to validate on a test run:
 ## Next steps
 
 - **Use the data in place.** Mount the bucket as a local filesystem with [hf-mount](./storage-buckets-access#mount-as-a-local-filesystem), or as a [volume in Jobs and Spaces](./storage-buckets-access#volume-mounts-in-jobs-and-spaces).
-- **Read it from your tools.** pandas, Dask, PyArrow, Daft, DuckDB, 🤗 Datasets, and Spark read `hf://buckets/...` paths directly. See [Bucket Integrations](./storage-buckets-integrations).
+- **Read it from your tools.** pandas, Polars, Dask, PyArrow, Daft, DuckDB, 🤗 Datasets, and Spark read `hf://buckets/...` paths directly. See [Bucket Integrations](./storage-buckets-integrations).
 
 > [!WARNING]
 > Don't run a bulk ingest through a mount. hf-mount stages writes in an on-disk cache (`/tmp/hf-mount-cache` by default), and a large migration through it can fill that disk. Use one of the paths above to get data into a bucket. If you must write a lot through a mount, point the cache at a disk with plenty of free space: `hf-mount start --cache-dir /mnt/big bucket <namespace>/<bucket> /mnt/data` (the flag goes before `bucket`).
