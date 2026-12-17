@@ -203,7 +203,7 @@ Things to know:
 
 - Exchanged tokens are read-only and can't access private repos, including your organization's own. Use a [service account token](./enterprise-service-accounts#managing-access-tokens) for those.
 - Exchanged tokens can also read gated repos of other organizations once an access request for the service account is accepted, plus any [optional capabilities](#optional-capabilities-for-account-tokens) enabled on the publisher.
-- With **Allow Inference Providers calls**, requests are billed to the service account itself unless you bill them to your organization with the `X-HF-Bill-To: <org>` header (`bill_to` in the `huggingface_hub` / `huggingface.js` clients).
+- With **Allow Inference Providers calls**, you must bill requests to your organization with the `X-HF-Bill-To: <org>` header (`bill_to` in the `huggingface_hub` / `huggingface.js` clients). Service accounts have no billing account of their own.
 - Exchanged tokens are subject to your organization's [Network Security](./enterprise-network-security) IP restrictions. Your organization's SSO doesn't apply to them.
 - Removing a publisher stops new exchanges, but tokens already issued stay valid until they expire. Deleting the service account revokes its tokens immediately.
 - The issuer must be reachable over public HTTPS so the Hub can fetch its OIDC discovery document. For self-hosted Kubernetes clusters, publish the cluster's service account issuer discovery document and keys publicly.
