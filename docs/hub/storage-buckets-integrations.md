@@ -27,7 +27,7 @@ lf = pl.scan_parquet("hf://buckets/username/my-bucket/data/**/*.parquet")
 df = lf.filter(pl.col("score") > 0.5).collect()
 ```
 
-Buckets are not versioned, so `@revision` syntax does not apply. Native `hf://buckets/` access is read-only; to write to a bucket from Polars, use the [S3-compatible API](./storage-buckets-s3) or [`HfFileSystem`](/docs/huggingface_hub/guides/hf_file_system). See [Polars on the Hub](./datasets-polars) for authentication and optimization options.
+Native `hf://buckets/` access is read-only; to write to a bucket from Polars, use the [S3-compatible API](./storage-buckets-s3) or [`HfFileSystem`](/docs/huggingface_hub/guides/hf_file_system). See [Polars on the Hub](./datasets-polars) for authentication and optimization options.
 
 ## Dask
 
