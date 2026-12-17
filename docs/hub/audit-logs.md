@@ -75,6 +75,10 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Event:** `org.rotate_token`
   - Token approval system — Enabling or disabling the policy, authorization requests, approvals, denials, and revocations.
   - **Events:** `org.token_approval.enabled`, `org.token_approval.disabled`, `org.token_approval.authorization_request`, `org.token_approval.authorization_request.authorized`, `org.token_approval.authorization_request.revoked`, `org.token_approval.authorization_request.denied`
+  - Fine-grained tokens policy — Enabling or disabling the policy.
+  - **Events:** `org.token_fine_grained.enabled`, `org.token_fine_grained.disabled`
+  - Existing read/write tokens exemption — Enabling or disabling the exemption.
+  - **Events:** `org.token_classic_exemption.enabled`, `org.token_classic_exemption.disabled`
   - Repository-scoped tokens — Enabling or disabling the policy.
   - **Events:** `org.token_repo_scope.enabled`, `org.token_repo_scope.disabled`
   - SSO — Logins and joins via SSO, and members authorizing or deauthorizing their access tokens and SSH keys.
@@ -112,6 +116,8 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Events:** `oauth.app.secret.rotate`, `oauth.app.secret.delete`, `oauth.app.secret.expire`
 - **Token issuance** — Tokens issued to members through the organization's [Token Exchange](./oauth#token-exchange-for-organizations-rfc-8693) app.
   - **Event:** `oauth.token`
+- **OAuth app access policy** — Turning [OAuth app access restrictions](./security-oauth-apps) on or off, member requests for an app, and admin approvals and denials. Request, approval and denial events include the app's name and client ID.
+  - **Events:** `org.oauth_app_approval.enabled`, `org.oauth_app_approval.disabled`, `org.oauth_app_approval.requested`, `org.oauth_app_approval.approved`, `org.oauth_app_approval.denied`
 - **Token revocation**: Revocation of an OAuth token with access to the organization, after it was submitted to the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint.
   - **Event:** `oauth.token.revoke`
 

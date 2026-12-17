@@ -19,6 +19,8 @@ You can find the Space URL along with examples snippets of how to embed it direc
 <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-embed-option-dark.png"/>
 </div>
 
+Owners of public and protected Spaces can also find the direct `*.hf.space` URL in the Space settings, in the visibility section. Opening the Space from this URL is useful for apps that use [Sign in with Hugging Face](./spaces-oauth), which may not work well inside the iframe (see [Cookie limitations in Spaces](./spaces-cookie-limitations)).
+
 ## Embedding with IFrames
 
 The default embedding method for a Space is using IFrames. Add in the HTML location where you want to embed your Space the following element:

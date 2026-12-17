@@ -32,7 +32,7 @@ Fine-grained tokens display their specific permissions:
 
 Revoked tokens are hidden from the listing by default. Use the **Show revoked tokens** toggle above the list to include them in the view.
 
-A **REVOKED** status badge is shown for any revoked token regardless of the organization's token policy. **PENDING**, **APPROVED**, and **DENIED** badges only appear in organizations with the "Require administrator approval" policy enabled, as those states are only created by the approval flow.
+A **REVOKED** status badge is shown for any revoked token regardless of the organization's token policy. **PENDING**, **APPROVED**, and **DENIED** badges only appear in organizations with the "Require administrator approval" policy enabled, as those states are only created by the approval flow. An **EXEMPT** badge marks read/write tokens exempted from the policy with [Only enforce restrictions for newly created tokens](#exempting-existing-readwrite-tokens).
 
 ## Token Policy
 
@@ -50,12 +50,23 @@ Team & Enterprise organization administrators can enforce the following policies
     <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/tokens-management-policy-repo-scope-dark.png" alt="Token policy settings with Only access via fine-grained tokens selected and Require repository-scoped tokens checked" />
 </div>
 
+### Exempting Existing Read/Write Tokens
+
+With "Only access via fine-grained tokens" selected, administrators can also check **Only enforce restrictions for newly created tokens**. Members' existing read/write tokens then keep working on organization resources, so members can migrate to fine-grained tokens at their own pace.
+
+- Only read/write tokens created before the option was enabled are exempt. Read/write tokens created afterwards are rejected, and fine-grained tokens always follow the policy (including "Require administrator approval" and "Require repository-scoped tokens").
+- Exempt tokens stay exempt when they are refreshed.
+- Exempt tokens can still be [revoked](#revoking-tokens).
+- Disabling the option makes the policy apply to all read/write tokens again. Re-enabling it later only exempts tokens created before it was re-enabled.
+
+Exempt tokens are shown with an **EXEMPT** status badge in the token listing.
+
 ### Require Repository-Scoped Tokens
 
 > [!WARNING]
 > This feature is part of the <a href="https://huggingface.co/enterprise">Enterprise</a> plan and above.
 
-With "Only access via fine-grained tokens" selected, administrators can also check **Require repository-scoped tokens**. Member tokens then can't hold repository permissions (like reading contents or opening PRs) on the whole organization: members select specific repositories under **Repositories permissions** instead. Org permissions that don't act on repositories, like Inference Providers calls or org settings, keep working.
+With "Only access via fine-grained tokens" selected, administrators can also check **Require repository-scoped tokens**. Member tokens then can't hold repository permissions (like reading contents or opening PRs) on the whole organization: members select specific repositories under **Repositories permissions**, or [Resource Groups](./security-resource-groups) under **Resource groups permissions**, instead. Org permissions that don't act on repositories, like Inference Providers calls or org settings, keep working.
 
 - Tokens with organization-wide repository permissions can't be created, and existing ones receive a `403` error on organization resources: _"Due to the organization token policy, your token can't have repository permissions on the whole organization. Scope it to specific repositories instead."_
 - If "Require administrator approval" is also enabled, these tokens can't be approved until their owner scopes them to specific repositories.
@@ -68,6 +79,8 @@ When token policy is set to "Require administrator approval", organization admin
 - **Pending** tokens are awaiting an administrator decision
 - **Approved** tokens have been authorized and are active
 - **Denied** tokens have been blocked from accessing organization resources
+
+Tokens scoped to the organization's repositories or [Resource Groups](./security-resource-groups) go through the same review, and their detail page lists those repositories and Resource Groups with the permissions requested. If the owner of an approved token adds permissions, repositories, or Resource Groups of the organization, the token goes back to **Pending**.
 
 When a token is approved or denied, the token owner receives an email notification.
 
@@ -113,7 +126,7 @@ curl -H "Authorization: Bearer ${ADMIN_HF_TOKEN}" \
 
 The response is an array of member access tokens. See the OpenAPI reference for the full schema: <a href="https://huggingface.co/spaces/huggingface/openapi#tag/orgs/GET/api/organizations/%7Bname%7D/settings/tokens" rel="nofollow">GET /api/organizations/<name>/settings/tokens</a>
 
-By default, revoked tokens are hidden; pass `q=status:all` to include them, like the **Show revoked tokens** toggle in the UI.
+By default, revoked tokens are hidden; pass `q=status:all` to include them, like the **Show revoked tokens** toggle in the UI. When existing read/write tokens are exempted from the policy, pass `q=status:exempt` to list only exempt tokens.
 
 ## Revoking Tokens
 

@@ -24,7 +24,7 @@ To see more detailed usage docs, refer to the `huggingface_hub` docs for:
 
 - [Upload](https://huggingface.co/docs/huggingface_hub/guides/upload#faster-uploads)
 - [Download](https://huggingface.co/docs/huggingface_hub/guides/download#faster-downloads)
-- [Managing the `hf_xet` cache](https://huggingface.co/docs/huggingface_hub/guides/manage-cache#chunk-based-caching-xet)
+- [Managing the `hf_xet` cache](https://huggingface.co/docs/huggingface_hub/guides/manage-cache#xet-caching)
 
 ## Git
 <a id="git-xet"></a>
@@ -95,7 +95,7 @@ Using Homebrew:
 git xet uninstall
 brew uninstall git-xet
 ```
-If you used the installation script (for MacOS or Linux), run the following in your terminal:
+If you used the installation script (for macOS or Linux), run the following in your terminal:
 ```bash
 git xet uninstall
 sudo rm $(which git-xet)

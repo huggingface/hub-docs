@@ -51,8 +51,8 @@ Converts text to SQL queries on dataset pages (e.g. [open-r1/codeforces-cots](ht
 
 ## User Settings
 
-In your [Inference Providers settings](https://huggingface.co/settings/inference-providers), you can turn off any provider you don't want to use. The router never sends your requests to a provider you turned off, and pinning it with a suffix returns an error.
+In your [Inference Providers settings](https://huggingface.co/settings/inference-providers), you can turn off any provider you don't want to use. The router never sends your requests to a provider you turned off, and pinning it with a suffix returns an error. To also skip the providers OpenRouter routes to that aren't listed, turn off **Other OpenRouter providers**.
 
 ## Organization Settings
 
-Similar settings can be found in your Organization settings. They apply to every request [billed to the organization](./pricing#billing-for-team-and-enterprise-organizations), instead of the member's own settings. Additionally, you can see a graph of your team member's usage over time, helpful to centralize usage billing at the team level.
+The same settings, including **Other OpenRouter providers**, can be found in your Organization settings. They apply to every request [billed to the organization](./pricing#billing-for-team-and-enterprise-organizations), instead of the member's own settings. Additionally, you can see a graph of your team member's usage over time, helpful to centralize usage billing at the team level.

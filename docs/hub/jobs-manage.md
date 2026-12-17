@@ -36,11 +36,13 @@ Specify your organization `namespace` to list Jobs under your organization:
 
 ## Filter Jobs
 
-Your most-used labels are shown above the Jobs list with the number of Jobs using each; click one to filter by it, or type any `key=value` label:
+Open the Filters menu above the Jobs list to filter by label or hardware. It shows the labels and hardware flavors of your recent Jobs, with a count for each. Check one to filter by it. To filter by a value that isn't listed, type a key=value label or a hardware flavor (such as a10g-small) and press Enter.
+
+A Job is shown when it has all the selected labels and runs on one of the selected hardware flavors:
 
 <div class="flex justify-center">
-<img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-labels-page.png"/>
-<img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-labels-page-dark.png"/>
+<img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-filters-selected.png"/>
+<img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/jobs-filters-selected-dark.png"/>
 </div>
 
 In the CLI, filter by status with `--status` and by label with `--label key=value`. Repeat `--label` to require several labels at once:
@@ -273,9 +275,9 @@ Specify your organization `namespace` to cancel a Job under your organization:
 hf jobs cancel --namespace <my-org-name> <job_id>
 ```
 
-## MacOS menu bar
+## macOS menu bar
 
-Find your list of Jobs in the MacOS [`hfjobs-menubar`](https://github.com/drbh/hfjobs-menubar) client:
+Find your list of Jobs in the macOS [`hfjobs-menubar`](https://github.com/drbh/hfjobs-menubar) client:
 
 <div class="flex justify-center">
 <img src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/jobs/macos-hfjobs-list.png"/>

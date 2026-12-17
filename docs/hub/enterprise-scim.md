@@ -49,21 +49,25 @@ To link a SCIM group, go to your organization's **SSO → SCIM** tab. Provisione
 
 Before linking, make sure the following conditions are met:
 
-- The Resource Group must have **no existing members**. Linking to a non-empty Resource Group is not allowed.
+- If the Resource Group isn't linked to a SCIM group yet, it must have **no existing members**.
 - The Resource Group must **not have auto-join enabled**. Auto-join (which automatically adds every new org member to the RG) is mutually exclusive with SCIM management. Disable auto-join on the RG before linking.
 
-A SCIM group can be linked to multiple Resource Groups, each with its own role.
+A SCIM group can be linked to multiple Resource Groups, each with its own role. Likewise, once a Resource Group is linked to a SCIM group, more SCIM groups can be linked to it, with the same role or a different one (for example, `read` for a readers group and `write` for a writers group).
+
+If a member belongs to several SCIM groups linked to the same Resource Group, they get the highest role among those links; any explicit role ranks above `inherit`. Being added to another group, or a change to a link's role, never lowers the role a member gets through another linked group.
+
+You can also link, update, and unlink SCIM groups with an access token. See [Link SCIM groups to Resource Groups via API](./programmatic-user-access-control#link-scim-groups-to-resource-groups-via-api).
 
 ### What happens after linking
 
 Once a SCIM group is linked to a Resource Group:
 
-- **Backfill**: Any members already in the SCIM group are immediately added to the Resource Group at the configured role.
+- **Backfill**: Any members already in the SCIM group are immediately added to the Resource Group at the configured role, unless they already get a higher role through another linked SCIM group.
 - **Ongoing sync**: Membership changes in your IdP are automatically reflected:
   - When a user is **added** to the group in your IdP, they are added to all linked Resource Groups.
   - When a user is **removed** from the group in your IdP, they are removed from all linked Resource Groups, except those the user is linked to through other SCIM groups. For those, the user's role will be updated to the “highest” role granted by the other SCIM groups.
   - When a SCIM group is **deleted** in your IdP, all its members are removed from the linked Resource Groups, except for users who belong to those Resource Groups through other SCIM groups. For each of those Resource Groups, users’ roles are updated to the “highest” role granted by the other SCIM groups.
-- **Role changes**: If you update the role on a link, all current group members' roles in that Resource Group are updated immediately, except for members whose role was [changed manually](#scim-managed-resource-groups).
+- **Role changes**: If you update the role on a link, all current group members' roles in that Resource Group are updated immediately, except for members who get a higher role through another linked SCIM group, and members whose role was [changed manually](#scim-managed-resource-groups).
 
 ### SCIM-managed Resource Groups
 

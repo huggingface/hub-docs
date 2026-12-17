@@ -9,7 +9,6 @@ For more details, check out:
   - curl: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/curl.ts
   - python: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/python.ts
   - javascript: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/js.ts
-- the "tasks" content for recommended models: https://huggingface.co/api/tasks
 --->
 
 ## Image to Image
@@ -25,12 +24,9 @@ Example applications:
 > For more details about the `image-to-image` task, check out its [dedicated page](https://huggingface.co/tasks/image-to-image)! You will find examples and related materials.
 
 
-### Recommended models
+### Available models
 
-- [black-forest-labs/FLUX.1-Kontext-dev](https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev): Powerful image editing model.
-- [kontext-community/relighting-kontext-dev-lora-v3](https://huggingface.co/kontext-community/relighting-kontext-dev-lora-v3): Image re-lighting model.
-
-Explore all available models and find the one that suits you best [here](https://huggingface.co/models?inference=warm&pipeline_tag=image-to-image&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
+Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag=image-to-image&inference_provider=all&sort=trending), or from the terminal with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
 ```bash
 hf models ls --warm --pipeline-tag image-to-image --sort trending_score
@@ -52,7 +48,7 @@ hf models ls --warm --pipeline-tag image-to-image --sort trending_score
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 
 | Payload |  |  |
@@ -70,7 +66,7 @@ hf models ls --warm --pipeline-tag image-to-image --sort trending_score
 
 #### Response
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **image** | _unknown_ | The output image returned as raw bytes in the payload. |
 

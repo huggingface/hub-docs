@@ -536,6 +536,8 @@
       title: Organization Cards
     - local: organizations-security
       title: Access Control in Organizations
+    - local: security-oauth-apps
+      title: OAuth Apps Access Policy
   - local: billing
     title: Billing
   - local: security

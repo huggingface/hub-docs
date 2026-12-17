@@ -9,15 +9,14 @@ Example applications:
 
 {{{tips.linksToTaskPage.automatic-speech-recognition}}}
 
-### Recommended models
-
-{{#each recommendedModels.automatic-speech-recognition}}
-- [{{this.id}}](https://huggingface.co/{{this.id}}): {{this.description}}
-{{/each}}
+### Available models
 
 {{{tips.listModelsLink.automatic-speech-recognition}}}
 
 ### Using the API
+
+> [!TIP]
+> Any OpenAI client works too, with `POST https://router.huggingface.co/v1/audio/transcriptions`. See [Speech and embeddings](../routing#speech-and-embeddings).
 
 {{{snippets.automatic-speech-recognition}}}
 

@@ -45,19 +45,10 @@ When prompted, paste your Hugging Face token. This handles authentication automa
 </hfoption>
 <hfoption id="javascript">
 
-You'll need your Hugging Face token. Get one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). We can set it as an environment variable in our app.
-
-```bash
-export HF_TOKEN="your_token_here"
-```
-
-```javascript
-// Add your token at the top of your script
-const HF_TOKEN = process.env.HF_TOKEN;
-```
+You'll need a Hugging Face token with inference permissions. Get one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained).
 
 > [!WARNING]
-> When we deploy our app to Hugging Face Spaces, we'll need to add our token as a secret. This is a secure way to handle the token and avoid exposing it in the code.
+> Because this JavaScript app runs directly in the browser as a Static Space, never hardcode your personal `HF_TOKEN` in client-side code or expose it in a public Space Variable (anyone viewing the page could read it). In the Static HTML app below, users paste their own token into a password field. If you want to keep your token private on the server, use a server-side backend such as Gradio (see the Python tab) or a Node.js server.
 
 </hfoption>
 </hfoptions>
@@ -108,6 +99,12 @@ For JavaScript, we'll create a clean HTML interface with native file upload and 
 <body>
   <h1>🎤 AI Meeting Notes</h1>
 
+  <input
+    type="password"
+    id="token"
+    placeholder="Enter your Hugging Face token (hf_...)"
+  />
+
   <div class="upload" onclick="document.getElementById('file').click()">
     <input type="file" id="file" accept="audio/*" />
     <p>Upload audio file</p>
@@ -115,6 +112,7 @@ For JavaScript, we'll create a clean HTML interface with native file upload and 
   </div>
 
   <div class="loading" id="loading">Processing...</div>
+  <div class="error" id="error"></div>
 
   <div class="results" id="results">
     <div class="result">
@@ -129,20 +127,30 @@ For JavaScript, we'll create a clean HTML interface with native file upload and 
 </body>
 ```
 
-This creates a clean drag-and-drop interface with styled results sections for the transcript and summary.
+This creates a clean interface with a password input for the user's token, file upload, and styled results sections for the transcript and summary.
 
 Our application can then use the `InferenceClient` from `huggingface.js` to call the transcription and summarization functions.
 
 ```javascript
 import { InferenceClient } from "https://esm.sh/@huggingface/inference";
 
-// Access the token from Hugging Face Spaces secrets
-const HF_TOKEN = window.huggingface?.variables?.HF_TOKEN;
-// Or if you're running locally, you can set it as an environment variable
-// const HF_TOKEN = process.env.HF_TOKEN;
+const show = (el) => (el.style.display = "block");
+const hide = (...els) => els.forEach((el) => (el.style.display = "none"));
+const showError = (msg) => {
+  const error = document.getElementById("error");
+  error.textContent = msg;
+  show(error);
+};
 
 document.getElementById("file").onchange = async (e) => {
   if (!e.target.files[0]) return;
+
+  const token = document.getElementById("token").value.trim();
+  if (!token) {
+    showError("Please enter your Hugging Face token first.");
+    e.target.value = "";
+    return;
+  }
 
   const file = e.target.files[0];
 
@@ -150,8 +158,8 @@ document.getElementById("file").onchange = async (e) => {
   hide(document.getElementById("results"), document.getElementById("error"));
 
   try {
-    const transcript = await transcribe(file);
-    const summary = await summarize(transcript);
+    const transcript = await transcribe(file, token);
+    const summary = await summarize(transcript, token);
 
     document.getElementById("transcript").textContent = transcript;
     document.getElementById("summary").textContent = summary;
@@ -178,11 +186,11 @@ We'll also need to implement the `transcribe` and `summarize` functions.
 Now let's implement the transcription using OpenAI's `whisper-large-v3` model for fast, reliable speech processing.
 
 > [!TIP]
-> We'll use the `auto` provider to automatically select the first available provider for the model. You can define your own priority list of providers in the [Inference Providers](https://huggingface.co/settings/inference-providers) page.
+> We'll use `provider="auto"` to automatically select an available provider for the model while skipping any providers turned off in your [Inference Providers settings](https://huggingface.co/settings/inference-providers).
 
 ```python
 def transcribe_audio(audio_file_path):
-    """Transcribe audio using fal.ai for speed"""
+    """Transcribe audio using an Inference Provider"""
     client = InferenceClient(provider="auto")
 
     # Pass the file path directly - the client handles file reading
@@ -200,17 +208,17 @@ def transcribe_audio(audio_file_path):
 Now let's implement the transcription using OpenAI's `whisper-large-v3` model for fast, reliable speech processing.
 
 > [!TIP]
-> We'll use the `auto` provider to automatically select the first available provider for the model. You can define your own priority list of providers in the [Inference Providers](https://huggingface.co/settings/inference-providers) page.
+> We'll use `provider: "auto"` to automatically select an available provider for the model while skipping any providers turned off in your [Inference Providers settings](https://huggingface.co/settings/inference-providers).
 
 ```javascript
 import { InferenceClient } from "https://esm.sh/@huggingface/inference";
 
-async function transcribe(file) {
-  const client = new InferenceClient(HF_TOKEN);
+async function transcribe(file, token) {
+  const client = new InferenceClient(token);
 
   const output = await client.automaticSpeechRecognition({
     data: file,
-    model: "openai/whisper-large-v3-turbo",
+    model: "openai/whisper-large-v3",
     provider: "auto",
   });
 
@@ -264,8 +272,8 @@ Next, we'll use a powerful language model like `deepseek-ai/DeepSeek-V4.1-Flash`
 We will define a custom prompt to ensure the output is formatted as a summary with action items and decisions made:
 
 ```javascript
-async function summarize(transcript) {
-  const client = new InferenceClient(HF_TOKEN);
+async function summarize(transcript, token) {
+  const client = new InferenceClient(token);
 
   const prompt = `Analyze this meeting transcript and provide:
     1. A concise summary of key points
@@ -279,21 +287,17 @@ async function summarize(transcript) {
     ## Action Items  
     ## Decisions Made`;
 
-  const response = await client.chatCompletion(
-    {
-      model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
-      messages: [
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-      max_tokens: 1000,
-    },
-    {
-      provider: "auto",
-    }
-  );
+  const response = await client.chatCompletion({
+    model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+    messages: [
+      {
+        role: "user",
+        content: prompt,
+      },
+    ],
+    max_tokens: 1000,
+    provider: "auto",
+  });
 
   return (
     response.choices?.[0]?.message?.content ||
@@ -474,10 +478,22 @@ For JavaScript deployment, create a simple static HTML file:
       input[type="file"] {
         display: none;
       }
+      input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+      }
     </style>
   </head>
   <body>
     <h1>🎤 AI Meeting Notes</h1>
+
+    <input
+      type="password"
+      id="token"
+      placeholder="Enter your Hugging Face token (hf_...)"
+    />
 
     <div class="upload" onclick="document.getElementById('file').click()">
       <input type="file" id="file" accept="audio/*" />
@@ -502,17 +518,23 @@ For JavaScript deployment, create a simple static HTML file:
     <script type="module">
       import { InferenceClient } from "https://esm.sh/@huggingface/inference";
 
-      // Access the token from Hugging Face Spaces secrets
-      const HF_TOKEN = window.huggingface?.variables?.HF_TOKEN;
-
-      // Add error handling for missing token
-      if (!HF_TOKEN) {
-        showError("HF_TOKEN not configured. Please add it in Space settings.");
-        return;
-      }
+      const show = (el) => (el.style.display = "block");
+      const hide = (...els) => els.forEach((el) => (el.style.display = "none"));
+      const showError = (msg) => {
+        const error = document.getElementById("error");
+        error.textContent = msg;
+        show(error);
+      };
 
       document.getElementById("file").onchange = async (e) => {
         if (!e.target.files[0]) return;
+
+        const token = document.getElementById("token").value.trim();
+        if (!token) {
+          showError("Please enter your Hugging Face token first.");
+          e.target.value = "";
+          return;
+        }
 
         const file = e.target.files[0];
 
@@ -524,14 +546,14 @@ For JavaScript deployment, create a simple static HTML file:
 
         try {
           console.log("🎤 Starting transcription...");
-          const transcript = await transcribe(file);
+          const transcript = await transcribe(file, token);
           console.log(
             "✅ Transcription completed:",
             transcript.substring(0, 100) + "..."
           );
 
           console.log("🖊️ Starting summarization...");
-          const summary = await summarize(transcript);
+          const summary = await summarize(transcript, token);
           console.log(
             "✅ Summary completed:",
             summary.substring(0, 100) + "..."
@@ -548,20 +570,20 @@ For JavaScript deployment, create a simple static HTML file:
         }
       };
 
-      async function transcribe(file) {
-        const client = new InferenceClient(HF_TOKEN);
+      async function transcribe(file, token) {
+        const client = new InferenceClient(token);
 
         const output = await client.automaticSpeechRecognition({
           data: file,
-          model: "openai/whisper-large-v3-turbo",
+          model: "openai/whisper-large-v3",
           provider: "auto",
         });
 
         return output.text || output || "Transcription completed";
       }
 
-      async function summarize(transcript) {
-        const client = new InferenceClient(HF_TOKEN);
+      async function summarize(transcript, token) {
+        const client = new InferenceClient(token);
 
         const prompt = `Analyze this meeting transcript and provide:
             1. A concise summary of key points
@@ -575,21 +597,17 @@ For JavaScript deployment, create a simple static HTML file:
             ## Action Items  
             ## Decisions Made`;
 
-        const response = await client.chatCompletion(
-          {
-            model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
-            messages: [
-              {
-                role: "user",
-                content: prompt,
-              },
-            ],
-            max_tokens: 1000,
-          },
-          {
-            provider: "auto",
-          }
-        );
+        const response = await client.chatCompletion({
+          model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
+          messages: [
+            {
+              role: "user",
+              content: prompt,
+            },
+          ],
+          max_tokens: 1000,
+          provider: "auto",
+        });
 
         return (
           response.choices?.[0]?.message?.content ||
@@ -597,14 +615,6 @@ For JavaScript deployment, create a simple static HTML file:
           "No summary available"
         );
       }
-
-      const show = (el) => (el.style.display = "block");
-      const hide = (...els) => els.forEach((el) => (el.style.display = "none"));
-      const showError = (msg) => {
-        const error = document.getElementById("error");
-        error.innerHTML = msg;
-        show(error);
-      };
     </script>
   </body>
 </html>
@@ -621,17 +631,17 @@ To deploy:
 1. **Create a new Space**: Go to [huggingface.co/new-space](https://huggingface.co/new-space)
 2. **Choose Static SDK** and make it public
 3. **Upload your file**: Upload `index.html`
-4. **Add your token as a secret**: In Space settings, add `HF_TOKEN` as a **Secret**
-5. **Launch**: Your app will be live at `https://huggingface.co/spaces/your-username/your-space-name`
+4. **Launch**: Your app will be live at `https://huggingface.co/spaces/your-username/your-space-name` — visitors enter their own Hugging Face token directly in the page to run inference.
 
-> **Note**: The token is securely managed by Hugging Face Spaces and accessed via `window.huggingface.variables.HF_TOKEN`.
+> [!WARNING]
+> In Static Spaces, Space **Secrets** are not exposed to browser JavaScript — only public **Variables** are available via `window.huggingface.variables`. Never hardcode your personal `HF_TOKEN` in client-side Static Space code or store it as a public Variable, as anyone visiting the page can read it. If you want to keep your token private on the server, use a server-side backend such as Gradio (see the Python tab) or a Node.js server.
 
 </hfoption>
 </hfoptions>
 
 ## Next Steps
 
-Congratulations! You've created a production-ready AI application that: handles real-world tasks, provides a professional interface, scales automatically, and costs efficiently. If you want to explore more providers, you can check out the [Inference Providers](https://huggingface.co/docs/inference-providers) page. Or here are some ideas for next steps:
+Congratulations! You've created a production-ready AI application that: handles real-world tasks, provides a professional interface, scales automatically, and costs efficiently. If you want to explore more providers, you can check out the [Providers](../providers) page. Or here are some ideas for next steps:
 
 - **Improve your prompt**: Try different prompts to improve the quality for your use case
 - **Try different models**: Experiment with various speech and text models

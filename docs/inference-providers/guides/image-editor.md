@@ -143,7 +143,7 @@ with gr.Blocks(title="Image Editor", theme=gr.themes.Soft()) as interface:
         with gr.Column():
             output_image = gr.Image(label="Edited Image", type="pil", height=400)
 
-    # Example images and prompts
+    # Example images and prompts (place a local cat.png file in your project directory)
     with gr.Row():
         gr.Examples(
             examples=[
@@ -167,8 +167,8 @@ with gr.Blocks(title="Image Editor", theme=gr.themes.Soft()) as interface:
 In this app we'll use some practical Gradio features to make a user-friendly app
 
 - We'll use blocks to create a two column layout with the image upload and the edited image.
-- We'll drop some markdown into to explain what the app does.
-- And, we'll use `gr.Examples` to show some example inputs to give the user some inspiration.
+- We'll add some markdown to explain what the app does.
+- And, we'll use `gr.Examples` to show some example inputs to give the user some inspiration (place a local `cat.png` file in your project directory, or update the paths to your own sample images).
 
 Finally, add the launch configuration at the end of `main.py`:
 
@@ -185,7 +185,7 @@ if __name__ == "__main__":
 Now run your application:
 
 ```bash
-python main.py
+uv run main.py
 ```
 
 Your app will launch locally at `http://localhost:7860` and Gradio will also provide a public shareable link!
@@ -267,7 +267,7 @@ with gr.Blocks(title="Image Editor", theme=gr.themes.Soft()) as interface:
         with gr.Column():
             output_image = gr.Image(label="Edited Image", type="pil", height=400)
 
-    # Example images and prompts
+    # Example images and prompts (place a local cat.png file in your project directory)
     with gr.Row():
         gr.Examples(
             examples=[
@@ -317,12 +317,12 @@ Now you can deploy to Spaces:
 
 1. **Create a new Space**: Go to [huggingface.co/new-space](https://huggingface.co/new-space)
 2. **Choose Gradio SDK** and make it public
-3. **Upload your files**: Upload `main.py`, `requirements.txt`, and any example images
+3. **Upload your files**: Upload `main.py` (renamed to `app.py`, or set `app_file: main.py` in your Space's `README.md` since Gradio Spaces look for `app.py` by default), `requirements.txt`, and any example images (such as `cat.png`)
 4. **Add your token**: In Space settings, add `HF_TOKEN` as a secret
 5. **Launch**: Your app will be live at `https://huggingface.co/spaces/your-username/your-space-name`
 
 
-# Next Steps
+## Next Steps
 
 Congratulations! You've created a production-ready AI image editor. Now that you have a working image editor, here are some ideas to extend it:
 

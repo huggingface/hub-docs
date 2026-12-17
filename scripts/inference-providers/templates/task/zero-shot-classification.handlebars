@@ -1,14 +1,13 @@
 ## Zero-Shot Classification
 
+> [!TIP]
+> Using a decision model such as Clef or Decider? See the [Decision Models guide](../guides/decision-models) for the System One API, with several questions per call and scores on a scale.
+
 Zero-shot text classification is super useful to try out classification with zero code, you simply pass a sentence/paragraph and the possible labels for that sentence, and you get a result. The model has not been necessarily trained on the labels you provide, but it can still predict the correct label.
 
 {{{tips.linksToTaskPage.zero-shot-classification}}}
 
-### Recommended models
-
-{{#each recommendedModels.zero-shot-classification}}
-- [{{this.id}}](https://huggingface.co/{{this.id}}): {{this.description}}
-{{/each}}
+### Available models
 
 {{{tips.listModelsLink.zero-shot-classification}}}
 

@@ -1,5 +1,10 @@
 import { PipelineType } from "@huggingface/tasks";
-import { PROVIDERS_HUB_ORGS, getProviderHelper } from "@huggingface/inference";
+import {
+  PROVIDERS_HUB_ORGS,
+  getProviderHelper,
+  type InferenceProviderOrPolicy,
+  type InferenceTask,
+} from "@huggingface/inference";
 import Handlebars from "handlebars";
 import * as fs from "node:fs/promises";
 import * as path from "node:path/posix";
@@ -33,29 +38,29 @@ const HEADERS: Record<string, string> = process.env.HF_TOKEN
   ? { Authorization: `Bearer ${process.env.HF_TOKEN}` }
   : {};
 
-const PROVIDERS_URLS: Record<string, string> = {
-  baseten: "https://www.baseten.co/",
-  cerebras: "https://www.cerebras.ai/",
-  cohere: "https://cohere.com/",
-  deepinfra: "https://deepinfra.com/",
-  "fal-ai": "https://fal.ai/",
-  "featherless-ai": "https://featherless.ai/",
-  "fireworks-ai": "https://fireworks.ai/",
-  groq: "https://groq.com/",
-  "hf-inference": "https://huggingface.co/",
-  novita: "https://novita.ai/",
-  nscale: "https://www.nscale.com/",
-  ovhcloud: "https://www.ovhcloud.com/",
-  publicai: "https://publicai.co/",
-  replicate: "https://replicate.com/",
-  scaleway: "https://www.scaleway.com",
-  together: "https://together.xyz/",
-  wavespeed: "https://wavespeed.ai/",
-  "zai-org": "https://z.ai/",
-};
-//filter PROVIDERS_HUB_ORGS to only include providers that are in PROVIDERS_URLS
-const INFERENCE_PROVIDERS = Object.keys(PROVIDERS_HUB_ORGS).filter(
-  (provider) => PROVIDERS_URLS[provider],
+const SUPPORTED_PROVIDERS = new Set([
+  "baseten",
+  "cerebras",
+  "cohere",
+  "deepinfra",
+  "fal-ai",
+  "featherless-ai",
+  "fireworks-ai",
+  "groq",
+  "hf-inference",
+  "novita",
+  "nscale",
+  "ovhcloud",
+  "publicai",
+  "replicate",
+  "scaleway",
+  "together",
+  "wavespeed",
+  "zai-org",
+]);
+// Filter PROVIDERS_HUB_ORGS to only include providers in SUPPORTED_PROVIDERS
+const INFERENCE_PROVIDERS = Object.keys(PROVIDERS_HUB_ORGS).filter((provider) =>
+  SUPPORTED_PROVIDERS.has(provider),
 );
 
 async function authFetchJson(url: string) {
@@ -135,11 +140,6 @@ const ROOT_DIR = path
 const TEMPLATE_DIR = path.join(ROOT_DIR, "templates");
 const DOCS_DIR = path.join(ROOT_DIR, "..", "..", "docs");
 const TASKS_DOCS_DIR = path.join(DOCS_DIR, "inference-providers", "tasks");
-const PROVIDERS_DOCS_DIR = path.join(
-  DOCS_DIR,
-  "inference-providers",
-  "providers",
-);
 
 const NBSP = "&nbsp;"; // non-breaking space
 const TABLE_INDENT = NBSP.repeat(8);
@@ -168,30 +168,6 @@ function writeTaskDoc(templateName: string, content: string): Promise<void> {
       fs.writeFile(taskDocPath, contentWithHeader, { encoding: "utf-8" }),
     );
 }
-
-function writeProviderDoc(
-  templateName: string,
-  content: string,
-): Promise<void> {
-  const providerDocPath = path.join(PROVIDERS_DOCS_DIR, `${templateName}.md`);
-  console.log(`   💾 Saving to ${providerDocPath}`);
-  const header = PROVIDER_PAGE_HEADER({ provider: templateName });
-  const contentWithHeader = `<!---\n${header}\n--->\n\n${content}`;
-  return fs
-    .mkdir(TASKS_DOCS_DIR, { recursive: true })
-    .then(() =>
-      fs.writeFile(providerDocPath, contentWithHeader, { encoding: "utf-8" }),
-    );
-}
-
-/////////////////////////
-//// Task page utils ////
-/////////////////////////
-
-const TASKS_API_URL = "https://huggingface.co/api/tasks";
-console.log(`   🕸️  Fetching ${TASKS_API_URL}`);
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const TASKS_DATA = (await authFetchJson(TASKS_API_URL)) as any;
 
 /////////////////////
 //// Specs utils ////
@@ -376,7 +352,7 @@ const TIP_LINK_TO_TASK_PAGE_TEMPLATE = Handlebars.compile(`> [!TIP]
 `);
 
 const TIP_LIST_MODELS_LINK_TEMPLATE = Handlebars.compile(
-  `Explore all available models and find the one that suits you best [here](https://huggingface.co/models?inference=warm&pipeline_tag={{task}}&sort=trending), or from the terminal with the [\`hf\` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
+  `Explore all available models and find the one that suits you best on the [Hugging Face Hub](https://huggingface.co/models?pipeline_tag={{task}}&inference_provider=all&sort=trending), or from the terminal with the [\`hf\` CLI](https://huggingface.co/docs/huggingface_hub/package_reference/cli#hf-models-list):
 
 \`\`\`bash
 hf models ls --warm --pipeline-tag {{task}} --sort trending_score
@@ -385,9 +361,6 @@ hf models ls --warm --pipeline-tag {{task}} --sort trending_score
 const SPECS_HEADERS = await readTemplate("specs-headers", "common");
 const PAGE_HEADER = Handlebars.compile(
   await readTemplate("page-header", "common"),
-);
-const PROVIDER_PAGE_HEADER = Handlebars.compile(
-  await readTemplate("provider-header", "common"),
 );
 const SNIPPETS_TEMPLATE = Handlebars.compile(
   await readTemplate("snippets-template", "common"),
@@ -398,15 +371,6 @@ const SPECS_PAYLOAD_TEMPLATE = Handlebars.compile(
 const SPECS_OUTPUT_TEMPLATE = Handlebars.compile(
   await readTemplate("specs-output", "common"),
 );
-const PROVIDER_TASKS_TEMPLATE = Handlebars.compile(
-  await readTemplate("provider-tasks", "common"),
-);
-const PROVIDER_LOGO_TEMPLATE = Handlebars.compile(
-  await readTemplate("provider-logo", "common"),
-);
-const FOLLOW_US_BUTTON_TEMPLATE = Handlebars.compile(
-  await readTemplate("follow-us-button", "common"),
-);
 
 ////////////////////
 //// Data utils ////
@@ -416,15 +380,6 @@ const DATA: {
   constants: {
     specsHeaders: string;
   };
-  recommendedModels: Record<
-    string, // task
-    {
-      id: string;
-      description: string;
-      inference: string | undefined;
-      tags: string[];
-    }[]
-  >;
   perProviderWarmModels: Record<
     string, // task
     {
@@ -452,34 +407,11 @@ const DATA: {
   constants: {
     specsHeaders: SPECS_HEADERS,
   },
-  recommendedModels: {},
   perProviderWarmModels: {},
   snippets: {},
   specs: {},
   tips: { linksToTaskPage: {}, listModelsLink: {} },
 };
-
-// For each task, retrieve inference status of all recommended models
-await Promise.all(
-  TASKS.map(async (task) => {
-    await Promise.all(
-      TASKS_DATA[task].models.map(
-        async (model: {
-          id: string;
-          description: string;
-          inference: string | undefined;
-          tags: string[] | undefined;
-        }) => {
-          console.log(`   ⚡ Checking inference status ${model.id}`);
-          let url = `https://huggingface.co/api/models/${model.id}?expand[]=inference&expand[]=tags`;
-          const modelData = await authFetchJson(url);
-          model.inference = modelData.inference;
-          model.tags = modelData.tags;
-        },
-      ),
-    );
-  }),
-);
 
 /// A provider may serve a live model for a task that `@huggingface/inference`
 /// has no snippet helper for. Emitting an `<InferenceSnippet>` for such a combo
@@ -487,7 +419,10 @@ await Promise.all(
 /// that lookup here and skip any (provider, task) combo it can't handle.
 function isSnippetSupported(provider: string, task: string): boolean {
   try {
-    getProviderHelper(provider, task);
+    getProviderHelper(
+      provider as InferenceProviderOrPolicy,
+      task as InferenceTask,
+    );
     return true;
   } catch {
     return false;
@@ -580,13 +515,6 @@ await Promise.all(
   }),
 );
 
-// Filter recommended models (i.e. recommended + warm)
-TASKS.forEach((task) => {
-  DATA.recommendedModels[task] = TASKS_DATA[task].models.filter(
-    (model: { inference: string }) => model.inference === "warm",
-  );
-});
-
 function buildProviderMapping(
   models: {
     modelId: string;
@@ -660,9 +588,6 @@ async function fetchChatCompletion() {
   console.log(
     "   ⚡ Prepare data for chat-completion (conversational text-generation)",
   );
-  DATA.recommendedModels["chat-completion"] = DATA.recommendedModels[
-    "text-generation"
-  ].filter((model) => model.tags?.includes("conversational"));
 
   DATA.perProviderWarmModels["chat-completion"] = await fetchWarmModels(
     "text-generation",
@@ -684,10 +609,6 @@ async function fetchChatCompletion() {
   console.log(
     "   ⚡ Prepare data for chat-completion (conversational image-text-to-text)",
   );
-  DATA.recommendedModels["conversational-image-text-to-text"] =
-    DATA.recommendedModels["image-text-to-text"].filter((model) =>
-      model.tags?.includes("conversational"),
-    );
   DATA.perProviderWarmModels["image-text-to-text"] = await fetchWarmModels(
     "image-text-to-text",
     true,
@@ -707,65 +628,6 @@ async function fetchChatCompletion() {
 }
 
 await fetchChatCompletion();
-
-///////////////////////////////
-//// Providers pages utils ////
-///////////////////////////////
-
-const PER_PROVIDER_TASKS: Record<
-  string, // provider
-  {
-    provider: string;
-    pipelineTag: string;
-    title: string;
-    linkAnchor: string;
-    modelId: string;
-    providerModelId: string;
-    conversational: boolean;
-  }[]
-> = {};
-
-// Populate PER_PROVIDER_TASKS based on DATA.perProviderWarmModels
-Object.entries(DATA.perProviderWarmModels).forEach(([task, models]) => {
-  models.forEach((model) => {
-    if (!PER_PROVIDER_TASKS[model.provider]) {
-      PER_PROVIDER_TASKS[model.provider] = [];
-    }
-    let conversational = ["chat-completion", "image-text-to-text"].includes(
-      task,
-    );
-    let title = conversational
-      ? task == "image-text-to-text"
-        ? "Chat Completion (VLM)"
-        : "Chat Completion (LLM)"
-      : task
-          .replaceAll("-", " ")
-          .split(" ")
-          .map((word) => word[0].toUpperCase() + word.slice(1))
-          .join(" ");
-
-    let linkAnchor = conversational ? "chat-completion" : task;
-
-    let pipelineTag = task === "chat-completion" ? "text-generation" : task;
-
-    PER_PROVIDER_TASKS[model.provider].push({
-      provider: model.provider,
-      pipelineTag,
-      title,
-      linkAnchor,
-      modelId: model.modelId,
-      providerModelId: model.providerModelId,
-      conversational,
-    });
-  });
-});
-
-// sort tasks by title
-Object.entries(PER_PROVIDER_TASKS).forEach(([provider, tasks]) => {
-  PER_PROVIDER_TASKS[provider] = tasks.sort((a, b) =>
-    a.title.localeCompare(b.title),
-  );
-});
 
 /////////////////////////
 //// Rendering utils ////
@@ -788,24 +650,6 @@ await Promise.all(
     // @ts-ignore
     const rendered = await renderTemplate(task, "task", DATA);
     await writeTaskDoc(task, rendered);
-  }),
-);
-
-await Promise.all(
-  INFERENCE_PROVIDERS.map(async (provider) => {
-    const tasks = PER_PROVIDER_TASKS[provider] || []; // Get tasks or use an empty array if none
-    const rendered = await renderTemplate(provider, "providers", {
-      tasksSection: PROVIDER_TASKS_TEMPLATE({ tasks }),
-      followUsSection: FOLLOW_US_BUTTON_TEMPLATE({
-        provider,
-        providerHubOrg: PROVIDERS_HUB_ORGS[provider],
-      }),
-      logoSection: PROVIDER_LOGO_TEMPLATE({
-        provider,
-        providerUrl: PROVIDERS_URLS[provider],
-      }),
-    });
-    await writeProviderDoc(provider, rendered);
   }),
 );
 

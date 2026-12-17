@@ -28,6 +28,13 @@ Example spaces:
 
 Under the hood, it will [launch a build](https://huggingface.co/spaces/huggingface/space-build), storing the generated files in a special `refs/convert/build` ref.
 
+## URL routing
+
+Files are served relative to the directory containing your `app_file` (for example, `dist/` if `app_file` is `dist/index.html`). To support multi-page sites and the output of static site generators, Static Spaces resolve URLs as follows:
+
+- `/docs/` serves `docs/index.html`.
+- `/docs` serves the `docs` file if it exists. Otherwise, it serves `docs.html` if it exists. Otherwise, if `docs/index.html` exists, it redirects to `/docs/` (keeping the query string) so that relative links in the page resolve correctly.
+
 ## Space variables
 
 Custom [environment variables](./spaces-overview#managing-secrets) can be passed to your Space. OAuth information such as the client ID and scope are also available as environment variables, if you have [enabled OAuth](./spaces-oauth) for your Space.
@@ -37,3 +44,5 @@ To use these variables in JavaScript, you can use the `window.huggingface.variab
 Here is an example of a Space using custom environment variables and oauth enabled and displaying the variables in the HTML:
 
 * [Static Variables](https://huggingface.co/spaces/huggingfacejs/static-variables)
+
+Secrets are not available in Static Spaces.

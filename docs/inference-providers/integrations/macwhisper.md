@@ -40,5 +40,5 @@ That's it! MacWhisper will now use Hugging Face Inference Providers for AI proce
 ## Resources
 
 - [MacWhisper product page](https://goodsnooze.gumroad.com/l/macwhisper)
-- [Hugging Face Inference Providers documentation](https://huggingface.co/docs/inference-providers)
+- [Hugging Face Inference Providers documentation](../index)
 - [Available models](https://huggingface.co/models?pipeline_tag=text-generation&inference_provider=all&sort=trending)

@@ -6,7 +6,7 @@ External documentation, blog posts, and community links for Hugging Face on AWS.
 
 - [Hugging Face on AWS](https://aws.amazon.com/ai/hugging-face/) — the AWS partner page
 - [Amazon SageMaker documentation for Hugging Face](https://docs.aws.amazon.com/sagemaker/latest/dg/hugging-face.html)
-- [SageMaker Python SDK — Hugging Face framework](https://sagemaker.readthedocs.io/en/stable/frameworks/huggingface/index.html)
+- [SageMaker Python SDK — Hugging Face framework](https://sagemaker.readthedocs.io/en/v2/frameworks/huggingface/index.html)
 - [AWS Deep Learning Containers — available images](https://github.com/aws/deep-learning-containers/blob/master/available_images.md#huggingface-training-containers)
 
 ## Blog posts

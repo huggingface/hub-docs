@@ -9,7 +9,6 @@ For more details, check out:
   - curl: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/curl.ts
   - python: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/python.ts
   - javascript: https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/snippets/js.ts
-- the "tasks" content for recommended models: https://huggingface.co/api/tasks
 --->
 
 ## Chat Completion
@@ -23,14 +22,18 @@ For Chat Completion models, we provide an interactive UI Playground for easier t
 
 - Quickly iterate on your prompts from the UI.
 - Set and override system, assistant and user messages.
-- Browse and select models currently available on the Inference API.
+- Browse and select models currently available on Inference Providers.
 - Compare the output of two models side-by-side.
 - Adjust requests parameters from the UI.
 - Easily switch between UI view and code snippets.
 
-<a href="https://huggingface.co/playground" target="blank"><img src="https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/9_Tgf0Tv65srhBirZQMTp.png" style="max-width: 400px; width: 100%;"/></a>
+<a href="https://huggingface.co/playground" target="_blank"><img src="https://cdn-uploads.huggingface.co/production/uploads/5f17f0a0925b9863e28ad517/9_Tgf0Tv65srhBirZQMTp.png" style="max-width: 400px; width: 100%;"/></a>
 
 Access the Inference UI Playground and start exploring: [https://huggingface.co/playground](https://huggingface.co/playground)
+
+### Available models
+
+Browse all chat completion models (including pricing, context length, and provider support) on the [Inference Models page](https://huggingface.co/inference/models), or filter on the Hub for [conversational models](https://huggingface.co/models?other=conversational&inference_provider=all&sort=trending).
 
 ### Using the API
 
@@ -66,7 +69,7 @@ conversational />
 
 | Headers |   |    |
 | :--- | :--- | :--- |
-| **authorization** | _string_ | Authentication header in the form `'Bearer: hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
+| **authorization** | _string_ | Authentication header in the form `'Bearer hf_****'` when `hf_****` is a personal user access token with "Inference Providers" permission. You can generate one from [your settings page](https://huggingface.co/settings/tokens/new?ownUserPermissions=inference.serverless.write&tokenType=fineGrained). |
 
 
 | Payload |  |  |
@@ -141,7 +144,7 @@ conversational />
 Output type depends on the `stream` input parameter.
 If `stream` is `false` (default), the response will be a JSON object with the following fields:
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **choices** | _object[]_ |  |
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;finish_reason** | _string_ |  |
@@ -178,9 +181,9 @@ If `stream` is `false` (default), the response will be a JSON object with the fo
 
 
 If `stream` is `true`, generated tokens are returned as a stream, using Server-Sent Events (SSE).
-For more information about streaming, check out [this guide](https://huggingface.co/docs/text-generation-inference/conceptual/streaming).
+For more information about streaming, check out [this guide](../guides/streaming).
 
-| Body |  |
+| Body |  |  |
 | :--- | :--- | :--- |
 | **choices** | _object[]_ |  |
 | **&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;delta** | _unknown_ | One of the following: |
