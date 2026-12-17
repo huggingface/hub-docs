@@ -70,6 +70,9 @@ jobs:
 That's it. On GitHub Actions, the `hf` CLI (`huggingface_hub>=1.19.0`) detects the provider, performs the exchange, and uses the resulting token automatically. You only set `HF_OIDC_RESOURCE`.
 
 > [!TIP]
+> The `hf` installer needs Python 3.10 or later. On runners without it (some self-hosted images), add an [`actions/setup-python`](https://github.com/actions/setup-python) step first. To mirror a repository to the Hub without installing anything, use the [`huggingface/hub-sync`](./repositories-github-actions#trusted-publishing) action with `trusted_publishing: true`.
+
+> [!TIP]
 > Publishing to several repos in one run (e.g. a model **and** a dataset)? Set `HF_OIDC_RESOURCE` per step so each token is scoped to the repo that step pushes to.
 
 #### Other CI providers
