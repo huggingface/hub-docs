@@ -357,7 +357,7 @@ Besides its content, a bucket file can store a modification time (`mtime`, in mi
 - Permission bits, e.g. `0o755` = `493`.
 - Optionally the file-type bits of a regular file (`S_IFREG`, `0o100000`) or a symlink (`S_IFLNK`, `0o120000`). A symlink is a file whose content is the link target. Other file types (e.g. directories) are rejected with a `400`; directories have no stored mode.
 
-Uploads from local paths with `huggingface_hub` keep the file's POSIX mode (exposed as `BucketFile.mode`); it is not restored on download.
+Uploads from local paths with `huggingface_hub` keep the file's POSIX mode (exposed as `BucketFile.mode`). On Unix downloads, `huggingface_hub` restores only the executable bit (like git) and leaves other permission bits to your local umask; Windows and files uploaded without a mode are left unchanged. See the [`huggingface_hub` download guide](https://huggingface.co/docs/huggingface_hub/guides/buckets#download-files) for details.
 
 Files are written with `POST /api/buckets/<owner>/<bucket-name>/batch`, an NDJSON body with one operation per line. `addFile`, `copyFile` and `updateMetadata` lines must come before `deleteFile` lines:
 
