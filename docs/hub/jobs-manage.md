@@ -36,7 +36,7 @@ Specify your organization `namespace` to list Jobs under your organization:
 
 ## Filter Jobs
 
-Open the **Filters** menu above the Jobs list to filter by label or hardware. It lists the labels and hardware flavors of your recent Jobs with the number of Jobs for each: check one to filter by it, or type any other `key=value` label or hardware flavor (such as `a10g-small`) and press Enter.
+Open the Filters menu above the Jobs list to filter by label or hardware. It shows the labels and hardware flavors of your recent Jobs, with a count for each. Check one to filter by it. To filter by a value that isn't listed, type a key=value label or a hardware flavor (such as a10g-small) and press Enter.
 
 A Job is shown when it has all the selected labels and runs on one of the selected hardware flavors:
 
