@@ -71,6 +71,8 @@ For Team & Enterprise organizations, it is possible to centralize billing for al
 
 Enterprise organizations with [Resource Groups](/docs/hub/security-resource-groups) set up can also attribute inference costs to a specific resource group by passing the resource group's ID instead of the org name: `"X-HF-Bill-To: <resource-group-id>"`. The user's token must be a member of the resource group.
 
+Requests made with an organization's [service account](/docs/hub/enterprise-service-accounts) token are billed to that organization by default, even without the `X-HF-Bill-To` header; pass a resource group's ID in `X-HF-Bill-To` to attribute costs to that group instead.
+
 Team & Enterprise organizations receive a pool of monthly usage credits based on the number of seats in the subscription. Inference Providers usage can be tracked on the organization's billing page. Team & Enterprise organization administrators can also set a spending limit and disable a set of Inference Providers from the organization's settings.
 
 When a request is billed to an organization, the providers enabled or disabled in the organization's settings apply instead of the requesting user's personal settings. For example, if an organization disables a provider, requests billed to that organization will not be routed to it, even if the user has it enabled in their own settings. Explicitly requesting a provider that is disabled by the organization returns an error.
