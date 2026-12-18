@@ -225,3 +225,7 @@ response = client.messages.create(
 )
 print(next(block.text for block in response.content if block.type == "text"))
 ```
+
+## Limitations
+
+Token counting (`/v1/messages/count_tokens`) isn't supported and returns a 404. Claude Code falls back to its own estimate.
