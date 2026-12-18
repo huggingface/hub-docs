@@ -2,7 +2,7 @@
 
 Decision models answer questions about a text with probabilities instead of generated text. You send a text, called the state, and one or more questions: yes or no, pick one option, or rate on a scale. Each answer comes back with a probability for every option, in a single fast call. Use them to route support tickets, moderate content, tag documents, or make decisions inside agents and pipelines.
 
-Decision models use the System One API, served by the router at `POST https://router.huggingface.co/v1/systemone`.
+Decision models use the System One API, served by the router at `POST https://router.huggingface.co/v1/systemone`. The router also serves OpenRouter's [Decisions API](#decisions-api) at `POST https://router.huggingface.co/v1/decisions`.
 
 > [!TIP]
 > This guide assumes you have a Hugging Face account and access token. You can create a free account at [huggingface.co](https://huggingface.co) and get your token from your [settings page](https://huggingface.co/settings/tokens).
@@ -200,6 +200,61 @@ console.log(scores); // [{ label: "billing", score: 0.98 }, ...]
 ```
 
 Without `multi_label`, it asks one `choice` question and the scores sum to 1. With `multi_label: true`, it asks one `noul` question per label and scores each label independently. For `score` questions, option descriptions or several questions per call, use the API directly.
+
+## Decisions API
+
+`POST https://router.huggingface.co/v1/decisions` serves OpenRouter's [Decisions API](https://openrouter.ai/blog/announcements/decisions-api-v1/). It takes the same `model`, `state` and `questions` fields as `/v1/systemone`, and adds new question types:
+
+- `predicate`: a statement instead of a question. The answer is the probability that it is true, in the same format as `noul`.
+- Extraction questions such as `extract_number` and `extract_date`, which return a value read from the state. See [OpenRouter's announcement](https://openrouter.ai/blog/announcements/decisions-api-v1/) for the full list.
+
+> [!WARNING]
+> Decision models available on the Hub currently accept `noul`, `predicate`, `choice` and `score` questions only. A model that can't answer a question type returns a 400 error listing the types it accepts.
+
+```python
+response = requests.post(
+    "https://router.huggingface.co/v1/decisions",
+    headers={"Authorization": f"Bearer {os.environ['HF_TOKEN']}"},
+    json={
+        "model": "Cloudflare/clef-2",
+        "state": "Customer: I was charged twice for my Pro subscription this morning and I want a refund now.",
+        "questions": {
+            "wants_refund": {
+                "type": "predicate",
+                "instructions": "The customer wants a refund.",
+            },
+            "team": {
+                "type": "choice",
+                "instructions": "Which team should handle this ticket?",
+                "criteria": {
+                    "billing": "Payments, invoices and refunds",
+                    "technical": "Errors, outages and API issues",
+                    "account": "Login and profile",
+                },
+            },
+        },
+    },
+)
+print(response.json())
+```
+
+```json
+{
+  "model": "cloudflare/clef-2-20261211",
+  "answers": {
+    "wants_refund": { "type": "noul", "noul": 0.9961 },
+    "team": {
+      "type": "choice",
+      "choice": "billing",
+      "probabilities": { "billing": 0.9984, "technical": 0.0009, "account": 0.0007 },
+      "confidence": 0.9951
+    }
+  },
+  "usage": { "input_tokens": 256, "output_tokens": 0, "cost": 0.00006144 }
+}
+```
+
+`/v1/systemone` is unchanged.
 
 ## Pin a provider
 
