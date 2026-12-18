@@ -172,7 +172,7 @@ Repo publishers aren't eligible for these capabilities. Capabilities are fixed a
 
 To let CI/CD identity tokens call Inference Providers, tick **Allow Inference Providers calls** when adding the identity — exchanged tokens then carry the `inference-api` scope in addition to `gated-repos`, and the entry shows an **Inference** badge in the list.
 
-Inference usage is **billed to your account**, exactly as if you had made the requests yourself — so pin the claims tightly (`repository` *and* `branch` and/or `workflow`) before enabling it. For service account publishers, set `X-HF-Bill-To` to bill your organization (see [Service account trusted publishers](#service-account-trusted-publishers)).
+Inference usage is **billed to your account**, exactly as if you had made the requests yourself — so pin the claims tightly (`repository` *and* `branch` and/or `workflow`) before enabling it. For service account publishers, usage is billed to the organization by default (see [Service account trusted publishers](#service-account-trusted-publishers)).
 
 ```yaml
       - name: Run inference from CI
@@ -206,7 +206,7 @@ Things to know:
 
 - Exchanged tokens are read-only and can't access private repos, including your organization's own. Use a [service account token](./enterprise-service-accounts#managing-access-tokens) for those.
 - Exchanged tokens can also read gated repos of other organizations once an access request for the service account is accepted, plus any [optional capabilities](#optional-capabilities-for-account-tokens) enabled on the publisher.
-- With **Allow Inference Providers calls**, you must bill requests to your organization with the `X-HF-Bill-To: <org>` header (`bill_to` in the `huggingface_hub` / `huggingface.js` clients). Service accounts have no billing account of their own.
+- With **Allow Inference Providers calls**, requests are billed to the service account's organization by default, and the organization's Inference Providers settings and spending limit apply. To bill a [resource group](./security-resource-groups) instead, pass its ID in the `X-HF-Bill-To` header (`bill_to` in the `huggingface_hub` / `huggingface.js` clients).
 - Exchanged tokens are subject to your organization's [Network Security](./enterprise-network-security) IP restrictions. Your organization's SSO doesn't apply to them.
 - Removing a publisher stops new exchanges, but tokens already issued stay valid until they expire. Deleting the service account revokes its tokens immediately.
 - The issuer must be reachable over public HTTPS so the Hub can fetch its OIDC discovery document. For self-hosted Kubernetes clusters, publish the cluster's service account issuer discovery document and keys publicly.
