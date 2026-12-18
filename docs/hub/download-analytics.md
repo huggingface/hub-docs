@@ -40,6 +40,8 @@ Download Analytics reports total bandwidth per member; it does not record which 
 
 If you publish your own models or datasets and want per-repository download counts for those repos, see [Publisher Analytics](./publisher-analytics).
 
+For a global view of download traffic across the Hub, see the [live CDN map](https://hf.co/cdn).
+
 ## Data availability and retention
 
 CDN usage metering is retained for 90 days.
