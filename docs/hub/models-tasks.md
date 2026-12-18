@@ -65,7 +65,7 @@ We recommend using [Hugging Face Spaces](./spaces) for these use cases.
 
 The Hub allows users to filter models by a given task. To do this, you need to add the task to several places. You'll also get to pick an icon for the task!
 
-1. Add the task type to `Types.ts`
+1. Add the task type in the tasks package
 
 In [huggingface.js/packages/tasks/src/pipelines.ts](https://github.com/huggingface/huggingface.js/blob/main/packages/tasks/src/pipelines.ts), you need to do a couple of things
 
@@ -74,11 +74,11 @@ In [huggingface.js/packages/tasks/src/pipelines.ts](https://github.com/huggingfa
 
 2. Choose an icon
 
-You can add an icon in the [lib/Icons](https://github.com/huggingface/huggingface.js/tree/main/packages/widgets/src/lib/components/Icons) directory. We usually choose carbon icons from https://icones.js.org/collection/carbon. Also add the icon to [PipelineIcon](https://github.com/huggingface/huggingface.js/blob/main/packages/widgets/src/lib/components/PipelineIcon/PipelineIcon.svelte).
+Pipeline icons for the Hub UI are no longer in the public `huggingface.js` repository — the former `packages/widgets` package was removed from that repo. We usually choose carbon icons from https://icones.js.org/collection/carbon. When you add a new task, suggest an icon in your `huggingface.js` PR (or in an issue) so the Hub frontend can wire it up.
 
 
 ### Widget
 
-Once the task is in production, what could be more exciting than implementing some way for users to play directly with the models in their browser? 🤩 You can find all the widgets [here](https://huggingface.co/spaces/huggingfacejs/inference-widgets). 
+Once the task is in production, what could be more exciting than implementing some way for users to play directly with the models in their browser? 🤩 You can find all the widgets [here](https://huggingface.co/spaces/huggingfacejs/inference-widgets).
 
-If you would be interested in contributing with a widget, you can look at the [implementation](https://github.com/huggingface/huggingface.js/tree/main/packages/widgets) of all the widgets.
+The widget implementation previously lived in `huggingface.js/packages/widgets`, which is no longer in that repository. If you would like to contribute a new widget, open an issue on [huggingface/huggingface.js](https://github.com/huggingface/huggingface.js/issues) or [huggingface/hub-docs](https://github.com/huggingface/hub-docs/issues) describing the task and the interaction you have in mind.
