@@ -54,6 +54,7 @@ Add your SSH public key to [your user settings](https://huggingface.co/settings/
 ### Test your download speed
 
 You can test your download speed from Hugging Face's CDN at [fast.hf.co](https://fast.hf.co). This runs a quick bandwidth test against the nearest HF edge server, helping you understand your baseline throughput before tuning any settings.
+For a global view of download traffic, see the [live CDN map](https://hf.co/cdn).
 
 You can also measure download speed directly from the terminal using the [`hf-speedtest`](https://github.com/julien-c/hf-speedtest) CLI extension:
 
