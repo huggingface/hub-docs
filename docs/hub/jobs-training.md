@@ -53,7 +53,7 @@ Before you remove the caps, a few checks save a wasted run.
 - **Smoke-test first.** Run the command with a step cap on a small flavor, as the examples on this page do. It proves the dependencies install, the data loads, the model fits and the push works. Then remove the cap and launch the full run.
 - **Check the data fits.** Each flavor has a fixed disk, listed in the Ephemeral Storage column on [Pricing and Billing](./jobs-pricing#pricing). Weights, dataset and saved checkpoints share it. A dataset too big for the disk can be streamed or mounted instead of downloaded. See [Process Large Datasets](./jobs-large-datasets).
 - **Estimate the run time.** The smoke test's final `train_*` metrics include `train_steps_per_second`, and the trainer prints the total step count when it starts. Together they give the full run's training time. Set `--timeout` comfortably above it, since the Job also spends time installing dependencies and downloading the model. Rates per flavor are on [Pricing and Billing](./jobs-pricing).
-- **On a multi-GPU flavor, start one process per GPU.** Flavors ending in `x2`, `x4` or `x8` give several GPUs on one machine. Make sure the way you launch uses them. Transformers and TRL need `accelerate launch`, as the TRL section shows. Axolotl does it by itself. A plain `python train.py` uses one GPU, and a `Trainer` falls back to `DataParallel`, which is slower than one process per GPU.
+- **On a multi-GPU flavor, start one process per GPU.** Flavors ending in `x2`, `x4` or `x8` give several GPUs on one machine. Make sure the way you launch uses them. Transformers scripts need a launcher such as `torchrun` or `accelerate launch`. The `trl` command, shown in the TRL section, and Axolotl do it by themselves. A plain `python train.py` uses one GPU, and a `Trainer` falls back to `DataParallel`, which is slower than one process per GPU.
 - **Pin if you will rerun.** Pin a script URL to a commit instead of `main`, and an image to a specific tag instead of `latest`. A rerun then gets the same software. The script URLs below track `main`, so pin the commit before you rerun one.
 - **Checkpoint long runs** to a mounted bucket, so a timeout or a crash does not lose the run. See [After it ends](#after-it-ends).
 
@@ -107,11 +107,11 @@ This finishes in about six minutes. Remove `--max_steps` for the full run: three
 
 The full guide, including writing your own TRL script and running the `huggingface/trl` image, is [Training with Jobs](https://huggingface.co/docs/trl/jobs_training) in the TRL docs.
 
-For several GPUs, switch to the TRL image, which ships `accelerate`, and let it start one process per GPU:
+For several GPUs, switch to the TRL image and run the `trl` command, which starts one process per GPU with `torchrun`:
 
 ```bash
 hf jobs run --flavor a10g-largex2 --timeout 30m -s HF_TOKEN huggingface/trl -- \
-  accelerate launch --num_processes 2 -m trl.scripts.sft \
+  trl sft --nproc_per_node 2 \
   --model_name_or_path Qwen/Qwen2-0.5B-Instruct \
   --dataset_name trl-lib/Capybara \
   --max_steps 100 \
