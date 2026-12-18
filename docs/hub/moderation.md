@@ -14,7 +14,7 @@ To report a repository, you can click the three dots at the top right of a repos
 
 ### Special cases
 
-If you wish to file a DMCA takedown notice or file a DMCA counter notice, more information can be found on these subjects in our [Guide to Submitting a DMCA Notice on Hugging Face](https://huggingface.co/dmca-policy). If you wish to submit a private report due to Non-Consensual Intimate Image (NCII) abuse or Child Sexual Abuse Material (CSAM) found in the repository, you can do so [here](https://huggingface.co/private-report)
+If you wish to file a DMCA takedown notice or file a DMCA counter notice, more information can be found on these subjects in our [Guide to Submitting a DMCA Notice on Hugging Face](https://huggingface.co/dmca-guide). If you wish to submit a private report due to Non-Consensual Intimate Image (NCII) abuse or Child Sexual Abuse Material (CSAM) found in the repository, you can do so [here](https://huggingface.co/private-report)
 
 ## Reporting a comment
 
