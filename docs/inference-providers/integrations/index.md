@@ -20,6 +20,7 @@ This table lists _some_ tools, libraries, and applications that work with Huggin
 | [Codex](https://developers.openai.com/codex)                       | OpenAI's agentic coding CLI for the terminal                            | [Getting started](./codex)                                                                                                                         |
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code)      | Agentic coding tool for the terminal                                    | [Getting started](./claude-code)                                                                                                                   |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent)       | Open-source AI agent CLI for coding and development                     | [Getting started](./hermes-agent) |
+| [almyty](https://almyty.com)                                       | Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application | [Official docs](https://docs.almyty.com/models/providers) |
 | [CrewAI](https://www.crewai.com/)                                  | Framework for orchestrating AI agent teams                              | [Official docs](https://docs.crewai.com/en/concepts/llms#hugging-face)                                                                             |
 | [NeMo Data Designer](https://github.com/NVIDIA-NeMo/DataDesigner)  | Synthetic dataset generation framework                                  | [Getting started](./datadesigner)                                                                                                                  |
 | [GitHub Copilot Chat](https://docs.github.com/en/copilot)          | AI pair programmer in VS Code                                           | [Getting started](./vscode)                                                                                                                        |
@@ -47,6 +48,7 @@ Client libraries and gateways for simplified LLM access.
 
 End-user applications and interfaces powered by LLMs.
 
+- [almyty](https://almyty.com) - Build your team's AI assistant with the models and tools you choose, then use it in Slack, web chat or your application ([Official docs](https://docs.almyty.com/models/providers))
 - [MacWhisper](https://goodsnooze.gumroad.com/l/macwhisper) - Speech-to-text application for macOS ([Getting started](./macwhisper))
 
 ### Developer Tools
