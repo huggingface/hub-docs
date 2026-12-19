@@ -32,7 +32,7 @@ hf models ls --warm --pipeline-tag summarization --sort trending_score
 
 <InferenceSnippet
     pipeline=summarization
-    providersMapping={ {"hf-inference":{"modelId":"facebook/bart-large-cnn","providerModelId":"facebook/bart-large-cnn"}} }
+    providersMapping={ {"hf-inference":{"modelId":"Cyronius/titler","providerModelId":"Cyronius/titler"}} }
 />
 
 
