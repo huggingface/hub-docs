@@ -21,13 +21,15 @@ All models on the Hub come up with useful features
 
 ## Using existing models
 
-All `spaCy` models from the Hub can be directly installed using pip install.
+On a spaCy model page, click `Use in spaCy` to find the wheel URL. If the filename includes the pipeline version, you can pass the URL directly to `pip install`.
+
+Some wheels use `any` in place of the version, which pip and uv reject. Save the wheel with the version from the model's `meta.json` at the same revision. This example installs `en_core_web_sm` 3.7.1 on Python 3.11 and includes Click for its spaCy 3.7 dependency.
 
 ```bash
-pip install "en_core_web_sm @ https://huggingface.co/spacy/en_core_web_sm/resolve/main/en_core_web_sm-any-py3-none-any.whl"
+curl --fail --location --output en_core_web_sm-3.7.1-py3-none-any.whl \
+  https://huggingface.co/spacy/en_core_web_sm/resolve/8fb6f8155286360bf5486fe399e2738d1df7ded2/en_core_web_sm-any-py3-none-any.whl
+python -m pip install click ./en_core_web_sm-3.7.1-py3-none-any.whl
 ```
-
-To find the link of interest, you can go to a repository with a `spaCy` model. When you open the repository, you can click `Use in spaCy` and you will be given a working snippet that you can use to install and load the model!
 
 <div class="flex justify-center">
 <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/libraries-spacy_snippet.png"/>
@@ -102,7 +104,7 @@ The command will output two things:
 
 ### From a Python script
 
-You can use the `push` function from Python. It returns a dictionary containing the `"url"` and "`whl_url`" of the published model and the wheel file, which you can later install with `pip install`.
+You can use the `push` function from Python. It returns the model repository's `url` and the wheel's `whl_url`. To install the wheel, follow [Using existing models](#using-existing-models).
 
 ```py
 from spacy_huggingface_hub import push
