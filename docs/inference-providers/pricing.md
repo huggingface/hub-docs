@@ -19,7 +19,7 @@ Credits included with a PRO, Team, or Enterprise subscription are general-purpos
 
 ### Free monthly credits for free users
 
-To get $0.10 in Inference Providers credits every month as a free user, add a card in your [billing settings](https://huggingface.co/settings/billing/payment) and verify it with 3D Secure. If your bank already ran a 3D Secure check when you added the card, nothing else is needed. If not, click **Verify card** in your billing settings to start the check. Cards added with Apple Pay or Google Pay can't be verified, so add your card by its number instead.
+To get $0.10 in Inference Providers credits every month as a free user, add a card in your [billing settings](https://huggingface.co/settings/billing/payment) and verify it with 3D Secure, a check where your bank asks you to approve the card (usually in your banking app or with a code). If you see a **Verify card** button next to your card, click it to start the check. If not, your card is already verified. Cards added with Apple Pay or Google Pay can't be verified, so add your card by its number instead.
 
 These credits can only be spent on Inference Providers. They stop if you remove your card or upgrade to PRO; PRO comes with its own, larger monthly credits.
 
