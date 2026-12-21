@@ -4,18 +4,24 @@ Access 200+ models from leading AI inference providers with centralized, transpa
 
 ## Included Monthly Credits
 
-PRO users and Team or Enterprise organizations receive monthly credits to use with Inference Providers. Free users can use Inference Providers by purchasing credits, or by upgrading to [PRO](https://huggingface.co/subscribe/pro):
+PRO users and Team or Enterprise organizations receive monthly credits to use with Inference Providers. Free users who verify their card with 3D Secure also get a small amount of monthly credits. Otherwise, free users can use Inference Providers by purchasing credits, or by upgrading to [PRO](https://huggingface.co/subscribe/pro):
 
-| Account Type                     | Monthly Credits          | Can be spent on                   | Extra usage (pay-as-you-go)     |
-| -------------------------------- | ------------------------ | --------------------------------- | ------------------------------- |
-| Free Users                       | None                     | -                                 | yes (credits purchase required) |
-| PRO Users                        | $2.00                    | All Hugging Face compute services | yes                             |
-| Team or Enterprise Organizations | $2.00 per seat           | All Hugging Face compute services | yes                             |
+| Account Type                     | Monthly Credits                          | Can be spent on                   | Extra usage (pay-as-you-go)     |
+| -------------------------------- | ---------------------------------------- | --------------------------------- | ------------------------------- |
+| Free Users                       | $0.10 (with a 3D Secure verified card)   | Inference Providers only          | yes (credits purchase required) |
+| PRO Users                        | $2.00                                    | All Hugging Face compute services | yes                             |
+| Team or Enterprise Organizations | $2.00 per seat                           | All Hugging Face compute services | yes                             |
 
 Credits included with a PRO, Team, or Enterprise subscription are general-purpose **compute credits**: on top of Inference Providers, they can also be spent on [Inference Endpoints](https://huggingface.co/docs/inference-endpoints), upgraded CPU & GPU hardware for [Spaces](/docs/hub/spaces-overview) (including [ZeroGPU](/docs/hub/spaces-zerogpu) usage beyond your quota), and [Jobs](/docs/hub/jobs-overview). They are credited every month and applied automatically before any pay-as-you-go usage is billed.
 
 > [!TIP]
 > Your monthly credits automatically apply when you route requests through Hugging Face. For Team or Enterprise organizations, credits are shared among all members.
+
+### Free monthly credits for free users
+
+To get $0.10 in Inference Providers credits every month as a free user, add a card in your [billing settings](https://huggingface.co/settings/billing/payment) and verify it with 3D Secure. If your bank already ran a 3D Secure check when you added the card, nothing else is needed. If not, click **Verify card** in your billing settings to start the check. Cards added with Apple Pay or Google Pay can't be verified, so add your card by its number instead.
+
+These credits can only be spent on Inference Providers. They stop if you remove your card or upgrade to PRO; PRO comes with its own, larger monthly credits.
 
 ## Pay-as-you-Go Details
 
