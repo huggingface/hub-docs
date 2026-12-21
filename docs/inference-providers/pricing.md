@@ -21,6 +21,8 @@ Credits included with a PRO, Team, or Enterprise subscription are general-purpos
 
 To get $0.10 in Inference Providers credits every month as a free user, add a card in your [billing settings](https://huggingface.co/settings/billing/payment) and verify it with 3D Secure, a check where your bank asks you to approve the card (usually in your banking app or with a code). If you see a **Verify card** button next to your card, click it to start the check. If not, your card is already verified. Cards added with Apple Pay or Google Pay can't be verified, so add your card by its number instead.
 
+With small models like [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214) or [Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini), $0.10 is roughly 500k to 750k tokens, or a few hundred short chat messages. The exact amount depends on the model and the provider.
+
 These credits can only be spent on Inference Providers. They stop if you remove your card or upgrade to PRO; PRO comes with its own, larger monthly credits.
 
 ## Pay-as-you-Go Details
