@@ -76,14 +76,16 @@ Hugging Face supports CIMD aka [Client ID Metadata Documents](https://datatracke
 
 ```json
 {
-  client_id:                  "[your website url]/.well-known/oauth-cimd",
-  client_name:                "Your Website",
-  redirect_uris:              ["[your website url]/oauth/callback/huggingface"],
-  token_endpoint_auth_method: "none",
-  logo_uri:                  "https://....", // optional
-  client_uri:                 "[your website url]", // optional
+  "client_id": "[your website url]/.well-known/oauth-cimd",
+  "client_name": "Your Website",
+  "redirect_uris": ["[your website url]/oauth/callback/huggingface"],
+  "token_endpoint_auth_method": "none",
+  "logo_uri": "https://....",
+  "client_uri": "[your website url]"
 }
 ```
+
+`logo_uri` and `client_uri` are optional.
 
 - Use `"[your website url]/.well-known/oauth-cimd"` as client ID, and PCKE as auth mechanism
 
