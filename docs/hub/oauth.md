@@ -133,6 +133,28 @@ curl -X POST https://huggingface.co/oauth/token \
 > [!NOTE]
 > For OAuth apps that have a client secret, include an `Authorization: Basic` header (with Base64-encoded `client_id:client_secret`) on both the device code request and the token request.
 
+## Revoking tokens
+
+When a user signs out of your app or disconnects their Hugging Face account, you can invalidate the tokens you hold for them with the `POST https://huggingface.co/oauth/revoke` endpoint, as defined in [RFC 7009](https://datatracker.ietf.org/doc/html/rfc7009). The endpoint is also advertised as `revocation_endpoint` in the [OpenID metadata](https://huggingface.co/.well-known/openid-configuration).
+
+Send the token as form data, with an optional `token_type_hint` (`access_token` or `refresh_token`). Authenticate the same way as for the token endpoint: apps with a secret use an `Authorization: Basic` header (Base64 of `client_id:client_secret`) or pass `client_id` and `client_secret` in the body; public apps only pass `client_id`.
+
+```sh
+curl -X POST https://huggingface.co/oauth/revoke \
+  -H "Authorization: Basic $(echo -n "$CLIENT_ID:$CLIENT_SECRET" | base64)" \
+  -d "token=$REFRESH_TOKEN" \
+  -d "token_type_hint=refresh_token"
+```
+
+- Revoking a refresh token also revokes the access tokens issued with it. Revoking an access token also revokes its paired refresh token, if any, and the other access tokens issued with that refresh token.
+- Only tokens issued to your app can be revoked. The user's other sessions and their authorization of your app are not affected.
+- Expired access tokens are accepted, so you can still revoke the paired refresh token.
+- The user is not notified by email.
+- The endpoint returns `200` once your app is authenticated, even if the token is invalid, already revoked, or was issued to another app.
+
+> [!TIP]
+> To report a leaked token that you don't own, use [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) instead.
+
 ## Currently supported scopes
 
 The currently supported scopes are:
