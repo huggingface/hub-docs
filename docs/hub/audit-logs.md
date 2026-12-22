@@ -118,7 +118,7 @@ Each action has an **event name** in `scope.action` format (e.g. `repo.create`, 
   - **Event:** `oauth.token`
 - **OAuth app access policy** — Turning [OAuth app access restrictions](./security-oauth-apps) on or off, member requests for an app, and admin approvals and denials. Request, approval and denial events include the app's name and client ID.
   - **Events:** `org.oauth_app_approval.enabled`, `org.oauth_app_approval.disabled`, `org.oauth_app_approval.requested`, `org.oauth_app_approval.approved`, `org.oauth_app_approval.denied`
-- **Token revocation**: Revocation of an OAuth token with access to the organization, after it was submitted to the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint.
+- **Token revocation**: Revocation of an OAuth token with access to the organization, either after it was submitted to the [`POST /api/credentials/revoke`](./security-tokens#revoking-a-leaked-token) endpoint, or by the OAuth app itself through the [`POST /oauth/revoke`](./oauth#revoking-tokens) endpoint. The event's `reason` is `leaked` or `client` respectively.
   - **Event:** `oauth.token.revoke`
 
 ### Content and Resource Management
