@@ -119,3 +119,5 @@ Like any organization member, these tokens can read your organization's gated re
 ## Billing
 
 Service accounts are not counted as billable members of your organization, so creating them does not consume a paid seat in your plan.
+
+[Inference Providers](/docs/inference-providers) requests made with a service account token are billed to the organization by default, without needing to set the `X-HF-Bill-To` header. The organization's Inference Providers settings and spending limit apply. To attribute costs to a [resource group](./security-resource-groups) instead, pass its ID in the `X-HF-Bill-To` header.
