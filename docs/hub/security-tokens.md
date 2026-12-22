@@ -157,7 +157,7 @@ revoke_tokens(["hf_xxxx", "hf_yyyy"])
 
 Every submitted token that matches an existing one is invalidated immediately and stops working everywhere — unlike [organization-level revocation](./enterprise-tokens-management#revoking-via-api), which only cuts off the token's access to a single organization. The owner of the token is notified by email and needs to create a new token to restore access.
 
-The endpoint also accepts OAuth tokens issued through [Sign-In with HF](./oauth): both access tokens (`hf_oauth_...`) and refresh tokens. Each submitted OAuth token is revoked and stops working, and the user it was issued to is notified by email; they may need to sign in to the app again. Revoking a refresh token also revokes the access tokens issued with it.
+The endpoint also accepts OAuth tokens issued through [Sign-In with HF](./oauth): both access tokens (`hf_oauth_...`) and refresh tokens. Each submitted OAuth token is revoked and stops working, and the user it was issued to is notified by email; they may need to sign in to the app again. Revoking a refresh token also revokes the access tokens issued with it. If you are the developer of the OAuth app and want to revoke your own users' tokens (for example, when they sign out), use the app's [`POST /oauth/revoke`](./oauth#revoking-tokens) endpoint instead, which doesn't send a leak notification email.
 
 You can also revoke leaked [S3 credentials](./storage-buckets-s3). Pass each one in the same `credentials` array as an object with its access key ID and secret access key:
 
