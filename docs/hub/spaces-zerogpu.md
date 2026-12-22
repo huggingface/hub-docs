@@ -91,6 +91,30 @@ gr.Interface(
 ).launch()
 ```
 
+### Custom servers
+
+ZeroGPU starts when Gradio starts its server, that is when you call `launch()`, or when you mount a Gradio app into your own ASGI app with `gr.mount_gradio_app()`. If your Space runs its own server (for example a FastAPI app with a custom front end) and never does either, ZeroGPU never starts and the Space is stopped with `No @spaces.GPU function detected during startup`, even if your code defines a `@spaces.GPU` function.
+
+To use ZeroGPU with a custom server, keep at least one `@spaces.GPU` function and mount a small Gradio app next to your own routes:
+
+```python
+import gradio as gr
+import spaces
+from fastapi import FastAPI
+
+app = FastAPI()
+
+@spaces.GPU
+def gpu_available() -> bool:
+    import torch
+    return torch.cuda.is_available()
+
+with gr.Blocks() as demo:
+    gr.Markdown("The API is running.")
+
+app = gr.mount_gradio_app(app, demo, path="/gradio")
+```
+
 ### Model loading
 
 Even though a real GPU is only available inside `@spaces.GPU` functions, models must be placed on `cuda` at the root module level (as shown in the example above).
