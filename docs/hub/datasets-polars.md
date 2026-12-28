@@ -44,3 +44,12 @@ A Hugging Face URL can be constructed from the `username` and `dataset` name lik
 The path may include globbing patterns such as `**/*.parquet` to query all the files matching the pattern. Additionally, for any non-supported [file formats](./datasets-polars-file-formats) you can use the auto-converted parquet files that Hugging Face provides using the `@~parquet branch`:
 
 - `hf://datasets/{my-username}/{my-dataset}@~parquet/{path_to_file}`
+
+> [!TIP]
+> **Reading Storage Buckets**: Polars also reads [Storage Buckets](./storage-buckets) natively using `hf://buckets/{username}/{bucket}/{path_to_file}` (single files, directories, or globs):
+> ```python
+> import polars as pl
+>
+> lf = pl.scan_parquet("hf://buckets/username/my-bucket/data/**/*.parquet")
+> ```
+> Buckets are not versioned, so `@revision` syntax does not apply, and native `hf://buckets/` access is read-only. See [Bucket Integrations](./storage-buckets-integrations#polars) for details.
