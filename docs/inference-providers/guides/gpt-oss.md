@@ -283,15 +283,12 @@ With just a few lines of code, you can start using gpt-oss models with Hugging F
 
 ## Responses API 
 
-Inference Providers implements the **OpenAI-compatible Responses API**, the most advanced interface for chat-based models. It supports streaming, structured outputs, tool calling, reasoning effort controls (low, medium, high), and Remote MCP calls to delegate tasks to external services.
+Inference Providers implements the **OpenAI-compatible Responses API**, the most advanced interface for chat-based models. It supports streaming, structured outputs, tool calling, and reasoning effort controls (low, medium, high).
 
 Key Advantages:
-- Agent-Oriented Design: The API is specifically built to simplify workflows for agentic tasks. It has a native framework for integrating complex tool use, such as Remote MCP calls.
+- Agent-Oriented Design: The API is specifically built to simplify workflows for agentic tasks. It has a native framework for integrating complex tool use.
 - Stateful, Event-Driven Architecture: Features a stateful, event-driven architecture. Instead of resending the entire text on every update, it streams semantic events that describe only the precise change (the "delta"). This eliminates the need for manual state tracking.
 - Simplified Development for Complex Logic: The event-driven model makes it easier to build reliable applications with multi-step logic. Your code simply listens for specific events, leading to cleaner and more robust integrations.
-
-> [!TIP]
-> The implementation is based on the open-source [huggingface/responses.js](https://github.com/huggingface/responses.js) project.
 
 ### Stream responses
 
@@ -439,70 +436,6 @@ console.log(response);
 </hfoption>
 </hfoptions>
 
-### Remote MCP Calls
-
-The API's most advanced feature is Remote MCP calls, which allow the model to delegate tasks to external services. Calling a remote MCP server with the Responses API is straightforward. For example, here's how you can use the DeepWiki MCP server to ask questions about nearly any public GitHub repository.
-
-<hfoptions id="mcp">
-<hfoption id="python">
-
-```python
-import os
-from openai import OpenAI
-
-client = OpenAI(
-    base_url="https://router.huggingface.co/v1",
-    api_key=os.getenv("HF_TOKEN"),
-)
-
-response = client.responses.create(
-    model="openai/gpt-oss-120b:together",
-    input="What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
-    tools=[
-        {
-            "type": "mcp",
-            "server_label": "deepwiki",
-            "server_url": "https://mcp.deepwiki.com/mcp",
-            "require_approval": "never",
-        },
-    ],
-)
-
-print(response)
-```
-
-</hfoption>
-
-<hfoption id="javascript">
-
-```ts
-import OpenAI from "openai";
-
-const openai = new OpenAI({
-  baseURL: "https://router.huggingface.co/v1",
-  apiKey: process.env.HF_TOKEN,
-});
-
-const response = await openai.responses.create({
-  model: "openai/gpt-oss-120b:together",
-  input:
-    "What transport protocols are supported in the 2025-03-26 version of the MCP spec?",
-  tools: [
-    {
-      type: "mcp",
-      server_label: "deepwiki",
-      server_url: "https://mcp.deepwiki.com/mcp",
-      require_approval: "never",
-    },
-  ],
-});
-
-console.log(response);
-```
-
-</hfoption>
-</hfoptions>
-
 ### Reasoning Effort
 
 You can also control the model's "thinking" time with the `reasoning` parameter. The following example nudges the model to spend a low amount of effort on the answer.
@@ -560,5 +493,5 @@ response.output.forEach((item, index) => {
 </hfoption>
 </hfoptions>
 
-That's it! With the Responses API on Inference Providers, you get fine-grained control over powerful open-weight models like gpt-oss, including streaming, tool calling, and remote MCP, making it ideal for building reliable, agent-driven applications.
+That's it! With the Responses API on Inference Providers, you get fine-grained control over powerful open-weight models like gpt-oss, including streaming, tool calling, and reasoning controls, making it ideal for building reliable, agent-driven applications.
 

@@ -1,6 +1,6 @@
 # Responses API (beta)
 
-The Responses API (from OpenAI) provides a unified interface for model interactions with Hugging Face Inference Providers. Use your existing OpenAI SDKs to access features like multi-provider routing, event streaming, structured outputs, and Remote MCP tools.
+The Responses API (from OpenAI) provides a unified interface for model interactions with Hugging Face Inference Providers. Use your existing OpenAI SDKs to access features like multi-provider routing, event streaming, structured outputs, and tool calling.
 
 > [!TIP]
 > This guide assumes you have a Hugging Face account and access token. You can create a free account at [huggingface.co](https://huggingface.co) and get your token from your [settings page](https://huggingface.co/settings/tokens).
@@ -9,7 +9,7 @@ The Responses API (from OpenAI) provides a unified interface for model interacti
 
 The Responses API provides a unified interface built for agentic apps. With it, you get:
 
-- **Built-in tool orchestration.** Invoke functions, server-side MCP tools, and schema-validated outputs without changing endpoints.
+- **Built-in tool orchestration.** Invoke functions and get schema-validated outputs without changing endpoints.
 - **Event-driven streaming.** Receive semantic events such as `response.created`, `response.output_text.delta`, and `response.completed` to power incremental UIs.
 - **Reasoning controls and structured outputs.** Dial up or down reasoning effort and require models to return schema-compliant JSON every time.
 
@@ -634,99 +634,6 @@ curl https://router.huggingface.co/v1/responses \
         "strict": true
       }
     }
-  }'
-```
-
-</hfoption>
-
-</hfoptions>
-
-### Remote MCP execution
-
-Remote MCP lets you call server-hosted tools that implement the Model Context Protocol. Provide the MCP server URL and allowed tools, and the Responses API handles the calls for you.
-
-<hfoptions id="responses-mcp">
-
-<hfoption id="python">
-
-```python
-from openai import OpenAI
-import os
-
-client = OpenAI(
-    base_url="https://router.huggingface.co/v1",
-    api_key=os.getenv("HF_TOKEN"),
-)
-
-response = client.responses.create(
-    model="moonshotai/Kimi-K3.1-Pro",
-    input="how does tiktoken work?",
-    tools=[
-        {
-            "type": "mcp",
-            "server_label": "gitmcp",
-            "server_url": "https://gitmcp.io/openai/tiktoken",
-            "allowed_tools": ["search_tiktoken_documentation", "fetch_tiktoken_documentation"],
-            "require_approval": "never",
-        },
-    ],
-)
-
-for output in response.output:
-    print(output)
-```
-
-</hfoption>
-
-<hfoption id="typescript">
-
-```ts
-import OpenAI from "openai";
-
-const client = new OpenAI({
-  baseURL: "https://router.huggingface.co/v1",
-  apiKey: process.env.HF_TOKEN,
-});
-
-const response = await client.responses.create({
-  model: "moonshotai/Kimi-K3.1-Pro",
-  input: "how does tiktoken work?",
-  tools: [
-    {
-      type: "mcp",
-      server_label: "gitmcp",
-      server_url: "https://gitmcp.io/openai/tiktoken",
-      allowed_tools: ["search_tiktoken_documentation", "fetch_tiktoken_documentation"],
-      require_approval: "never",
-    },
-  ],
-});
-
-for (const output of response.output) {
-  console.log(output);
-}
-```
-
-</hfoption>
-
-<hfoption id="curl">
-
-```bash
-curl https://router.huggingface.co/v1/responses \
-  -H "Authorization: Bearer $HF_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "moonshotai/Kimi-K3.1-Pro",
-    "input": "how does tiktoken work?",
-    "tools": [
-      {
-        "type": "mcp",
-        "server_label": "gitmcp",
-        "server_url": "https://gitmcp.io/openai/tiktoken",
-        "allowed_tools": ["search_tiktoken_documentation", "fetch_tiktoken_documentation"],
-        "require_approval": "never"
-      }
-    ]
   }'
 ```
 
