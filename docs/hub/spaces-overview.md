@@ -33,14 +33,18 @@ You can set a Space's visibility from the **Settings** tab using the visibility 
 
 | | Public | Protected | Private |
 |---|---|---|---|
-| Source code on the Hub | Visible to everyone | Private (only owner/collaborators) | Private (only owner/collaborators) |
-| App accessible via embed URL | Yes | Yes | No |
+| Source code & container image | Public | Private (only owner/collaborators) | Private (only owner/collaborators) |
+| App accessible on the Hub (`hf.co/spaces/<id>`) | Yes | Yes (App tab only) | No |
+| App accessible via embed URL (`*.hf.space`) | Yes | Yes | No |
 | App accessible via [custom domain](./spaces-custom-domain) | Yes | Yes | No |
+| Listed on profiles, `/spaces`, and search | Yes | Optional (**List on Hugging Face**) | No |
 | Clonable by others | Yes | No | No |
 
 **Public** Spaces are fully open: anyone can view the source code, access the running app, and clone the repository.
 
-**Protected** Spaces keep their source code private on the Hub — only the owner and collaborators can view or clone the repository. However, the running app is publicly accessible through its embed URL (`https://<space-subdomain>.hf.space`) or through a [custom domain](./spaces-custom-domain) when one is configured. This is especially useful for hosting websites or apps without publishing the source code.
+**Protected** Spaces keep their source code, git repository, and container image private — only the owner and collaborators can view or clone the repository. The running app is publicly accessible on its Hub page (`https://huggingface.co/spaces/<id>`, showing only the App tab, where logged-in visitors get their own [ZeroGPU](./spaces-zerogpu) quota), through its embed URL (`https://<space-subdomain>.hf.space`), or through a [custom domain](./spaces-custom-domain).
+
+By default, a protected Space is **unlisted** (hidden from profiles, `/spaces`, search, and search engines). You can enable **List on Hugging Face** (visibility `protected-listed` in the API) when creating, duplicating, or in Space **Settings** to list it like a public Space — its card metadata (title, emoji, short description, tags) becomes public while the source code stays private. This is especially useful for hosting demos, websites, or apps without publishing the source code.
 
 **Private** Spaces are fully private: the source code and the running app are only accessible to the owner and collaborators. The Space will not appear in search results and other users will receive a `404` error when visiting its URL.
 
