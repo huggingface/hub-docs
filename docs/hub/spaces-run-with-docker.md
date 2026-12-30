@@ -14,3 +14,5 @@ Some Spaces will require you to login to Hugging Face's Docker registry. To do s
 - Your Hugging Face username as `username`
 - A User Access Token as `password`. Generate one [here](https://huggingface.co/settings/tokens).
 
+If a Space's Docker image may contain [secrets](./spaces-overview#managing-secrets), only the Space's owner, or an admin of the organization that owns it, can pull the image, even if the Space is public. In this case, use a `write` token, or a fine-grained token with write access to the Space.
+
