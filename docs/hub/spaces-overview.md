@@ -33,14 +33,32 @@ You can set a Space's visibility from the **Settings** tab using the visibility 
 
 | | Public | Protected | Private |
 |---|---|---|---|
-| Source code on the Hub | Visible to everyone | Private (only owner/collaborators) | Private (only owner/collaborators) |
-| App accessible via embed URL | Yes | Yes | No |
+| Source code & container image | Public | Private (only owner/collaborators) | Private (only owner/collaborators) |
+| App accessible on the Hub (`hf.co/spaces/<id>`) | Yes | Yes (App tab only) | No |
+| App accessible via embed URL (`*.hf.space`) | Yes | Yes | No |
 | App accessible via [custom domain](./spaces-custom-domain) | Yes | Yes | No |
+| Listed on profiles, `/spaces`, and search | Yes | Optional (**List on Hugging Face**) | No |
 | Clonable by others | Yes | No | No |
 
 **Public** Spaces are fully open: anyone can view the source code, access the running app, and clone the repository.
 
-**Protected** Spaces keep their source code private on the Hub — only the owner and collaborators can view or clone the repository. However, the running app is publicly accessible through its embed URL (`https://<space-subdomain>.hf.space`) or through a [custom domain](./spaces-custom-domain) when one is configured. This is especially useful for hosting websites or apps without publishing the source code.
+**Protected** Spaces keep their source code, git repository, and container image private — only the owner and collaborators can access them. The running app is publicly accessible on its Hub page (`https://huggingface.co/spaces/<id>`, showing only the App tab, where logged-in visitors get their own [ZeroGPU](./spaces-zerogpu) quota), through its embed URL (`https://<space-subdomain>.hf.space`), or through a [custom domain](./spaces-custom-domain). For visitors, the Files tab, Community tab, Duplicate option, `git clone`, `docker pull registry.hf.space/...`, `/api/spaces/<id>` metadata, and semantic/code search all remain private. This is especially useful for hosting demos, websites, or apps without publishing the source code.
+
+Protected Spaces support two listing modes, configurable when creating, duplicating, or in Space **Settings**:
+
+- **Unlisted (default)**: Hidden from profiles, `/spaces`, search, and search engines (`noindex`), with a generic page title.
+- **List on Hugging Face** (`protected-listed` in the API): Listed on profiles, `/spaces`, and search like a public Space — its card metadata (`title`, `emoji`, `short_description`, `tags`, `models`/`datasets` declared in `README.md` metadata, and runtime stage/hardware) becomes public while source code stays private.
+
+Additional details for protected Spaces:
+
+- **Storage:** Protected Spaces (both unlisted and listed) count toward [private storage](./storage-limits#storage-plans).
+- **Organization policies:** Organizations with **Private only** [repository visibility controls](./enterprise-advanced-security#repository-visibility-controls) block non-admin members from creating or switching Spaces to protected visibility.
+- **Subscription changes:** If a PRO, Team, or Enterprise plan expires, protected Spaces revert to **private**.
+
+<div class="flex justify-center">
+<img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-visibility-protected.png" alt="Protected Space visibility settings"/>
+<img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/spaces-visibility-protected-dark.png" alt="Protected Space visibility settings (dark theme)"/>
+</div>
 
 **Private** Spaces are fully private: the source code and the running app are only accessible to the owner and collaborators. The Space will not appear in search results and other users will receive a `404` error when visiting its URL.
 
@@ -119,7 +137,7 @@ If you want to duplicate a Space, you can click the three dots at the top right 
 
 * Owner: The duplicated Space can be under your account or any organization in which you have write access
 * Space name
-* Visibility: The Space is private by default. Read more about visibility options [here](./repositories-settings#repository-visibility).
+* Visibility: The Space is private by default; duplicating a protected Space preserves protected visibility (including its listing setting) when the target account or organization is eligible, and otherwise defaults to private. Read more about visibility options [here](./repositories-settings#repository-visibility).
 * Hardware: You can choose the hardware on which the Space will be running. Read more about hardware upgrades [here](./spaces-gpus).
 * Storage: If the original repo uses a storage bucket, you will be prompted to configure storage. Read more about disk usage and storage [here](./spaces-storage).
 * Secrets and variables: If the original repo has set some secrets and variables, you'll be able to set them while duplicating the repo.
@@ -192,7 +210,7 @@ Select "Clone repository", and then you'll be able to follow the instructions to
 
 ## Linking Models and Datasets on the Hub
 
-You can showcase all the models and datasets that your Space links to by adding their identifier in your Space's README metadata. To do so, you can define them under the `models` and `datasets` keys. In addition to listing the artefacts in the README file, you can also record them in any `.py`, `.ini` or `.html` file as well. We'll parse it auto-magically!
+You can showcase all the models and datasets that your Space links to by adding their identifier in your Space's README metadata. To do so, you can define them under the `models` and `datasets` keys. In addition to listing the artefacts in the README file, you can also record them in any `.py`, `.ini` or `.html` file as well. We'll parse it auto-magically! For listed protected Spaces, only models and datasets explicitly declared in `README.md` metadata are linked (source files are not parsed into public links).
 
 Here's an example linking two models from a space:
 

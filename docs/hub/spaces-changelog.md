@@ -1,5 +1,11 @@
 # Spaces Changelog
 
+## [2026-12-29] - Protected Spaces Hub page and listing option
+
+- **Protected Spaces** are now accessible on their Hub page (`https://huggingface.co/spaces/<id>`) for visitors, showing only the App tab while keeping the repository, source code, and container image private. Logged-in visitors also get their own [ZeroGPU](./spaces-zerogpu) quota on the Hub page.
+- Protected Spaces are unlisted by default, and now support an optional **List on Hugging Face** setting (`protected-listed` in the API) to appear on profile pages, `/spaces`, and search like a public Space while keeping the source code private.
+- Read more in the [Spaces Overview](./spaces-overview#space-visibility).
+
 ## [2026-03-18] - Protected Spaces visibility
 
 - Spaces now support a **protected** visibility option, in addition to public and private. In Space settings, visibility is now set through a dropdown with three options instead of a simple public/private toggle.
