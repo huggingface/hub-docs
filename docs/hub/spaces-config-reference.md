@@ -77,11 +77,11 @@ A short description of the Space. This will be displayed in the Space's thumbnai
 
 **`models`** : _List[string]_  
 HF model IDs (like `openai-community/gpt2` or `deepset/roberta-base-squad2`) used in the Space.
-Will be parsed automatically from your code if not specified here.  
+Will be parsed automatically from your code if not specified here (except for listed [protected Spaces](./spaces-overview#space-visibility), where only links declared in `README.md` metadata are published).  
 
 **`datasets`** : _List[string]_  
 HF dataset IDs (like `mozilla-foundation/common_voice_13_0` or `oscar-corpus/OSCAR-2109`) used in the Space.
-Will be parsed automatically from your code if not specified here.  
+Will be parsed automatically from your code if not specified here (except for listed [protected Spaces](./spaces-overview#space-visibility), where only links declared in `README.md` metadata are published).  
 
 **`tags`** : _List[string]_  
 List of terms that describe your Space task or scope.  

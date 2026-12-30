@@ -14,3 +14,5 @@ Some Spaces will require you to login to Hugging Face's Docker registry. To do s
 - Your Hugging Face username as `username`
 - A User Access Token as `password`. Generate one [here](https://huggingface.co/settings/tokens).
 
+> [!NOTE]
+> Container images (`registry.hf.space/...`) for [protected Spaces](./spaces-overview#space-visibility) remain private, just like private Spaces — only the owner and collaborators can pull them.

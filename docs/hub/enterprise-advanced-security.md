@@ -24,6 +24,6 @@ Manage the default visibility of repositories in your organization:
 
 - **Public by default**: New repositories are created with public visibility
 - **Private by default**: New repositories are created with private visibility. Note that changing this setting will not affect existing repositories.
-- **Private only**: Enforce private visibility for all new repositories, with only organization admins able to change visibility settings
+- **Private only**: Enforce private visibility for all new repositories, with only organization admins able to change visibility settings. This also blocks non-admin members from creating or switching Spaces to [protected visibility](./spaces-overview#space-visibility).
 
 These settings help organizations maintain control of their ownership while enabling collaboration when needed.
