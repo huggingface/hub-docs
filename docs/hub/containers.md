@@ -95,6 +95,19 @@ Name the source as for `docker pull`: without a registry host, it is on Docker H
 
 To optimize for Xet deduplication, layers are stored uncompressed, like with `hf containers push`: the copy gets different digests than its source. To keep the source's digests, use `--preserve-digests`.
 
+To move a whole repository, copy each of its tags, listed here with [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane):
+
+```bash
+hf containers create my-org/my-app --private
+for tag in $(crane ls ghcr.io/my-org/my-app); do
+  hf containers copy ghcr.io/my-org/my-app:$tag cr.hf.co/my-org/my-app
+done
+```
+
+For large images, add `--job` to copy in a [Job](./jobs), so that the image doesn't go through your machine. The Job stops after 2 hours, and receives your login to a private source as a secret. Add `--detach` to return without waiting for it.
+
+Then replace the image's name in your Dockerfiles, [Kubernetes manifests](#pulling-from-kubernetes) and CI, on [GitHub Actions](#pushing-from-github-actions) or [GitLab CI](#pushing-from-gitlab-ci).
+
 ## Using Docker and Other OCI Clients
 
 The registry works with any OCI client. Log in with your Hugging Face username and a [User Access Token](./security-tokens) as the password: `read` to pull, `write` to push. Public images can be pulled without logging in.
@@ -188,6 +201,41 @@ To push with Docker instead, replace the last step with a login using the exchan
 ```
 
 Without a trusted publisher, store a `write` token as a repository secret and set `HF_TOKEN: ${{ secrets.HF_TOKEN }}` instead of `HF_OIDC_RESOURCE`. With a [read-only publisher](./trusted-publishers#read-only-repo-publishers), the token can only pull.
+
+If your workflow already pushes to another registry, you can keep it and [copy](#copying-images-from-other-registries) the image afterwards. This step only needs `hf containers` installed, not the Docker setup:
+
+```yaml
+  - name: Copy to cr.hf.co
+    env:
+      HF_OIDC_RESOURCE: containers/my-org/my-app
+    run: hf containers copy ghcr.io/my-org/my-app:${{ github.sha }} cr.hf.co/my-org/my-app
+```
+
+## Pushing from GitLab CI
+
+Add a [trusted publisher](./trusted-publishers) for your GitLab project, as for [GitHub Actions](#pushing-from-github-actions). GitLab issues the ID token through `id_tokens`, and `hf auth token` exchanges it:
+
+```yaml
+push:
+  image: docker:29-cli
+  services:
+    - docker:29-dind
+  id_tokens:
+    HF_OIDC_ID_TOKEN:
+      aud: https://huggingface.co
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+    HF_OIDC_RESOURCE: containers/my-org/my-app
+  script:
+    - apk add --no-cache bash curl python3
+    - curl -LsSf https://hf.co/cli/install.sh | bash
+    - export PATH="$HOME/.local/bin:$PATH"
+    - hf auth token | docker login cr.hf.co -u oauth2 --password-stdin
+    - docker build -t cr.hf.co/my-org/my-app:$CI_COMMIT_SHA .
+    - docker push cr.hf.co/my-org/my-app:$CI_COMMIT_SHA
+```
+
+On other CI providers, set `HF_OIDC_ID_TOKEN` to the ID token they issue: see [Supported CI providers](./trusted-publishers#supported-ci-providers).
 
 ## Deleting Images
 
