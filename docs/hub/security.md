@@ -13,6 +13,7 @@ For any other security questions, please feel free to send us an email at securi
 ## Contents
 
 - [User Access Tokens](./security-tokens)
+- [Agents on the Hub](./agents-on-the-hub)
 - [Two-Factor Authentication (2FA)](./security-2fa)
 - [Passkeys](./security-passkeys)
 - [Git over SSH](./security-git-ssh)

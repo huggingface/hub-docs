@@ -4,6 +4,7 @@ Hugging Face provides tools and protocols that connect AI agents directly to the
 
 | Page | Description |
 | ---- | ----------- |
+| [Agents on the Hub](./agents-on-the-hub) | Give your agent its own identity and permissions on the Hub |
 | [CLI](./agents-cli) | Give your agent the `hf` CLI with a built-in Skill |
 | [MCP Server](./agents-mcp) | Connect any MCP-compatible client to the Hub |
 | [Skills](./agents-skills) | Task-specific guidance for AI/ML workflows |
@@ -151,6 +152,8 @@ Or authenticate via the [CLI](./agents-cli):
 ```bash
 hf auth login
 ```
+
+To avoid giving your agent access to your whole account, log in as an [agent](./agents-on-the-hub) with its own identity and permissions.
 
 #### Adding Community Tools
 

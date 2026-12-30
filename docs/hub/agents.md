@@ -7,6 +7,7 @@ You can connect agents via the HF MCP Server, install pre-built Skills for codin
 ## Contents
 
 - [Agents Overview](./agents-overview)
+- [Agents on the Hub](./agents-on-the-hub)
 - [Hugging Face CLI for AI Agents](./agents-cli)
 - [Hugging Face MCP Server](./agents-mcp)
 - [Hugging Face Agent Skills](./agents-skills)

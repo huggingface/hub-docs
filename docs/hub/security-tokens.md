@@ -112,6 +112,8 @@ We also recommend using only fine-grained tokens for production usage. The impac
 
 For example, if your production application needs read access to a gated model, a member of your organization can request access to the model and then create a fine-grained token with read access to that model. This token can then be used in your production application without giving it access to all your private models.
 
+If the token is for an AI agent, consider giving the agent its own identity instead. See [Agents on the Hub](./agents-on-the-hub).
+
 ### For CI/CD pipelines
 
 If you only need access from a CI/CD workflow (GitHub Actions, GitLab CI, CircleCI, …), you can avoid storing an access token as a CI secret entirely. See [Trusted Publishers](./trusted-publishers), which exchanges your CI provider's OpenID Connect (OIDC) identity token for a short-lived Hub token at the start of each run — either repo-scoped (to publish models, datasets, Spaces or kernels, or to pull them read-only) or user-scoped (to read gated repos you have access to and get your account's rate limits).
