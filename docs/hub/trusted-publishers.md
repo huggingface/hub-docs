@@ -100,7 +100,7 @@ Complete working examples:
 
 | Flavor | Configured on | What you get | Use it to… |
 | --- | --- | --- | --- |
-| **Repo trusted publisher** | A repo's **Settings → Trusted Publishers** | A token with **write access to that one repo** (or [read-only access](#read-only-repo-publishers)) | Publish a model, dataset, Space, kernel, bucket, or [container image](./containers#pushing-from-github-actions) from CI, or pull a private one |
+| **Repo trusted publisher** | A repo's **Settings → Trusted Publishers** | A token with **write access to that one repo** (or [read-only access](#read-only-repo-publishers)) | Publish a model, dataset, Space, kernel, bucket, or container image ([GitHub Actions](./containers#pushing-from-github-actions), [GitLab CI](./containers#pushing-from-gitlab-ci)) from CI, or pull a private one |
 | **Account CI/CD identity** | Your account's [**Authentication settings → CI/CD Access**](https://huggingface.co/settings/authentication#ci-cd-access) | A read-only token with the `gated-repos` scope, plus [optional capabilities](#optional-capabilities-for-account-tokens) | Read **gated repos you have access to**, use your rate limits, and optionally call Inference Providers or request access to gated repos from CI |
 | **[Service account](./enterprise-service-accounts) trusted publisher** | An organization's **Settings → Service Accounts → *service account* → Trusted publishers** | A token acting as the service account, with the `gated-repos` scope plus [optional capabilities](#optional-capabilities-for-account-tokens) | Act as a service account from an [organization workload](#service-account-trusted-publishers), without storing a long-lived token |
 
