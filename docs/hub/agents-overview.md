@@ -153,7 +153,7 @@ Or authenticate via the [CLI](./agents-cli):
 hf auth login
 ```
 
-To avoid giving your agent access to your whole account, log in as an [agent](./agents-on-the-hub) with its own identity and permissions.
+To avoid giving your agent access to your whole account, give it its own identity. See [Agents on the Hub](./agents-on-the-hub).
 
 #### Adding Community Tools
 

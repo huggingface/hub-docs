@@ -3,17 +3,19 @@
 > [!WARNING]
 > This feature is part of <a href="https://huggingface.co/pro">PRO</a> or <a href="https://huggingface.co/enterprise">Team & Enterprise</a> plans.
 
-An agent is an identity that acts on your behalf on the Hub. You create it from your settings, then log in as the agent wherever your coding agent or automation runs. It gets its own name, avatar and profile page, but it belongs to you.
+An agent is an identity that your AI agent or automation uses to act on your behalf on the Hub. You create it from your settings, then log in as the agent wherever your AI agent runs. It gets its own name, avatar and profile page, but it belongs to you.
 
 Using an agent instead of your own account gives you:
 
-- **Explicit permissions**: the agent manages the repositories it creates, and can't access your other private repositories.
+- **Limited access**: the agent only manages the repositories it creates, and can't see your other private repositories.
 - **Clear attribution**: repositories, commits, discussions and Pull Requests show which agent they come from.
 
 > [!TIP]
-> This page is about the identity your AI agent uses on the Hub. To give your AI agent tools to work with the Hub, such as the CLI, the MCP Server or Skills, see the [Agents Overview](./agents-overview).
+> This page is about identities. To give your AI agent tools to work with the Hub, such as the CLI, the MCP Server or Skills, see the [Agents Overview](./agents-overview).
 
 ## Create an agent
+
+You need a confirmed email address, and can own up to 3 agents.
 
 1. Go to your [Agents settings](https://huggingface.co/settings/agents) and click **New agent**.
 2. Optionally, add a description. It is shown on the agent's profile.
@@ -23,13 +25,11 @@ Using an agent instead of your own account gives you:
 
 The agent's name is generated from your username, for example `username-keen-falcon`, and can't be changed. You can set a display name and edit the description later from the agent's settings.
 
-You can own up to 3 agents. Your email address must be confirmed before you can create one.
-
 ## Log in as an agent
 
 Agents don't have a password or [User Access Tokens](./security-tokens). You log in as an agent with the [`hf` CLI](https://huggingface.co/docs/huggingface_hub/guides/cli), version 2.9.0 or later, through your browser:
 
-1. On the machine where your agent runs, start the login and choose to log in with your browser:
+1. On the machine where your AI agent runs, start the login and choose to log in with your browser:
 
    ```bash
    hf auth login
@@ -40,7 +40,7 @@ Agents don't have a password or [User Access Tokens](./security-tokens). You log
 
 <!-- TODO: add light and dark screenshots of the authorization page with an agent selected under Log in as -->
 
-An AI agent can also run `hf auth login` itself. It then gives you the link and the code, and you choose which identity to authorize.
+Your AI agent can also run `hf auth login` itself. It then gives you the link and the code, and you choose which identity to authorize.
 
 Check who you are logged in as with `hf auth whoami`:
 
@@ -51,16 +51,16 @@ hf auth whoami
 #   agent: username-keen-falcon
 ```
 
-The CLI and the `huggingface_hub` Python library now act as the agent:
+The CLI and the `huggingface_hub` Python library now act as the agent. Commits pushed with `git` are [not attributed to it](#attribution).
 
 ```bash
-# Creates username/my-model, attributed to the agent
+# Create username/my-model as the agent and upload files to it
 hf upload my-model ./model
 ```
 
 ### Switch between identities
 
-You can stay logged in as yourself and as several agents on the same machine. The latest login becomes the active one. Use profiles to choose another one:
+You can be logged in as several agents, and as yourself, on the same machine. The latest login becomes the active one. Each browser login is stored as a profile, which you can select by name:
 
 ```bash
 # Switch the active identity
@@ -73,14 +73,16 @@ hf upload my-model ./model --profile username-keen-falcon
 export HF_PROFILE=username-keen-falcon
 ```
 
+If `HF_TOKEN` is set where your AI agent runs, it takes precedence over the active login, and your AI agent uses that token instead of its own identity. Unset it, or set `HF_PROFILE`, which takes precedence over `HF_TOKEN`.
+
 > [!WARNING]
-> If `HF_TOKEN` is set in your agent's environment, it takes precedence over the active login, and the agent acts with that token instead of its own identity. Unset it, or set `HF_PROFILE`, which takes precedence over `HF_TOKEN`.
+> Permissions apply to the login, not to the machine. If your own login or access token is stored on the same machine, your AI agent may be able to use it. To keep your account out of reach, only log in as the agent where your AI agent runs.
 
 ## What an agent can do
 
-Agents are **Isolated**: they have the permissions of a separate user, and can only manage the repositories they created.
+Agents are **Isolated**: an agent has the permissions of a separate user, and can only manage the repositories it created.
 
-| | Isolated agent |
+| Action | Allowed |
 | --- | --- |
 | Read and download public repositories | ✅ |
 | Create models, datasets, buckets and static Spaces in your namespace, public or private | ✅ |
@@ -91,16 +93,22 @@ Agents are **Isolated**: they have the permissions of a separate user, and can o
 | Access [gated repositories](./models-gated), even if you have access | ❌ |
 | Create Gradio or Docker Spaces | ❌ |
 | Run [Jobs](./jobs) or call [Inference Providers](https://huggingface.co/docs/inference-providers) | ❌ |
-| Access your organizations | ❌ |
+| Act in your organizations, or see their private repositories | ❌ |
 | Change your account settings, or manage agents | ❌ |
 
 To let an agent contribute to a public repository it can't write to, ask it to open a [Pull Request](./repositories-pull-requests-discussions).
+
+`hf upload` creates Gradio Spaces by default, so your AI agent needs to create a static Space before uploading files to it:
+
+```bash
+hf repos create my-space --type space --sdk static
+```
 
 ### Ownership and billing
 
 Repositories created by an agent live in your namespace (`username/my-model`, not `username-keen-falcon/my-model`). They are yours: you keep full access to them, and they count towards your storage. More generally, everything an agent does counts towards your account's quotas and [rate limits](./rate-limits).
 
-If you move a repository created by an agent to an organization, the agent loses access to it.
+If you move a repository created by an agent to an organization, the agent can no longer manage it.
 
 ## Attribution
 
@@ -117,6 +125,8 @@ The agent is also shown on what it creates:
 - **Commits** made with the `hf` CLI or `huggingface_hub` list the agent as a co-author, alongside you. Commits pushed with `git` are not attributed to the agent.
 - **Discussions, Pull Requests and comments** display the agent's name, followed by yours.
 
+For example, on a model page:
+
 <div class="flex justify-center">
   <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agents-repo.png" alt="Header of a model page, with the agent that created the model next to its name."/>
   <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agents-repo-dark.png" alt="Header of a model page, with the agent that created the model next to its name."/>
@@ -124,22 +134,19 @@ The agent is also shown on what it creates:
 
 ## Manage your agents
 
-Your [Agents settings](https://huggingface.co/settings/agents) list your agents and when they were last active. Click **Manage** next to an agent to edit its display name and description, or to see the repositories it created. Only you can change these settings, the agent can't.
+Your [Agents settings](https://huggingface.co/settings/agents) list your agents and when they were last active. Click **Manage** next to an agent to edit its display name and description, or to see the repositories it created. Only you can change these settings, not the agent.
 
 <!-- TODO: add light and dark screenshots of the settings page of an agent -->
 
 ### Revoke a login
 
-To log an agent out of an app, go to **Apps logged in as this agent** in the agent's settings and click **Revoke**. The app can no longer act as the agent. Your own logins and your other agents are not affected.
+To log an agent out of an app, go to **Apps logged in as this agent** in the agent's settings and click **Revoke**. The app then has to log in again to act as the agent. Your own logins and your other agents are not affected. These logins are only listed here, not in your [Connected Apps](https://huggingface.co/settings/connected-applications).
 
-From the machine itself, you can log out with the CLI:
+From the machine itself, you can log out with the CLI. The token name is `oauth-` followed by the agent's name:
 
 ```bash
 hf auth logout --token-name oauth-username-keen-falcon
 ```
-
-> [!TIP]
-> Logins as an agent are listed in the agent's settings, not in your [Connected Apps](https://huggingface.co/settings/connected-applications).
 
 ### Delete an agent
 
