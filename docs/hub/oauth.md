@@ -133,6 +133,24 @@ curl -X POST https://huggingface.co/oauth/token \
 > [!NOTE]
 > For OAuth apps that have a client secret, include an `Authorization: Basic` header (with Base64-encoded `client_id:client_secret`) on both the device code request and the token request.
 
+## Token lifetimes and refresh tokens
+
+- **Access tokens** expire after **8 hours** by default. You can configure the access token lifetime up to **30 days** in your OAuth app settings.
+- **ID tokens** (returned when the `openid` scope is requested) expire after **1 hour**.
+- **Refresh tokens** (issued in authorization code and device code flows) expire after **3 months** of inactivity.
+
+When an access token expires, exchange the refresh token at `POST https://huggingface.co/oauth/token` with `grant_type=refresh_token`. Apps with a client secret must authenticate with an `Authorization: Basic` header (Base64 of `client_id:client_secret`) or pass `client_id` and `client_secret` in the body; public apps don't need a secret.
+
+```sh
+curl -X POST https://huggingface.co/oauth/token \
+  -H "Authorization: Basic $(echo -n "$CLIENT_ID:$CLIENT_SECRET" | base64)" \
+  -d "grant_type=refresh_token" \
+  -d "refresh_token=$REFRESH_TOKEN"
+```
+
+- **Rotation & sliding expiration**: Each refresh returns a new `refresh_token`, invalidates the previous one, and resets the 3-month expiration window. As long as a refresh token is used at least once every 3 months, there is no fixed maximum lifetime (until the token or app authorization is revoked, or the app or user account is deleted or locked).
+- **Narrowing scopes**: You can optionally pass a `scope` parameter containing a space-separated subset of the scopes originally granted to the refresh token.
+
 ## Revoking tokens
 
 When a user signs out of your app or disconnects their Hugging Face account, you can invalidate the tokens you hold for them with the `POST https://huggingface.co/oauth/revoke` endpoint, as defined in [RFC 7009](https://datatracker.ietf.org/doc/html/rfc7009). The endpoint is also advertised as `revocation_endpoint` in the [OpenID metadata](https://huggingface.co/.well-known/openid-configuration).
