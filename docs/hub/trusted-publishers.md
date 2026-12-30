@@ -289,6 +289,7 @@ When the `hf` CLI performs the exchange, a failure surfaces the `error` code alo
 - **Service account tokens follow the same model**, except that, like any organization member, they read the organization's gated repos without an access request (including repos gated for organization members, since the service account is an admin). They remain subject to the organization's IP restrictions.
 - **Claims are matched exactly, or by prefix where a provider preset needs it** (GitHub's `workflow_ref`). No regex.
 - **Name claims are pinned to IDs on first use.** The first successful exchange records the immutable ID behind each name claim (e.g. `repository` → `repository_id`), and later exchanges must match it. Someone who re-creates a deleted repo or org under the same name can't use your publisher. If you re-create your own CI repo, delete and re-add the publisher.
+- **Repo publishers are removed on ownership transfer.** [Transferring a repo](./repositories-settings#renaming-or-transferring-a-repo) to another user or organization removes its trusted publishers, so the new owner must add them again. The settings page warns you before the transfer, and `POST /api/repos/move` returns an `X-HF-Warning` header when publishers were removed. Renaming a repo under the same owner keeps them, but remember to update `HF_OIDC_RESOURCE` in your workflows.
 - **Audit logs.** Adding or removing a publisher is logged, and successful exchanges update last used time.
 
 ## See also

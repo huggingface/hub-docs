@@ -33,6 +33,9 @@ Moving does not work in the following cases ❌
 
 If these are use cases you need help with, please send us an email at **website at huggingface.co**.
 
+> [!WARNING]
+> Transferring a repository to another owner removes its [trusted publishers](./trusted-publishers). Add them again under the new owner if your CI still needs them. Renaming a repository under the same owner keeps them.
+
 ## Disabling Discussions / Pull Requests
 
 You can disable all discussions and Pull Requests. Once disabled, all community and contribution features won't be available anymore. This action can be reverted without losing any previous discussions or Pull Requests.
