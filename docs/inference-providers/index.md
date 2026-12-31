@@ -382,16 +382,16 @@ const client = new InferenceClient(process.env.HF_TOKEN);
 
 // Explicit provider selection
 await client.chatCompletion({
-  model: "deepseek-ai/DeepSeek-R1",
-  provider: "novita", // Specific provider
+  model: "deepseek-ai/DeepSeek-V4.1-Flash",
+  provider: "fireworks-ai", // Specific provider
   messages: [{ role: "user", content: "Hello!" }],
 });
 
 // Automatic provider selection (default: "auto")
 await client.chatCompletion({
-  model: "deepseek-ai/DeepSeek-R1",
+  model: "deepseek-ai/DeepSeek-V4.1-Flash",
   // Defaults to "auto" selection of the provider
-  // provider="auto",
+  // provider: "auto",
   messages: [{ role: "user", content: "Hello!" }],
 });
 ```
@@ -404,20 +404,24 @@ await client.chatCompletion({
 import os
 from huggingface_hub import InferenceClient
 
-client = InferenceClient(api_key=os.environ["HF_TOKEN"])
-
 # Explicit provider selection
+client = InferenceClient(
+    provider="fireworks-ai",  # Specific provider
+    api_key=os.environ["HF_TOKEN"],
+)
 result = client.chat_completion(
-    model="deepseek-ai/DeepSeek-R1",
-    provider="novita",  # Specific provider
+    model="deepseek-ai/DeepSeek-V4.1-Flash",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 
 # Automatic provider selection (default: "auto")
-result = client.chat_completion(
-    model="deepseek-ai/DeepSeek-R1",
+client = InferenceClient(
     # Defaults to "auto" selection of the provider
     # provider="auto",
+    api_key=os.environ["HF_TOKEN"],
+)
+result = client.chat_completion(
+    model="deepseek-ai/DeepSeek-V4.1-Flash",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 ```
@@ -456,7 +460,7 @@ const client = new OpenAI({
 });
 
 const completion = await client.chat.completions.create({
-  model: "deepseek-ai/DeepSeek-R1:fastest",
+  model: "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
   messages: [{ role: "user", content: "Hello!" }],
 });
 ```
@@ -475,7 +479,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-    model="deepseek-ai/DeepSeek-R1:fastest",
+    model="deepseek-ai/DeepSeek-V4.1-Flash:fastest",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 
@@ -493,7 +497,7 @@ curl https://router.huggingface.co/v1/chat/completions \
   -H "Authorization: Bearer $HF_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "deepseek-ai/DeepSeek-R1:fastest",
+    "model": "deepseek-ai/DeepSeek-V4.1-Flash:fastest",
     "messages": [
       {
         "role": "user",
