@@ -85,28 +85,24 @@ Agents are **Isolated**: an agent has the permissions of a separate user, and ca
 | Action | Allowed |
 | --- | --- |
 | Read and download public repositories | ✅ |
-| Create models, datasets, buckets and static Spaces in your namespace, public or private | ✅ |
+| Create models, datasets, buckets and Spaces in your namespace, public or private | ✅ |
 | Manage the repositories it created: push, change settings, delete | ✅ |
 | Open discussions and Pull Requests, and comment on public repositories | ✅ |
 | Write to your other repositories, or to those of your other agents | ❌ |
 | See your other private repositories | ❌ |
 | Access [gated repositories](./models-gated), even if you have access | ❌ |
-| Create Gradio or Docker Spaces | ❌ |
 | Run [Jobs](./jobs) or call [Inference Providers](https://huggingface.co/docs/inference-providers) | ❌ |
 | Act in your organizations, or see their private repositories | ❌ |
 | Change your account settings, or manage agents | ❌ |
 
 To let an agent contribute to a public repository it can't write to, ask it to open a [Pull Request](./repositories-pull-requests-discussions).
 
-`hf upload` creates Gradio Spaces by default, so your AI agent needs to create a static Space before uploading files to it:
-
-```bash
-hf repos create my-space --type space --sdk static
-```
-
 ### Ownership and billing
 
 Repositories created by an agent live in your namespace (`username/my-model`, not `username-keen-falcon/my-model`). They are yours: you keep full access to them, and they count towards your storage. More generally, everything an agent does counts towards your account's quotas and [rate limits](./rate-limits).
+
+> [!WARNING]
+> An agent can choose the hardware of the Spaces it creates, including [paid hardware](./spaces-gpus), which is billed to your account.
 
 If you move a repository created by an agent to an organization, the agent can no longer manage it.
 
