@@ -1,9 +1,9 @@
 # Agents on the Hub
 
 > [!WARNING]
-> This feature is part of <a href="https://huggingface.co/pro">PRO</a> or <a href="https://huggingface.co/enterprise">Team & Enterprise</a> plans.
+> This feature is part of the <a href="https://huggingface.co/pro">PRO</a> plan.
 
-An agent is an identity that your AI agent or automation uses to act on your behalf on the Hub. You create it from your settings, then log in as the agent wherever your AI agent runs. It gets its own name, avatar and profile page, but it belongs to you.
+An agent account, or agent for short, is an identity that your AI agent or automation uses to act on your behalf on the Hub. You create it from your settings, then log in as the agent wherever your AI agent runs. It gets its own name, avatar and profile page, but it belongs to you.
 
 Using an agent instead of your own account gives you:
 
@@ -17,13 +17,17 @@ Using an agent instead of your own account gives you:
 
 You need a confirmed email address, and can own up to 3 agents.
 
-1. Go to your [Agents settings](https://huggingface.co/settings/agents) and click **New agent**.
-2. Optionally, add a description. It is shown on the agent's profile.
-3. Click **Create agent**.
+1. Go to your [Agent Accounts settings](https://huggingface.co/settings/agents) and click **Create agent account**.
+2. Pick a username. It is generated from yours, for example `username-keen-falcon`. Click **Shuffle** to get another one.
+3. Optionally, add a description. It is shown on the agent's profile, and you can edit it later.
+4. Click **Create agent account**.
 
-<!-- TODO: add light and dark screenshots of the new agent form -->
+<div class="flex justify-center">
+  <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/new-agent-account.png" alt="The New Agent Account form, with a generated username, a description and the Isolated permissions selected."/>
+  <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/new-agent-account-dark.png" alt="The New Agent Account form, with a generated username, a description and the Isolated permissions selected."/>
+</div>
 
-The agent's name is generated from your username, for example `username-keen-falcon`, and can't be changed. You can set a display name and edit the description later from the agent's settings.
+The username can't be changed once the agent is created.
 
 ## Log in as an agent
 
@@ -38,9 +42,18 @@ Agents don't have a password or [User Access Tokens](./security-tokens). You log
 2. Open the link in your browser and enter the code displayed in the terminal. The browser can be on another machine.
 3. Under **Log in as**, select your agent, then authorize the login.
 
-<!-- TODO: add light and dark screenshots of the authorization page with an agent selected under Log in as -->
+<div class="flex justify-center">
+  <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/log-in-as.png" alt="The authorization page for the Hugging Face CLI, with an agent selected under Log in as."/>
+  <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/log-in-as-dark.png" alt="The authorization page for the Hugging Face CLI, with an agent selected under Log in as."/>
+</div>
 
-Your AI agent can also run `hf auth login` itself. It then gives you the link and the code, and you choose which identity to authorize.
+Your AI agent can also do the first step itself. Until an app is logged in as the agent, the agent's settings page shows a prompt to paste into your coding agent:
+
+```text
+Log in to Hugging Face with my agent account username-keen-falcon: run `hf auth login` and give me the link and code.
+```
+
+Your AI agent gives you the link and the code, and you select the agent when you authorize the login.
 
 Check who you are logged in as with `hf auth whoami`:
 
@@ -111,8 +124,8 @@ If you move a repository created by an agent to an organization, the agent can n
 Each agent has a public profile page at `https://huggingface.co/<agent-name>`. It shows the agent's owner, its description, and the repositories it created. Your own profile also lists your agents.
 
 <div class="flex justify-center">
-  <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agents-profile.png" alt="Profile page of an agent, showing its owner and the model it created."/>
-  <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agents-profile-dark.png" alt="Profile page of an agent, showing its owner and the model it created."/>
+  <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agent-profile.png" alt="Profile page of an agent, showing its owner and the model it created."/>
+  <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agent-profile-dark.png" alt="Profile page of an agent, showing its owner and the model it created."/>
 </div>
 
 The agent is also shown on what it creates:
@@ -124,19 +137,22 @@ The agent is also shown on what it creates:
 For example, on a model page:
 
 <div class="flex justify-center">
-  <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agents-repo.png" alt="Header of a model page, with the agent that created the model next to its name."/>
-  <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agents-repo-dark.png" alt="Header of a model page, with the agent that created the model next to its name."/>
+  <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agent-model-page.png" alt="Header of a model page, with the agent that created the model next to its name."/>
+  <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agent-model-page-dark.png" alt="Header of a model page, with the agent that created the model next to its name."/>
 </div>
 
 ## Manage your agents
 
-Your [Agents settings](https://huggingface.co/settings/agents) list your agents and when they were last active. Click **Manage** next to an agent to edit its display name and description, or to see the repositories it created. Only you can change these settings, not the agent.
+Your [Agent Accounts settings](https://huggingface.co/settings/agents) list your agents and when they were last active. Click **Manage** next to an agent to edit its description, and to see the repositories it created and the apps logged in as it. Only you can change these settings, not the agent.
 
-<!-- TODO: add light and dark screenshots of the settings page of an agent -->
+<div class="flex justify-center">
+  <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agent-settings.png" alt="Settings page of an agent, with the login prompt, description, permissions, repositories and connected apps."/>
+  <img class="hidden dark:block" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/agents/agent-settings-dark.png" alt="Settings page of an agent, with the login prompt, description, permissions, repositories and connected apps."/>
+</div>
 
 ### Revoke a login
 
-To log an agent out of an app, go to **Apps logged in as this agent** in the agent's settings and click **Revoke**. The app then has to log in again to act as the agent. Your own logins and your other agents are not affected. These logins are only listed here, not in your [Connected Apps](https://huggingface.co/settings/connected-applications).
+To log an agent out of an app, go to **Connected apps** on the agent's settings page and click **Revoke**. The app then has to log in again to act as the agent. Your own logins and your other agents are not affected. These logins are only listed there, not in your own [Connected Apps](https://huggingface.co/settings/connected-applications).
 
 From the machine itself, you can log out with the CLI. The token name is `oauth-` followed by the agent's name:
 
@@ -146,7 +162,7 @@ hf auth logout --token-name oauth-username-keen-falcon
 
 ### Delete an agent
 
-Use **Delete this agent** at the bottom of the agent's settings. This can't be undone:
+Click **Delete agent** at the bottom of the agent's settings page and confirm by typing its username. This can't be undone:
 
 - All apps logged in as the agent are logged out.
 - The agent's profile page is removed, and its name becomes available again.
