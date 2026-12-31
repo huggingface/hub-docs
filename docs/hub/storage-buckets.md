@@ -348,7 +348,7 @@ api.copy_files(
 
 You need read access to the source repository or bucket and write access to the destination bucket.
 
-You can also copy files from a bucket to a repository (model, dataset, Space), with `huggingface_hub>=2.9.0`. The destination must be a Xet V2 repository, otherwise the copy raises a `ValueError`. Large files are copied server-side, while files under 100 kB become regular git files. The bucket and the repository must be in the same storage region.
+You can also copy files from a bucket to a Xet V2 repository (model, dataset, Space):
 
 ```bash
 hf cp hf://buckets/username/my-bucket/checkpoints/ hf://username/my-model/
@@ -462,7 +462,7 @@ On Jobs, you can also mount the bucket and write checkpoints to it directly. See
 
 Buckets serve as staging areas for data processing workflows. Process raw data, write intermediate outputs to a bucket, then promote the final artifact to a versioned [Dataset](./datasets) repository when the pipeline completes. This keeps your versioned repo clean while giving your pipeline fast mutable storage. [datatrove](./storage-buckets-integrations#datatrove) supports this pattern directly.
 
-If the destination is a Xet V2 repository, you can [copy the final files from the bucket](#copying-files-between-repos-and-buckets) without re-uploading the large ones.
+You can [copy the final files](#copying-files-between-repos-and-buckets) straight from the bucket to a Xet V2 repository.
 
 ### Agentic storage
 
