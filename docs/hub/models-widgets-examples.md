@@ -168,6 +168,16 @@ widget:
   example_title: "Londoner"
 ```
 
+### Text-to-Audio
+
+```yaml
+widget:
+- text: "A dog barking in a park, with birds chirping in the background"
+  example_title: "Park"
+- text: "Lo-fi hip hop beat with a mellow piano melody"
+  example_title: "Lo-fi beat"
+```
+
 ### Automatic Speech Recognition
 
 ```yaml
@@ -256,6 +266,16 @@ widget:
   prompt: Girl with Pearl Earring # `prompt` field is optional in case the underlying model supports text guidance
 ```
 
+### Text-to-Video
+
+```yaml
+widget:
+- text: "A cat playing with a ball in a garden"
+  example_title: "Cat"
+- text: "Waves crashing on a beach at sunset"
+  example_title: "Beach"
+```
+
 ### Text-to-Image
 
 ```yaml
@@ -293,6 +313,61 @@ widget:
 - src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/cat-dog-music.png
   candidate_labels: playing music, playing sports
   example_title: Cat & Dog
+```
+
+### Depth Estimation
+
+```yaml
+widget:
+- src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/tiger.jpg
+  example_title: Tiger
+- src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/airport.jpg
+  example_title: Airport
+```
+
+### Zero-Shot Object Detection
+
+```yaml
+widget:
+- src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/football-match.jpg
+  candidate_labels: "player, ball, referee"
+  example_title: Football Match
+```
+
+### Image Feature Extraction
+
+```yaml
+widget:
+- src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/tiger.jpg
+  example_title: Tiger
+- src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/teapot.jpg
+  example_title: Teapot
+```
+
+## Multimodal
+
+### Image-Text-to-Text
+
+```yaml
+widget:
+- src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/tiger.jpg
+  text: "Describe this image."
+  example_title: Tiger
+- src: https://huggingface.co/datasets/mishig/sample_images/resolve/main/teapot.jpg
+  text: "What is in this image?"
+  example_title: Teapot
+```
+
+### Audio-Text-to-Text
+
+```yaml
+widget:
+- src: https://cdn-media.huggingface.co/speech_samples/sample1.flac
+  text: "Transcribe this audio."
+  example_title: Librispeech sample 1
+- src: https://cdn-media.huggingface.co/speech_samples/sample2.flac
+  text: "What is being said in this recording?"
+  example_title: Librispeech sample 2
 ```
 
 ## Other
