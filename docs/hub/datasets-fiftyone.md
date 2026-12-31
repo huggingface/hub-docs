@@ -43,7 +43,7 @@ load the [VisDrone detection dataset](https://huggingface.co/datasets/Voxel51/Vi
 
 ```python
 import fiftyone as fo
-from fiftyone.utils import load_from_hub
+from fiftyone.utils.huggingface import load_from_hub
 
 ## load from the hub
 dataset = load_from_hub("Voxel51/VisDrone2019-DET")
