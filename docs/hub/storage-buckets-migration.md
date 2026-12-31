@@ -275,7 +275,7 @@ hf buckets cp hf://buckets/<namespace>/<bucket-a>/<path> hf://buckets/<namespace
 - Source and destination must be in the same storage region.
 - You need read access to the source and write access to the destination.
 - Small files that aren't Xet-tracked (configs, READMEs) are downloaded and re-uploaded automatically.
-- Copying from a bucket back into a repository isn't available yet; it's on the roadmap.
+- Copying from a bucket back into a repository requires `huggingface_hub>=2.9.0` and a Xet V2 destination repository, and uses `hf cp` instead of `hf buckets cp`. See [Copying files between repos and buckets](./storage-buckets#copying-files-between-repos-and-buckets).
 
 See [Copying files between repos and buckets](./storage-buckets#copying-files-between-repos-and-buckets) for the Python equivalent.
 
