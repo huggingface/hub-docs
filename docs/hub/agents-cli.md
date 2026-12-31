@@ -39,5 +39,6 @@ claude
 
 - [CLI Reference](https://huggingface.co/docs/huggingface_hub/guides/cli) - Complete command documentation
 - [Token Settings](https://huggingface.co/settings/tokens) - Manage your tokens
+- [Agents on the Hub](./agents-on-the-hub) - Give your agent its own identity and permissions
 - [Jobs Documentation](https://huggingface.co/docs/huggingface_hub/guides/cli#hf-jobs) - Compute jobs guide
 

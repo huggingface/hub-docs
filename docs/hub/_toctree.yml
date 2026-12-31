@@ -506,6 +506,8 @@
   sections:
   - local: agents-overview
     title: Agents Overview
+  - local: agents-on-the-hub
+    title: Agents on the Hub
   - local: agents-cli
     title: Hugging Face CLI for AI Agents
   - local: agents-mcp
