@@ -145,6 +145,8 @@
         title: Keras
       - local: tf-keras
         title: TF-Keras (legacy)
+      - local: medmlx
+        title: MedMLX
       - local: ml-agents
         title: ML-Agents
       - local: mlx-image
