@@ -23,6 +23,10 @@ The Hugging Face MCP (Model Context Protocol) Server connects your MCP‑compati
 
 ![MCP Settings Example](https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hf-mcp-settings-new.png)
 
+### Agent Foundation (a13n)
+
+Copy the [Hugging Face MCP configuration for Agent Foundation (a13n)](https://a13n.dev/integrations/#hugging-face). Connect from your client, then sign in to Hugging Face and authorize access in your browser.
+
 ## Using the server
 
 After connecting, ask your assistant to use the Hugging Face tools. Example prompts:
