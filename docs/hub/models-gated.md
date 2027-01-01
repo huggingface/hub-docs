@@ -25,7 +25,7 @@ By default, access to the model is automatically granted to the user when reques
 
 If you want to manually approve which users can access your model, you must set it to **manual approval**. When this is the case, you will notice more options:
 - **Add access** allows you to search for a user and grant them access even if they did not request it.
-- **Notification frequency** lets you configure when to get notified if new users request access. It can be set to once a day or real-time. By default, an email is sent to your primary email address. For models hosted under an organization, emails are by default sent to the first 5 admins of the organization. In both cases (user or organization) you can set a different email address in the **Notifications email** field.
+- **Notification frequency** lets you configure when to get notified if new users request access. It can be set to once a day or real-time. By default, an email is sent to your primary email address. For models hosted under an organization, emails are by default sent to the first 5 admins of the organization. Organization admins can instead choose to send these emails to the user who created the model, from the **Gated repositories** tab of the organization's **Repositories & Storage** settings. If the creator is no longer a member of the organization or doesn't have a confirmed email address, emails are sent to the organization admins instead. In both cases (user or organization) you can set a different email address in the **Notifications email** field.
 
 <div class="flex justify-center">
     <img class="block dark:hidden" src="https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/hub/models-gated-manual-approval.png"/>
